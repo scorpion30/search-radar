@@ -237,10 +237,19 @@ function logRun_(p) {
   return { ok: true };
 }
 
-// Run once from the editor: creates the tabs and asks for permissions.
+// Run once from the editor: creates the tabs, makes the page password (tab "Password") and asks for permissions.
 function setup() {
   sheet_('Runs', ['Time', 'Field', 'Country', 'Language', 'Searches', 'Paid jobs', 'Complaints', 'Questions', 'Top problems']);
   sheet_('SiteMisses', ['Time', 'Search', 'Language', 'Page', 'Site']);
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('PASS')) {
+    const abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+    let s = '';
+    for (let i = 0; i < 14; i++) s += abc[Math.floor(Math.random() * abc.length)];
+    props.setProperty('PASS', s);
+  }
+  const pw = sheet_('Password', ['Page password (paste it once in the Search Radar page settings ⚙)']);
+  pw.getRange(2, 1).setValue(props.getProperty('PASS'));
   const def = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Sheet1');
   if (def && def.getLastRow() === 0) SpreadsheetApp.openById(SHEET_ID).deleteSheet(def);
   UrlFetchApp.fetch('https://trends.google.com/trending/rss?geo=AE', { muteHttpExceptions: true });
