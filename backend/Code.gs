@@ -256,3 +256,13 @@ function setup() {
   YouTube.Search.list('id', { q: 'test', maxResults: 1 });
   Logger.log('ok');
 }
+
+// Editor check: runs each source once and logs how many items came back.
+function selfTest() {
+  Logger.log('youtube ' + youtube_('invoice', 'AE', 'en').length);
+  Logger.log('suggest ' + suggest_('invoice', 'AE', 'en').length);
+  Logger.log('trends ' + trends_('AE').length);
+  Logger.log('freelance ' + freelance_('excel', 'en').items.length);
+  Logger.log('reviews ' + reviews_('invoice', 'AE').items.length);
+  Logger.log('questions ' + questions_('invoice', 'en').length);
+}

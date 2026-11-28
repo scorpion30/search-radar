@@ -2,7 +2,7 @@
  * (refreshed daily by GitHub Actions) with the API as a fallback. */
 (() => {
   'use strict';
-  const DEFAULT_API = 'PASTE_EXEC_URL';
+  const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbyCnBkRcDDEacfhfqEE1KKnFHkFFXRaTmgkp_YiOiTrU2fKCtFFm4Ml6KKCEZUtu4vf/exec';
   const $ = (id) => document.getElementById(id);
   const LS = {
     get: (k, d) => { try { const v = localStorage.getItem('radar-' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -66,12 +66,12 @@
   $('trendList').addEventListener('click', (e) => { const b = e.target.closest('.trend'); if (b) { $('field').value = b.dataset.q; run(); } });
 
   // ---------- text analysis: group everything into themes ----------
-  const STOP = new Set(('the a an and or of to in on for with is are was be it this that i you my me we can how what why when do does not no yes from at by as your our ' +
-    'have has get got will would should could just like any some more most best free online app apps near vs about there their they them its im dont cant ' +
-    'في من على عن الى إلى الي او أو و ما ماذا كيف ازاي هل لا مش انا أنا انت هو هي ده دي دا اللي الذي التي مع كل بس عشان علشان لو يا ايه إيه اي أي ' +
-    'عند عندي كان يكون تم فيه بيه ليه لي له لها ممكن حد حاجة شي شيء جدا اكثر أكثر افضل أفضل طريقة برنامج تطبيق مجانا مجاني').split(' '));
-  const norm = (s) => String(s || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة\b/g, 'ه');
-  const tokens = (s, fieldWords) => norm(s).replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w) && !fieldWords.has(w) && !/^\d+$/.test(w));
+  // Common words that say nothing about the problem (English and Arabic, already normalised like norm()).
+  const STOP = new Set("the a an and or of to in on for with is are was were be been being it its this that these those i you he she we they me him her us them my your his our their mine yours can could will would shall should may might must do does did done doing have has had having get gets got getting go goes went going make makes made how what why when where which who whom whose not no yes from at by as about above after again against all also am any because before below between both but down during each few further here there into more most much many off once only other out over own same so some such than then too under until up very just like really even still well back now one two first new way use used using need needs want wants know think see look time thing things lot lots if else ever every never always often maybe pretty quite actually already though although however while since without within through im ive id dont doesnt didnt cant couldnt wont wouldnt isnt arent wasnt werent havent hasnt hadnt shouldnt thats theres whats youre theyre lets don doesn didn isn aren wasn weren haven hasn hadn won wouldn couldn shouldn ll ve re best free online app apps near vs please thanks thank help good great bad nice love hate ok okay star stars review update updated version في من علي عن الي او و ما ماذا كيف ازاي هل لا لم لن مش مو انا انت انتي هو هي هم احنا نحن ده دي دا دول اللي الذي التي الذين مع كل بس عشان علشان لو يا ايه اي عند عندي عندك كان كانت يكون تكون تم فيه فيها بيه ليه لي له لها لهم ممكن حد حاجه شي شيء جدا اكثر افضل طريقه برنامج تطبيق مجانا مجاني هذا هذه ذلك تلك هناك هنا ثم لكن بعد قبل حتي اذا لما كده كدا برضو بردو طيب يعني والله الله شكرا ارجو يمكن قد لقد جميع بعض غير مافي مفيش انه انها عليه عليها منه منها اني انو ال وال بال لل التطبيق البرنامج مطلوب طريقه بدون عايز عاوز محتاج let looking option someone anyone something anything".split(' '));
+  const norm = (s) => String(s || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+  const tokens = (s, fieldWords) => norm(s).replace(/['’]/g, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/)
+    .map((w) => (/^[a-z]{4,}s$/.test(w) && !/ss$/.test(w) ? w.slice(0, -1) : w))
+    .filter((w) => (/^[a-z]+$/.test(w) ? w.length > 2 : w.length > 1) && !STOP.has(w) && !fieldWords.has(w) && !/^\d+$/.test(w));
 
   function themes(D, field) {
     const fieldWords = new Set(tokens(field, new Set()));
@@ -133,7 +133,7 @@
     const D = {
       suggest: (R.suggest?.items || []).map((x) => ({ text: x.t, u: 'https://www.google.com/search?q=' + encodeURIComponent(x.t) })),
       freelance: (R.freelance?.items || []).map((x) => ({ text: x.t + ' ' + (x.d || ''), u: x.u })),
-      reviews: (R.reviews?.items || []).map((x) => ({ text: x.t + ' ' + x.c })),
+      reviews: (R.reviews?.items || []).map((x) => ({ text: x.t + '. ' + String(x.c).slice(0, 220) })),
       questions: [...(R.questions?.items || []).map((x) => ({ text: x.t, u: x.u })), ...(R.youtube?.items || []).map((x) => ({ text: x.t, u: x.u })), ...groups.map((t) => ({ text: t }))],
     };
     const T = themes(D, q);
