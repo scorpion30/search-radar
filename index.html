@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Search Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">◎</span><div><b>Search Radar</b><small>الناس بتدوّر على إيه، بتدفع في إيه، ومضايقة من إيه</small></div></div>
+  <button type="button" class="ghost" id="settingsBtn" aria-label="الإعدادات">⚙</button>
+</header>
+
+<main>
+  <section class="panel controls">
+    <label class="fld"><span>الدولة</span><select id="country"></select></label>
+    <label class="fld"><span>لغة البحث</span><select id="lang"><option value="ar">عربي</option><option value="en">English</option></select></label>
+    <label class="fld grow"><span>المجال أو المشكلة</span><input id="field" type="search" placeholder="مثلاً: عربيات، أفراح، فاتورة، excel، wedding" autocomplete="off"></label>
+    <button type="button" class="primary" id="runBtn">ابحث</button>
+    <div class="sources" id="sources">
+      <label><input type="checkbox" value="suggest" checked> البحث في جوجل</label>
+      <label><input type="checkbox" value="freelance" checked> الفريلانس</label>
+      <label><input type="checkbox" value="reviews" checked> تقييمات التطبيقات</label>
+      <label><input type="checkbox" value="questions" checked> المنتديات</label>
+      <label><input type="checkbox" value="youtube" checked> تعليقات يوتيوب</label>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" data-tab="trend" class="on">🔥 الرايج دلوقتي</button>
+    <button type="button" data-tab="field">🔎 نتايج المجال</button>
+    <button type="button" data-tab="groups">💬 بوستات الجروبات</button>
+    <button type="button" data-tab="site">🌐 موقعنا</button>
+    <button type="button" data-tab="history">🕘 أبحاث سابقة</button>
+  </nav>
+
+  <section class="tab" id="tab-trend">
+    <div class="panel">
+      <div class="row-head"><h2 id="trendTitle">الرايج دلوقتي</h2><small id="trendUpdated" class="muted"></small></div>
+      <p class="muted small">من Google Trends. الرقم تقريبي (عدد عمليات البحث في آخر 24 ساعة تقريباً). اضغط على أي موضوع عشان تبحث عنه.</p>
+      <ol class="trend-list" id="trendList"></ol>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-field" hidden>
+    <div class="empty panel" id="fieldEmpty">اكتب مجال فوق واضغط <b>ابحث</b>.</div>
+    <div id="fieldOut" hidden>
+      <div class="cards" id="cards"></div>
+      <div class="panel">
+        <div class="row-head"><h2>أهم المشاكل والطلبات</h2>
+          <div class="btns"><button type="button" class="ghost" id="aiBtn">🤖 اقترح مشاريع (الذكاء الاصطناعي)</button><button type="button" class="ghost" id="csvBtn">⬇ Excel</button></div></div>
+        <p class="muted small">كل سطر = موضوع اتكرر. الأرقام = كام مرة ظهر في كل مصدر. <b>الدرجة</b> بتدّي وزن أكبر للناس اللي بتدفع، وبعدها اللي بتشتكي.</p>
+        <div class="table-wrap"><table class="themes"><thead><tr><th>الموضوع</th><th title="اقتراحات جوجل">🔎 بحث</th><th title="مشاريع فريلانس">💰 بيدفعوا</th><th title="تقييمات سيئة">😠 شكاوى</th><th title="أسئلة في المنتديات ويوتيوب والجروبات">❓ أسئلة</th><th>الدرجة</th></tr></thead><tbody id="themeBody"></tbody></table></div>
+        <div class="ai-out" id="aiOut" hidden></div>
+      </div>
+      <div class="lists" id="lists"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-groups" hidden>
+    <div class="panel">
+      <h2>بوستات من جروبات فيسبوك أو أي مكان</h2>
+      <p class="muted small">انسخ أسئلة أو شكاوى الناس من الجروبات وحطها هنا (كل بوست في سطر أو فقرة). هتدخل في تحليل المجال كمصدر "أسئلة". محفوظة على جهازك بس.</p>
+      <textarea id="groupsText" rows="12" placeholder="حد يعرف برنامج يعمل كذا؟&#10;عندي مشكلة في ..."></textarea>
+      <div class="btns"><button type="button" class="primary" id="groupsUse">حلّلها مع المجال</button><span class="muted small" id="groupsCount"></span></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-site" hidden>
+    <div class="panel">
+      <div class="row-head"><h2>دوّروا في موقعنا ومالقوش</h2><button type="button" class="ghost" id="missLoad">تحديث</button></div>
+      <p class="muted small">الكلمات اللي الزوار كتبوها في خانة البحث في filemanagertoolkit.com وماطلعلهاش أداة. دي طلبات مباشرة.</p>
+      <div class="table-wrap"><table class="themes"><thead><tr><th>الكلمة</th><th>كام مرة</th><th>اللغة</th><th>آخر مرة</th></tr></thead><tbody id="missBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-history" hidden>
+    <div class="panel">
+      <h2>أبحاث سابقة</h2>
+      <p class="muted small">كل بحث بيتسجّل في شيت "Search Radar Database" على الدرايف (تاب Runs). دي آخر الأبحاث من الجهاز ده:</p>
+      <ul class="hist" id="histList"></ul>
+    </div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" class="panel">
+    <h2>الإعدادات</h2>
+    <label class="fld"><span>الباسورد</span><input id="setPass" type="password" autocomplete="current-password"></label>
+    <label class="fld"><span>رابط الـ API</span><input id="setApi" type="url" dir="ltr"></label>
+    <label class="fld"><span>موديل الذكاء الاصطناعي على جهازك (Ollama)</span><input id="setModel" dir="ltr" placeholder="qwen3:32b"></label>
+    <p class="muted small">الذكاء الاصطناعي بيشتغل لما تفتح الصفحة من جهازك وOllama شغال، ومتظبط فيه OLLAMA_ORIGINS على رابط الصفحة.</p>
+    <div class="btns"><button class="primary" value="save">حفظ</button><button class="ghost" value="cancel">إلغاء</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+<script src="countries.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

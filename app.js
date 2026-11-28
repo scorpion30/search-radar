@@ -1,0 +1,278 @@
+/* Search Radar page. Talks to the Apps Script API (backend/Code.gs); trending lists come from data/trends/latest.json
+ * (refreshed daily by GitHub Actions) with the API as a fallback. */
+(() => {
+  'use strict';
+  const DEFAULT_API = 'PASTE_EXEC_URL';
+  const $ = (id) => document.getElementById(id);
+  const LS = {
+    get: (k, d) => { try { const v = localStorage.getItem('radar-' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem('radar-' + k, JSON.stringify(v)); } catch { /* private mode */ } },
+  };
+  const cfg = () => ({ api: LS.get('api', DEFAULT_API), pass: LS.get('pass', ''), model: LS.get('model', 'qwen3:32b') });
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtN = (n) => Number(n || 0).toLocaleString('en-US');
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 3500); }
+
+  async function api(action, params = {}) {
+    const { api: url, pass } = cfg();
+    if (!url || url.includes('PASTE')) throw new Error('حط رابط الـ API في الإعدادات ⚙');
+    const qs = new URLSearchParams({ action, key: pass, ...params });
+    const r = await fetch(url + '?' + qs.toString());
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error === 'wrong-password' ? 'الباسورد غلط، افتح الإعدادات ⚙' : (j.error || 'error'));
+    return j;
+  }
+
+  // ---------- countries ----------
+  const names = new Intl.DisplayNames(['ar'], { type: 'region' });
+  const sel = $('country');
+  const sorted = [...RADAR_COUNTRIES].sort((a, b) => names.of(a).localeCompare(names.of(b), 'ar'));
+  const top = ['AE', 'SA', 'EG', 'US', 'GB'];
+  sel.innerHTML = `<optgroup label="الأكثر استخداماً">${top.map((c) => `<option value="${c}">${esc(names.of(c))}</option>`).join('')}</optgroup>
+    <optgroup label="كل الدول">${sorted.map((c) => `<option value="${c}">${esc(names.of(c))}</option>`).join('')}</optgroup>`;
+  sel.value = LS.get('gl', 'AE');
+  $('lang').value = LS.get('hl', RADAR_AR.has(sel.value) ? 'ar' : 'en');
+  sel.addEventListener('change', () => { LS.set('gl', sel.value); $('lang').value = RADAR_AR.has(sel.value) ? 'ar' : 'en'; LS.set('hl', $('lang').value); loadTrends(); });
+  $('lang').addEventListener('change', () => LS.set('hl', $('lang').value));
+
+  // ---------- tabs ----------
+  function showTab(t) {
+    document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
+    document.querySelectorAll('.tab').forEach((s) => { s.hidden = s.id !== 'tab-' + t; });
+    if (t === 'site' && !$('missBody').children.length) loadMisses();
+    if (t === 'history') renderHistory();
+  }
+  document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+  // ---------- trending now ----------
+  let trendFile = null;
+  async function loadTrends() {
+    const gl = sel.value;
+    $('trendTitle').textContent = 'الرايج دلوقتي في ' + names.of(gl);
+    $('trendList').innerHTML = '<li class="muted">بيحمّل…</li>';
+    let items = null, updated = '';
+    try {
+      if (!trendFile) trendFile = await fetch('data/trends/latest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null));
+      if (trendFile && trendFile.geos && trendFile.geos[gl]) { items = trendFile.geos[gl]; updated = trendFile.updated; }
+    } catch { /* no file yet */ }
+    if (!items) {
+      try { items = (await api('trends', { gl })).items; updated = new Date().toISOString(); } catch (e) { $('trendList').innerHTML = `<li class="muted">${esc(e.message)}</li>`; return; }
+    }
+    $('trendUpdated').textContent = updated ? 'آخر تحديث: ' + new Date(updated).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+    if (!items.length) { $('trendList').innerHTML = '<li class="muted">مافيش بيانات للدولة دي النهارده.</li>'; return; }
+    $('trendList').innerHTML = items.map((it) => `<li><button type="button" class="trend" data-q="${esc(it.t)}"><b>${esc(it.t)}</b><span class="traffic" dir="ltr">${esc(it.traffic || '')}</span></button>
+      ${(it.news || []).slice(0, 1).map((n) => `<a class="news" href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a>`).join('')}</li>`).join('');
+  }
+  $('trendList').addEventListener('click', (e) => { const b = e.target.closest('.trend'); if (b) { $('field').value = b.dataset.q; run(); } });
+
+  // ---------- text analysis: group everything into themes ----------
+  const STOP = new Set(('the a an and or of to in on for with is are was be it this that i you my me we can how what why when do does not no yes from at by as your our ' +
+    'have has get got will would should could just like any some more most best free online app apps near vs about there their they them its im dont cant ' +
+    'في من على عن الى إلى الي او أو و ما ماذا كيف ازاي هل لا مش انا أنا انت هو هي ده دي دا اللي الذي التي مع كل بس عشان علشان لو يا ايه إيه اي أي ' +
+    'عند عندي كان يكون تم فيه بيه ليه لي له لها ممكن حد حاجة شي شيء جدا اكثر أكثر افضل أفضل طريقة برنامج تطبيق مجانا مجاني').split(' '));
+  const norm = (s) => String(s || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة\b/g, 'ه');
+  const tokens = (s, fieldWords) => norm(s).replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w) && !fieldWords.has(w) && !/^\d+$/.test(w));
+
+  function themes(D, field) {
+    const fieldWords = new Set(tokens(field, new Set()));
+    const SRC = { s: D.suggest, f: D.freelance, r: D.reviews, q: D.questions };
+    const count = {}; // phrase -> {s,f,r,q, ex:[]}
+    for (const [k, list] of Object.entries(SRC)) {
+      for (const it of list) {
+        const w = tokens(it.text, fieldWords);
+        const seen = new Set();
+        for (let i = 0; i < w.length; i++) {
+          seen.add(w[i]);
+          if (i + 1 < w.length) seen.add(w[i] + ' ' + w[i + 1]);
+        }
+        for (const p of seen) {
+          const c = count[p] || (count[p] = { s: 0, f: 0, r: 0, q: 0, ex: [] });
+          c[k]++;
+          if (c.ex.length < 4) c.ex.push({ k, t: it.text.slice(0, 160), u: it.u });
+        }
+      }
+    }
+    let rows = Object.entries(count).map(([p, c]) => ({ p, ...c, total: c.s + c.f + c.r + c.q, score: Math.round(c.s * 1 + c.f * 3 + c.r * 2 + c.q * 1.5) }))
+      .filter((r) => r.total >= 2);
+    // A two-word phrase beats its single words when it explains most of them.
+    const bi = rows.filter((r) => r.p.includes(' ')).sort((a, b) => b.score - a.score);
+    const keepBi = bi.filter((r) => r.total >= 3).slice(0, 25);
+    const covered = new Set();
+    keepBi.forEach((r) => r.p.split(' ').forEach((w) => covered.add(w)));
+    const uni = rows.filter((r) => !r.p.includes(' ') && !covered.has(r.p));
+    rows = keepBi.concat(uni).sort((a, b) => b.score - a.score).slice(0, 40);
+    return rows;
+  }
+
+  // ---------- run a field search ----------
+  let LAST = null;
+  async function run() {
+    const q = $('field').value.trim();
+    if (!q) { $('field').focus(); return; }
+    const gl = sel.value, hl = $('lang').value;
+    const want = new Set([...document.querySelectorAll('#sources input:checked')].map((i) => i.value));
+    showTab('field');
+    $('fieldEmpty').hidden = true;
+    $('fieldOut').hidden = false;
+    $('aiOut').hidden = true;
+    $('themeBody').innerHTML = '';
+    $('lists').innerHTML = '';
+    const steps = [['suggest', 'البحث في جوجل'], ['freelance', 'الفريلانس'], ['reviews', 'تقييمات التطبيقات'], ['questions', 'المنتديات'], ['youtube', 'تعليقات يوتيوب']].filter(([k]) => want.has(k));
+    $('cards').innerHTML = steps.map(([k, n]) => `<div class="card loading" id="card-${k}"><small>${n}</small><b>…</b></div>`).join('');
+    $('runBtn').disabled = true;
+    const R = {};
+    await Promise.all(steps.map(async ([k]) => {
+      try { R[k] = await api(k, { q, gl, hl }); } catch (e) { R[k] = { error: e.message }; }
+      paintCard(k, R[k]);
+    }));
+    let bing = [];
+    try { const p = await api('ping'); if (p.bing) bing = (await api('bing', { q, gl, hl })).items; } catch { /* optional */ }
+    $('runBtn').disabled = false;
+
+    const groups = $('groupsText').value.split(/\n{1,}/).map((s) => s.trim()).filter((s) => s.length > 8);
+    const D = {
+      suggest: (R.suggest?.items || []).map((x) => ({ text: x.t, u: 'https://www.google.com/search?q=' + encodeURIComponent(x.t) })),
+      freelance: (R.freelance?.items || []).map((x) => ({ text: x.t + ' ' + (x.d || ''), u: x.u })),
+      reviews: (R.reviews?.items || []).map((x) => ({ text: x.t + ' ' + x.c })),
+      questions: [...(R.questions?.items || []).map((x) => ({ text: x.t, u: x.u })), ...(R.youtube?.items || []).map((x) => ({ text: x.t, u: x.u })), ...groups.map((t) => ({ text: t }))],
+    };
+    const T = themes(D, q);
+    LAST = { q, gl, hl, R, D, T, bing, at: new Date().toISOString() };
+    renderThemes(T);
+    renderLists(R, bing, groups);
+    saveHistory();
+    api('log', { q, gl, hl, s: D.suggest.length, f: D.freelance.length, r: D.reviews.length, qs: D.questions.length, top: T.slice(0, 10).map((t) => t.p).join(' | ') }).catch(() => {});
+  }
+  function paintCard(k, r) {
+    const el = $('card-' + k);
+    if (!el) return;
+    el.classList.remove('loading');
+    if (r.error) { el.classList.add('bad'); el.querySelector('b').textContent = '!'; el.title = r.error; return; }
+    const n = k === 'freelance' ? (r.totals?.freelancer || 0) + (r.totals?.mostaql || 0) : (r.items || []).length;
+    el.querySelector('b').textContent = fmtN(n);
+    const sub = { suggest: 'جملة بيكتبوها', freelance: 'مشروع مدفوع', reviews: 'تقييم سيء', questions: 'سؤال', youtube: 'سؤال أو شكوى' }[k];
+    el.insertAdjacentHTML('beforeend', `<span>${sub}</span>`);
+  }
+  $('runBtn').addEventListener('click', run);
+  $('field').addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+
+  function renderThemes(T) {
+    if (!T.length) { $('themeBody').innerHTML = '<tr><td colspan="6" class="muted">مافيش مواضيع متكررة كفاية. جرّب كلمة أوسع أو لغة تانية.</td></tr>'; return; }
+    const max = T[0].score || 1;
+    $('themeBody').innerHTML = T.map((t, i) => `<tr data-i="${i}"><td><button type="button" class="link th">${esc(t.p)}</button></td>
+      <td>${t.s || ''}</td><td class="pay">${t.f || ''}</td><td class="bad">${t.r || ''}</td><td>${t.q || ''}</td>
+      <td><span class="bar"><i style="width:${Math.round(t.score / max * 100)}%"></i></span><b>${t.score}</b></td></tr>
+      <tr class="ex" hidden><td colspan="6">${t.ex.map((x) => `<div><span class="tag t-${x.k}">${{ s: 'بحث', f: 'فريلانس', r: 'شكوى', q: 'سؤال' }[x.k]}</span> ${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t)}</div>`).join('')}</td></tr>`).join('');
+  }
+  $('themeBody').addEventListener('click', (e) => {
+    const b = e.target.closest('.th');
+    if (!b) return;
+    const ex = b.closest('tr').nextElementSibling;
+    ex.hidden = !ex.hidden;
+  });
+
+  function block(title, html, open) { return `<details class="panel list"${open ? ' open' : ''}><summary>${title}</summary>${html}</details>`; }
+  function renderLists(R, bing, groups) {
+    const out = [];
+    if (bing.length) out.push(block(`📊 عدد البحث الحقيقي (Bing، آخر 3 شهور) — ${bing.length}`, `<table class="themes"><thead><tr><th>الكلمة</th><th>مرات الظهور</th></tr></thead><tbody>${bing.sort((a, b) => b.n - a.n).map((k) => `<tr><td>${esc(k.t)}</td><td>${fmtN(k.n)}</td></tr>`).join('')}</tbody></table>`, true));
+    if (R.suggest?.items) out.push(block(`🔎 بيكتبوا إيه في جوجل — ${R.suggest.items.length}`, `<div class="chips">${R.suggest.items.map((x) => `<a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(x.t)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('')}</div>`));
+    if (R.freelance?.items) {
+      const t = R.freelance.totals || {};
+      out.push(block(`💰 مشاريع بيدفعوا فيها — Freelancer ${fmtN(t.freelancer)} · مستقل ${fmtN(t.mostaql)}`, `<ul class="items">${R.freelance.items.map((x) => `<li><span class="tag">${x.src === 'mostaql' ? 'مستقل' : 'Freelancer'}</span> <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>${x.max ? ` <span class="muted" dir="ltr">${fmtN(x.min)}–${fmtN(x.max)} ${esc(x.cur)}${x.bids ? ' · ' + x.bids + ' bids' : ''}</span>` : ''}</li>`).join('')}</ul>`));
+    }
+    if (R.reviews?.items) out.push(block(`😠 شكاوى من التطبيقات — ${R.reviews.items.length}`, `<p class="muted small">التطبيقات: ${(R.reviews.apps || []).map((a) => `<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.name)}</a> (${a.rating ? a.rating.toFixed(1) : '-'}★, ${fmtN(a.count)})`).join(' · ')}</p><ul class="items">${R.reviews.items.map((x) => `<li><span class="tag bad">${x.r}★</span> <b>${esc(x.app)}</b>: ${esc(x.t)} — <span class="muted">${esc(x.c)}</span></li>`).join('')}</ul>`));
+    if (R.questions?.items) out.push(block(`❓ أسئلة في المنتديات — ${R.questions.items.length}`, `<ul class="items">${R.questions.items.map((x) => `<li><span class="tag">${esc(x.src.split(':').pop())}</span> <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a> <span class="muted">${x.n ? fmtN(x.n) + ' مشاهدة/تعليق' : ''}</span></li>`).join('')}</ul>`));
+    if (R.youtube?.items) out.push(block(`▶ تعليقات يوتيوب (أسئلة وشكاوى) — ${R.youtube.items.length}`, `<ul class="items">${R.youtube.items.map((x) => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a> <span class="muted">— ${esc(x.video)}${x.likes ? ' · 👍 ' + x.likes : ''}</span></li>`).join('')}</ul>`));
+    if (groups.length) out.push(block(`💬 من الجروبات — ${groups.length}`, `<ul class="items">${groups.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`));
+    const errs = Object.entries(R).filter(([, v]) => v.error).map(([k, v]) => `${k}: ${esc(v.error)}`);
+    if (errs.length) out.push(`<p class="muted small">مصادر ماردّتش: ${errs.join(' · ')}</p>`);
+    $('lists').innerHTML = out.join('');
+  }
+
+  // ---------- export ----------
+  $('csvBtn').addEventListener('click', () => {
+    if (!LAST) return;
+    const rows = [['Topic', 'Searches', 'Paid jobs', 'Complaints', 'Questions', 'Score', 'Examples']]
+      .concat(LAST.T.map((t) => [t.p, t.s, t.f, t.r, t.q, t.score, t.ex.map((x) => x.t).join(' || ')]));
+    rows.push([], ['Source', 'Text', 'Link']);
+    for (const [k, list] of Object.entries(LAST.D)) list.forEach((x) => rows.push([k, x.text, x.u || '']));
+    const csv = '﻿' + rows.map((r) => r.map((c) => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `search-radar-${LAST.q}-${LAST.gl}-${LAST.at.slice(0, 10)}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+
+  // ---------- local AI (Ollama on this computer) ----------
+  $('aiBtn').addEventListener('click', async () => {
+    if (!LAST) return;
+    const box = $('aiOut');
+    box.hidden = false;
+    box.textContent = 'الذكاء الاصطناعي بيفكّر… (بيشتغل على جهازك)';
+    const lines = LAST.T.slice(0, 20).map((t) => `- ${t.p}: searches ${t.s}, paid jobs ${t.f}, complaints ${t.r}, questions ${t.q}. e.g. ${t.ex.slice(0, 2).map((x) => x.t).join(' / ')}`).join('\n');
+    const prompt = `You help an Egyptian architect in the UAE find small online businesses to build. Field: "${LAST.q}", country: ${names.of(LAST.gl)}.
+Here is what people search, pay for, complain about and ask, grouped by topic:
+${lines}
+Answer in Egyptian Arabic. List the 5 best problems to solve, from the strongest demand. For each: the problem in one line, why the numbers say it is worth it, a product idea (website, tool, app or service), how to make money from it, and how hard it is (easy/medium/hard). Be short and concrete.`;
+    try {
+      const r = await fetch('http://localhost:11434/api/generate', { method: 'POST', body: JSON.stringify({ model: cfg().model, prompt, stream: false, think: false }) });
+      const j = await r.json();
+      box.innerHTML = esc((j.response || j.error || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim()).replace(/\n/g, '<br>');
+    } catch {
+      box.innerHTML = 'مقدرتش أوصل لـ Ollama. لازم تكون فاتح الصفحة من جهازك وOllama شغال، ومتظبط فيه <code dir="ltr">OLLAMA_ORIGINS=https://scorpion30.github.io</code>.';
+    }
+  });
+
+  // ---------- groups paste ----------
+  $('groupsText').value = LS.get('groups', '');
+  const gCount = () => { const n = $('groupsText').value.split(/\n{1,}/).filter((s) => s.trim().length > 8).length; $('groupsCount').textContent = n ? n + ' بوست' : ''; };
+  gCount();
+  $('groupsText').addEventListener('input', () => { LS.set('groups', $('groupsText').value); gCount(); });
+  $('groupsUse').addEventListener('click', () => { if ($('field').value.trim()) run(); else { showTab('field'); $('field').focus(); toast('اكتب المجال فوق الأول'); } });
+
+  // ---------- our site misses ----------
+  async function loadMisses() {
+    $('missBody').innerHTML = '<tr><td colspan="4" class="muted">بيحمّل…</td></tr>';
+    try {
+      const { items } = await api('misses');
+      $('missBody').innerHTML = items.length ? items.map((m) => `<tr><td>${esc(m.t)}</td><td>${m.n}</td><td>${esc(m.lang)}</td><td>${new Date(m.last).toLocaleDateString('ar-EG')}</td></tr>`).join('')
+        : '<tr><td colspan="4" class="muted">لسه مافيش. أول ما حد يدوّر في الموقع ومايلاقيش، هيظهر هنا.</td></tr>';
+    } catch (e) { $('missBody').innerHTML = `<tr><td colspan="4" class="muted">${esc(e.message)}</td></tr>`; }
+  }
+  $('missLoad').addEventListener('click', loadMisses);
+
+  // ---------- history (this device) ----------
+  function saveHistory() {
+    const h = LS.get('hist', []);
+    h.unshift({ q: LAST.q, gl: LAST.gl, hl: LAST.hl, at: LAST.at, top: LAST.T.slice(0, 5).map((t) => t.p) });
+    LS.set('hist', h.slice(0, 50));
+  }
+  function renderHistory() {
+    const h = LS.get('hist', []);
+    $('histList').innerHTML = h.length ? h.map((x, i) => `<li><button type="button" class="link" data-i="${i}"><b>${esc(x.q)}</b> · ${esc(names.of(x.gl))}</button> <span class="muted small">${new Date(x.at).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' })} — ${esc(x.top.join('، '))}</span></li>`).join('')
+      : '<li class="muted">لسه مافيش أبحاث.</li>';
+  }
+  $('histList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    const x = LS.get('hist', [])[b.dataset.i];
+    sel.value = x.gl; $('lang').value = x.hl; $('field').value = x.q; run();
+  });
+
+  // ---------- settings ----------
+  const dlg = $('settings');
+  function openSettings() { const c = cfg(); $('setPass').value = c.pass; $('setApi').value = c.api.includes('PASTE') ? '' : c.api; $('setModel').value = c.model; dlg.showModal(); }
+  $('settingsBtn').addEventListener('click', openSettings);
+  dlg.addEventListener('close', () => {
+    if (dlg.returnValue !== 'save') return;
+    LS.set('pass', $('setPass').value.trim());
+    if ($('setApi').value.trim()) LS.set('api', $('setApi').value.trim());
+    LS.set('model', $('setModel').value.trim() || 'qwen3:32b');
+    toast('اتحفظ');
+    trendFile = null; loadTrends();
+  });
+
+  loadTrends();
+  if (!cfg().pass) setTimeout(openSettings, 400);
+})();
