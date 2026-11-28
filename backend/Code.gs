@@ -27,7 +27,7 @@ function handle_(p) {
     const pass = PropertiesService.getScriptProperties().getProperty('PASS');
     if (!pass || p.key !== pass) return out_({ ok: false, error: 'wrong-password' });
     const q = String(p.q || '').trim().slice(0, 120);
-    const gl = String(p.gl || 'US').toUpperCase().slice(0, 2);
+    const gl = String(p.gl || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2); // '' = worldwide
     const hl = String(p.hl || 'en').toLowerCase().slice(0, 5);
     switch (a) {
       case 'ping': return out_({ ok: true, bing: !!PropertiesService.getScriptProperties().getProperty('BING_KEY') });
@@ -73,7 +73,7 @@ function suggest_(q, gl, hl) {
   const pre = ar ? ['ازاي', 'كيف', 'طريقة', 'افضل', 'مشكلة', 'برنامج', 'تطبيق', 'سعر', 'ليه'] : ['how to', 'best', 'why', 'can i', 'is there', 'cheap', 'problem with', 'alternative to', 'app for'];
   const post = ar ? ['مجانا', 'بدون', 'مش شغال', 'لا يعمل', 'اونلاين', 'قريب مني'] : ['not working', 'free', 'near me', 'without', 'online', 'for beginners', 'cost', 'vs'];
   const seeds = [q].concat(letters.map((l) => q + ' ' + l), pre.map((x) => x + ' ' + q), post.map((x) => q + ' ' + x));
-  const base = 'https://suggestqueries.google.com/complete/search?client=firefox&hl=' + enc_(hl) + '&gl=' + enc_(gl.toLowerCase()) + '&q=';
+  const base = 'https://suggestqueries.google.com/complete/search?client=firefox&hl=' + enc_(hl) + (gl ? '&gl=' + enc_(gl.toLowerCase()) : '') + '&q=';
   const seen = {};
   const items = [];
   for (let i = 0; i < seeds.length; i += 20) {
@@ -95,6 +95,7 @@ function suggest_(q, gl, hl) {
 
 // ---------- 2. Trending now in a country: Google Trends RSS (approx. search counts) ----------
 function trends_(gl) {
+  gl = gl || 'US';
   const txt = fetchAll_(['https://trends.google.com/trending/rss?geo=' + enc_(gl)])[0];
   if (!txt) return [];
   const doc = XmlService.parse(txt);
@@ -134,7 +135,7 @@ function freelance_(q, hl) {
 // ---------- 4. What annoys people: 1–2 star App Store reviews, per country ----------
 function reviews_(q, gl) {
   if (!q) return { apps: [], items: [] };
-  const cc = gl.toLowerCase();
+  const cc = (gl || 'US').toLowerCase(); // worldwide → the US store, the biggest
   let apps = [];
   try {
     apps = JSON.parse(fetchAll_(['https://itunes.apple.com/search?entity=software&limit=6&country=' + cc + '&term=' + enc_(q)])[0]).results
@@ -182,7 +183,9 @@ function youtube_(q, gl, hl) {
   if (!q) return [];
   const ar = hl.startsWith('ar');
   const term = (ar ? 'طريقة ' : 'how to ') + q;
-  const vids = YouTube.Search.list('snippet', { q: term, type: 'video', maxResults: 6, regionCode: gl, relevanceLanguage: hl.slice(0, 2), order: 'relevance' }).items || [];
+  const opt = { q: term, type: 'video', maxResults: 6, relevanceLanguage: hl.slice(0, 2), order: 'relevance' };
+  if (gl) opt.regionCode = gl;
+  const vids = YouTube.Search.list('snippet', opt).items || [];
   const pat = ar ? /[؟?]|ازاي|كيف|مش شغال|لا يعمل|مشكلة|ما ظبط|مش راضي|عندي|ممكن/ : /\?|how (do|can)|doesn'?t work|not working|problem|issue|can'?t|won'?t|help|is there/i;
   const items = [];
   vids.forEach((v) => {
@@ -200,6 +203,7 @@ function youtube_(q, gl, hl) {
 function bing_(q, gl, hl) {
   const key = PropertiesService.getScriptProperties().getProperty('BING_KEY');
   if (!key || !q) return [];
+  gl = gl || 'US';
   const end = new Date();
   const start = new Date(end.getTime() - 90 * 864e5);
   const f = (d) => Utilities.formatDate(d, 'UTC', 'yyyy-MM-dd');

@@ -17,7 +17,15 @@
 
 <main>
   <section class="panel controls">
-    <label class="fld"><span>الدولة</span><select id="country"></select></label>
+    <div class="fld picker"><span>الدولة</span>
+      <button type="button" class="pick-btn" id="countryBtn" aria-haspopup="true">الإمارات</button>
+      <div class="pick-pop panel" id="countryPop" hidden>
+        <input id="countrySearch" type="search" placeholder="دوّر على دولة…" autocomplete="off">
+        <div class="pick-quick"><button type="button" class="ghost" id="countryAll">🌍 كل الدول</button><button type="button" class="ghost" id="countryArab">الدول العربية</button><button type="button" class="ghost" id="countryClear">مسح</button></div>
+        <div class="pick-list" id="countryList"></div>
+        <p class="muted small">تقدر تختار دولة واحدة أو أكتر. لحد 8 دول بيتعمل بحث لكل دولة لوحدها وتشوف مقارنة بينهم، وأكتر من كده بيبقى بحث على مستوى العالم.</p>
+      </div>
+    </div>
     <label class="fld"><span>لغة البحث</span><select id="lang"><option value="ar">عربي</option><option value="en">English</option></select></label>
     <label class="fld grow"><span>المجال أو المشكلة</span><input id="field" type="search" placeholder="مثلاً: عربيات، أفراح، فاتورة، excel، wedding" autocomplete="off"></label>
     <button type="button" class="primary" id="runBtn">ابحث</button>
@@ -49,7 +57,13 @@
   <section class="tab" id="tab-field" hidden>
     <div class="empty panel" id="fieldEmpty">اكتب مجال فوق واضغط <b>ابحث</b>.</div>
     <div id="fieldOut" hidden>
+      <p class="muted small" id="scopeNote"></p>
       <div class="cards" id="cards"></div>
+      <div class="panel" id="byCountry" hidden>
+        <h2>المجال ده في كل دولة</h2>
+        <p class="muted small">كام جملة بحث وكام شكوى وكام تعليق يوتيوب لقيناهم في كل دولة. الأعلى = الناس هناك مهتمة أكتر.</p>
+        <div class="table-wrap"><table class="themes"><thead><tr><th>الدولة</th><th>🔎 بحث</th><th>😠 شكاوى</th><th>▶ يوتيوب</th><th></th></tr></thead><tbody id="byCountryBody"></tbody></table></div>
+      </div>
       <div class="panel">
         <div class="row-head"><h2>أهم المشاكل والطلبات</h2>
           <div class="btns"><button type="button" class="ghost" id="aiBtn">🤖 اقترح مشاريع (الذكاء الاصطناعي)</button><button type="button" class="ghost" id="csvBtn">⬇ Excel</button></div></div>
@@ -90,7 +104,9 @@
 <dialog id="settings">
   <form method="dialog" class="panel">
     <h2>الإعدادات</h2>
-    <label class="fld"><span>الباسورد</span><input id="setPass" type="password" autocomplete="current-password"></label>
+    <p class="pass-bad" id="passBad" hidden>الباسورد غلط أو فاضي. الصق الكود اللي في الصف التاني.</p>
+    <label class="fld"><span>الباسورد</span><input id="setPass" type="text" dir="ltr" spellcheck="false" autocomplete="current-password"></label>
+    <p class="muted small">الباسورد في شيت <b>Search Radar Database</b> (درايف ← My Business ← Search Radar)، تاب <b>Password</b>، الخانة <b>A2</b> (الصف التاني).</p>
     <label class="fld"><span>رابط الـ API</span><input id="setApi" type="url" dir="ltr"></label>
     <label class="fld"><span>موديل الذكاء الاصطناعي على جهازك (Ollama)</span><input id="setModel" dir="ltr" placeholder="qwen3:32b"></label>
     <p class="muted small">الذكاء الاصطناعي بيشتغل لما تفتح الصفحة من جهازك وOllama شغال، ومتظبط فيه OLLAMA_ORIGINS على رابط الصفحة.</p>

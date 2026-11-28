@@ -23,16 +23,52 @@
     return j;
   }
 
-  // ---------- countries ----------
+  // ---------- countries: all of them, several, or one ----------
   const names = new Intl.DisplayNames(['ar'], { type: 'region' });
-  const sel = $('country');
-  const sorted = [...RADAR_COUNTRIES].sort((a, b) => names.of(a).localeCompare(names.of(b), 'ar'));
-  const top = ['AE', 'SA', 'EG', 'US', 'GB'];
-  sel.innerHTML = `<optgroup label="الأكثر استخداماً">${top.map((c) => `<option value="${c}">${esc(names.of(c))}</option>`).join('')}</optgroup>
-    <optgroup label="كل الدول">${sorted.map((c) => `<option value="${c}">${esc(names.of(c))}</option>`).join('')}</optgroup>`;
-  sel.value = LS.get('gl', 'AE');
-  $('lang').value = LS.get('hl', RADAR_AR.has(sel.value) ? 'ar' : 'en');
-  sel.addEventListener('change', () => { LS.set('gl', sel.value); $('lang').value = RADAR_AR.has(sel.value) ? 'ar' : 'en'; LS.set('hl', $('lang').value); loadTrends(); });
+  const nm = (c) => { try { return names.of(c); } catch { return c; } };
+  const sorted = [...RADAR_COUNTRIES].sort((a, b) => nm(a).replace(/^ال/, '').localeCompare(nm(b).replace(/^ال/, ''), 'ar'));
+  const TOP = ['AE', 'SA', 'EG', 'US', 'GB'];
+  const MAX_EACH = 8; // more countries than this → one worldwide search instead of one per country
+  // picked = 'ALL' or an array of country codes
+  let picked = LS.get('gls', null) || [LS.get('gl', 'AE')];
+  const isAll = () => picked === 'ALL';
+  const pickedList = () => (isAll() ? RADAR_COUNTRIES : picked);
+  const label = (p) => (p === 'ALL' ? '🌍 كل الدول' : p.length === 1 ? nm(p[0]) : p.length <= 3 ? p.map(nm).join('، ') : `${p.length} دول`);
+  const glKey = (p) => (p === 'ALL' ? 'ALL' : p.join(','));
+  const fromKey = (k) => (k === 'ALL' ? 'ALL' : String(k || 'AE').split(','));
+
+  const pop = $('countryPop');
+  function renderPicker() {
+    const f = norm($('countrySearch').value.trim());
+    const show = (c) => !f || norm(nm(c)).includes(f) || c.toLowerCase() === f;
+    const box = (c) => `<label class="cbox"><input type="checkbox" value="${c}"${isAll() || picked.includes(c) ? ' checked' : ''}> ${esc(nm(c))}</label>`;
+    $('countryList').innerHTML = (f ? '' : `<p class="grp">الأكثر استخداماً</p>${TOP.map(box).join('')}<p class="grp">كل الدول</p>`) + sorted.filter(show).map(box).join('');
+    $('countryBtn').textContent = label(picked);
+    $('countryAll').classList.toggle('on', isAll());
+  }
+  function setPicked(p, keepLang) {
+    picked = Array.isArray(p) && p.length === RADAR_COUNTRIES.length ? 'ALL' : p;
+    if (Array.isArray(picked) && !picked.length) picked = ['AE'];
+    LS.set('gls', picked);
+    if (!keepLang) { $('lang').value = !isAll() && picked.every((c) => RADAR_AR.has(c)) ? 'ar' : 'en'; LS.set('hl', $('lang').value); }
+    renderPicker();
+    loadTrends();
+  }
+  $('countryBtn').addEventListener('click', (e) => { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) { renderPicker(); $('countrySearch').focus(); } });
+  document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && e.target !== $('countryBtn')) pop.hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pop.hidden = true; });
+  $('countrySearch').addEventListener('input', renderPicker);
+  $('countryAll').addEventListener('click', () => setPicked(isAll() ? ['AE'] : 'ALL'));
+  $('countryArab').addEventListener('click', () => setPicked([...RADAR_AR]));
+  $('countryClear').addEventListener('click', () => { picked = []; LS.set('gls', ['AE']); renderPicker(); });
+  $('countryList').addEventListener('change', (e) => {
+    const c = e.target.value;
+    if (!c) return;
+    let list = isAll() ? [...RADAR_COUNTRIES] : [...picked];
+    list = e.target.checked ? [...new Set(list.concat(c))] : list.filter((x) => x !== c);
+    setPicked(list);
+  });
+  $('lang').value = LS.get('hl', !isAll() && picked.every((c) => RADAR_AR.has(c)) ? 'ar' : 'en');
   $('lang').addEventListener('change', () => LS.set('hl', $('lang').value));
 
   // ---------- tabs ----------
@@ -44,23 +80,40 @@
   }
   document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
-  // ---------- trending now ----------
+  // ---------- trending now (one country, several, or all combined) ----------
   let trendFile = null;
+  const trafficN = (s) => { const m = String(s || '').replace(/,/g, '').match(/([\d.]+)\s*([KM]?)/i); return m ? Number(m[1]) * ({ k: 1e3, m: 1e6 }[m[2].toLowerCase()] || 1) : 0; };
+  const fmtTraffic = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M+' : n >= 1e3 ? Math.round(n / 1e3) + 'K+' : n ? n + '+' : '');
   async function loadTrends() {
-    const gl = sel.value;
-    $('trendTitle').textContent = 'الرايج دلوقتي في ' + names.of(gl);
+    const list = pickedList();
+    $('trendTitle').textContent = 'الرايج دلوقتي في ' + label(picked);
     $('trendList').innerHTML = '<li class="muted">بيحمّل…</li>';
-    let items = null, updated = '';
     try {
       if (!trendFile) trendFile = await fetch('data/trends/latest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null));
-      if (trendFile && trendFile.geos && trendFile.geos[gl]) { items = trendFile.geos[gl]; updated = trendFile.updated; }
-    } catch { /* no file yet */ }
-    if (!items) {
-      try { items = (await api('trends', { gl })).items; updated = new Date().toISOString(); } catch (e) { $('trendList').innerHTML = `<li class="muted">${esc(e.message)}</li>`; return; }
+    } catch { trendFile = null; }
+    const geos = { ...(trendFile?.geos || {}) };
+    let updated = trendFile?.updated || '';
+    // A single country missing from the daily file: ask the API live.
+    if (list.length === 1 && !geos[list[0]]) {
+      try { geos[list[0]] = (await api('trends', { gl: list[0] })).items; updated = new Date().toISOString(); } catch (e) { $('trendList').innerHTML = `<li class="muted">${esc(e.message)}</li>`; return; }
     }
     $('trendUpdated').textContent = updated ? 'آخر تحديث: ' + new Date(updated).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }) : '';
-    if (!items.length) { $('trendList').innerHTML = '<li class="muted">مافيش بيانات للدولة دي النهارده.</li>'; return; }
-    $('trendList').innerHTML = items.map((it) => `<li><button type="button" class="trend" data-q="${esc(it.t)}"><b>${esc(it.t)}</b><span class="traffic" dir="ltr">${esc(it.traffic || '')}</span></button>
+    // Merge the same topic across countries: how many countries, total searches.
+    const by = new Map();
+    for (const g of list) {
+      for (const it of geos[g] || []) {
+        const k = norm(it.t);
+        const e = by.get(k) || { t: it.t, n: 0, geos: [], news: it.news || [] };
+        e.n += trafficN(it.traffic);
+        e.geos.push(g);
+        by.set(k, e);
+      }
+    }
+    const items = [...by.values()].sort((a, b) => b.geos.length - a.geos.length || b.n - a.n).slice(0, 150);
+    if (!items.length) { $('trendList').innerHTML = '<li class="muted">مافيش بيانات للدول دي النهارده.</li>'; return; }
+    const many = list.length > 1;
+    $('trendList').innerHTML = items.map((it) => `<li><button type="button" class="trend" data-q="${esc(it.t)}"><b>${esc(it.t)}</b><span class="traffic" dir="ltr">${fmtTraffic(it.n)}</span></button>
+      ${many ? `<span class="where">${it.geos.length > 1 ? `<b>${it.geos.length} دول:</b> ` : ''}${esc(it.geos.slice(0, 6).map(nm).join('، '))}${it.geos.length > 6 ? '…' : ''}</span>` : ''}
       ${(it.news || []).slice(0, 1).map((n) => `<a class="news" href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a>`).join('')}</li>`).join('');
   }
   $('trendList').addEventListener('click', (e) => { const b = e.target.closest('.trend'); if (b) { $('field').value = b.dataset.q; run(); } });
@@ -106,27 +159,64 @@
 
   // ---------- run a field search ----------
   let LAST = null;
+  // Sources that change by country run once per picked country (or once worldwide); the others run once.
+  const PER_COUNTRY = new Set(['suggest', 'reviews', 'youtube']);
   async function run() {
     const q = $('field').value.trim();
     if (!q) { $('field').focus(); return; }
-    const gl = sel.value, hl = $('lang').value;
+    const hl = $('lang').value;
+    const each = !isAll() && picked.length <= MAX_EACH ? picked : null; // null = worldwide
     const want = new Set([...document.querySelectorAll('#sources input:checked')].map((i) => i.value));
     showTab('field');
+    pop.hidden = true;
     $('fieldEmpty').hidden = true;
     $('fieldOut').hidden = false;
     $('aiOut').hidden = true;
     $('themeBody').innerHTML = '';
     $('lists').innerHTML = '';
+    $('byCountry').hidden = true;
+    $('scopeNote').textContent = each ? (each.length > 1 ? `بحث في ${each.length} دول: ${each.map(nm).join('، ')}` : '') :
+      (isAll() ? 'بحث على مستوى العالم (كل الدول مع بعض).' : `اخترت ${picked.length} دولة، فالبحث اتعمل على مستوى العالم مرة واحدة. اختار ${MAX_EACH} دول أو أقل عشان تشوف كل دولة لوحدها.`);
+    try { await api('ping'); } catch (e) {
+      $('fieldOut').hidden = true;
+      $('fieldEmpty').hidden = false;
+      $('fieldEmpty').innerHTML = esc(e.message);
+      if (/الباسورد|password/i.test(e.message)) openSettings(true);
+      return;
+    }
     const steps = [['suggest', 'البحث في جوجل'], ['freelance', 'الفريلانس'], ['reviews', 'تقييمات التطبيقات'], ['questions', 'المنتديات'], ['youtube', 'تعليقات يوتيوب']].filter(([k]) => want.has(k));
     $('cards').innerHTML = steps.map(([k, n]) => `<div class="card loading" id="card-${k}"><small>${n}</small><b>…</b></div>`).join('');
     $('runBtn').disabled = true;
     const R = {};
+    const per = {}; // per-country counts: { AE: { suggest: n, reviews: n, youtube: n } }
     await Promise.all(steps.map(async ([k]) => {
-      try { R[k] = await api(k, { q, gl, hl }); } catch (e) { R[k] = { error: e.message }; }
+      try {
+        if (PER_COUNTRY.has(k) && each) {
+          const parts = await Promise.all(each.map((g) => api(k, { q, gl: g, hl }).then((r) => ({ g, r })).catch((e) => ({ g, r: { items: [], error: e.message } }))));
+          const seen = new Set();
+          R[k] = { items: [], apps: [] };
+          for (const { g, r } of parts) {
+            (per[g] = per[g] || {})[k] = (r.items || []).length;
+            for (const it of r.items || []) {
+              const key = k === 'suggest' ? norm(it.t) : JSON.stringify([it.t, it.c || '', it.u || '']);
+              if (seen.has(key)) continue;
+              seen.add(key);
+              R[k].items.push({ ...it, gl: g });
+            }
+            if (r.apps) R[k].apps.push(...r.apps.map((a) => ({ ...a, gl: g })));
+            if (r.error && parts.every((p) => p.r.error)) R[k].error = r.error;
+          }
+        } else {
+          R[k] = await api(k, { q, gl: each ? each[0] : '', hl });
+        }
+      } catch (e) { R[k] = { error: e.message }; }
       paintCard(k, R[k]);
     }));
     let bing = [];
-    try { const p = await api('ping'); if (p.bing) bing = (await api('bing', { q, gl, hl })).items; } catch { /* optional */ }
+    try {
+      const p = await api('ping');
+      if (p.bing) bing = (await Promise.all((each || ['US']).map((g) => api('bing', { q, gl: g, hl }).then((r) => r.items.map((x) => ({ ...x, gl: g }))).catch(() => [])))).flat();
+    } catch { /* optional */ }
     $('runBtn').disabled = false;
 
     const groups = $('groupsText').value.split(/\n{1,}/).map((s) => s.trim()).filter((s) => s.length > 8);
@@ -137,11 +227,23 @@
       questions: [...(R.questions?.items || []).map((x) => ({ text: x.t, u: x.u })), ...(R.youtube?.items || []).map((x) => ({ text: x.t, u: x.u })), ...groups.map((t) => ({ text: t }))],
     };
     const T = themes(D, q);
-    LAST = { q, gl, hl, R, D, T, bing, at: new Date().toISOString() };
+    const gl = each ? glKey(each) : 'ALL';
+    LAST = { q, gl, hl, R, D, T, bing, per, at: new Date().toISOString() };
     renderThemes(T);
+    renderByCountry(per, each);
     renderLists(R, bing, groups);
     saveHistory();
     api('log', { q, gl, hl, s: D.suggest.length, f: D.freelance.length, r: D.reviews.length, qs: D.questions.length, top: T.slice(0, 10).map((t) => t.p).join(' | ') }).catch(() => {});
+  }
+  // Same field, country by country: where do people search and complain the most?
+  function renderByCountry(per, each) {
+    if (!each || each.length < 2) return;
+    const rows = each.map((g) => ({ g, ...(per[g] || {}) })).map((r) => ({ ...r, total: (r.suggest || 0) + (r.reviews || 0) * 2 + (r.youtube || 0) }))
+      .sort((a, b) => b.total - a.total);
+    const max = rows[0].total || 1;
+    $('byCountryBody').innerHTML = rows.map((r) => `<tr><td><b>${esc(nm(r.g))}</b></td><td>${r.suggest ?? '-'}</td><td class="bad">${r.reviews ?? '-'}</td><td>${r.youtube ?? '-'}</td>
+      <td><span class="bar"><i style="width:${Math.round(r.total / max * 100)}%"></i></span></td></tr>`).join('');
+    $('byCountry').hidden = false;
   }
   function paintCard(k, r) {
     const el = $('card-' + k);
@@ -180,7 +282,7 @@
       const t = R.freelance.totals || {};
       out.push(block(`💰 مشاريع بيدفعوا فيها — Freelancer ${fmtN(t.freelancer)} · مستقل ${fmtN(t.mostaql)}`, `<ul class="items">${R.freelance.items.map((x) => `<li><span class="tag">${x.src === 'mostaql' ? 'مستقل' : 'Freelancer'}</span> <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>${x.max ? ` <span class="muted" dir="ltr">${fmtN(x.min)}–${fmtN(x.max)} ${esc(x.cur)}${x.bids ? ' · ' + x.bids + ' bids' : ''}</span>` : ''}</li>`).join('')}</ul>`));
     }
-    if (R.reviews?.items) out.push(block(`😠 شكاوى من التطبيقات — ${R.reviews.items.length}`, `<p class="muted small">التطبيقات: ${(R.reviews.apps || []).map((a) => `<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.name)}</a> (${a.rating ? a.rating.toFixed(1) : '-'}★, ${fmtN(a.count)})`).join(' · ')}</p><ul class="items">${R.reviews.items.map((x) => `<li><span class="tag bad">${x.r}★</span> <b>${esc(x.app)}</b>: ${esc(x.t)} — <span class="muted">${esc(x.c)}</span></li>`).join('')}</ul>`));
+    if (R.reviews?.items) out.push(block(`😠 شكاوى من التطبيقات — ${R.reviews.items.length}`, `<p class="muted small">التطبيقات: ${(R.reviews.apps || []).map((a) => `<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.name)}</a> (${a.rating ? a.rating.toFixed(1) : '-'}★, ${fmtN(a.count)}${a.gl ? ', ' + esc(nm(a.gl)) : ''})`).join(' · ')}</p><ul class="items">${R.reviews.items.map((x) => `<li><span class="tag bad">${x.r}★</span> <b>${esc(x.app)}</b>: ${esc(x.t)} — <span class="muted">${esc(x.c)}</span></li>`).join('')}</ul>`));
     if (R.questions?.items) out.push(block(`❓ أسئلة في المنتديات — ${R.questions.items.length}`, `<ul class="items">${R.questions.items.map((x) => `<li><span class="tag">${esc(x.src.split(':').pop())}</span> <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a> <span class="muted">${x.n ? fmtN(x.n) + ' مشاهدة/تعليق' : ''}</span></li>`).join('')}</ul>`));
     if (R.youtube?.items) out.push(block(`▶ تعليقات يوتيوب (أسئلة وشكاوى) — ${R.youtube.items.length}`, `<ul class="items">${R.youtube.items.map((x) => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a> <span class="muted">— ${esc(x.video)}${x.likes ? ' · 👍 ' + x.likes : ''}</span></li>`).join('')}</ul>`));
     if (groups.length) out.push(block(`💬 من الجروبات — ${groups.length}`, `<ul class="items">${groups.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`));
@@ -211,7 +313,7 @@
     box.hidden = false;
     box.textContent = 'الذكاء الاصطناعي بيفكّر… (بيشتغل على جهازك)';
     const lines = LAST.T.slice(0, 20).map((t) => `- ${t.p}: searches ${t.s}, paid jobs ${t.f}, complaints ${t.r}, questions ${t.q}. e.g. ${t.ex.slice(0, 2).map((x) => x.t).join(' / ')}`).join('\n');
-    const prompt = `You help an Egyptian architect in the UAE find small online businesses to build. Field: "${LAST.q}", country: ${names.of(LAST.gl)}.
+    const prompt = `You help an Egyptian architect in the UAE find small online businesses to build. Field: "${LAST.q}", country: ${label(fromKey(LAST.gl))}.
 Here is what people search, pay for, complain about and ask, grouped by topic:
 ${lines}
 Answer in Egyptian Arabic. List the 5 best problems to solve, from the strongest demand. For each: the problem in one line, why the numbers say it is worth it, a product idea (website, tool, app or service), how to make money from it, and how hard it is (easy/medium/hard). Be short and concrete.`;
@@ -250,29 +352,30 @@ Answer in Egyptian Arabic. List the 5 best problems to solve, from the strongest
   }
   function renderHistory() {
     const h = LS.get('hist', []);
-    $('histList').innerHTML = h.length ? h.map((x, i) => `<li><button type="button" class="link" data-i="${i}"><b>${esc(x.q)}</b> · ${esc(names.of(x.gl))}</button> <span class="muted small">${new Date(x.at).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' })} — ${esc(x.top.join('، '))}</span></li>`).join('')
+    $('histList').innerHTML = h.length ? h.map((x, i) => `<li><button type="button" class="link" data-i="${i}"><b>${esc(x.q)}</b> · ${esc(label(fromKey(x.gl)))}</button> <span class="muted small">${new Date(x.at).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' })} — ${esc(x.top.join('، '))}</span></li>`).join('')
       : '<li class="muted">لسه مافيش أبحاث.</li>';
   }
   $('histList').addEventListener('click', (e) => {
     const b = e.target.closest('[data-i]');
     if (!b) return;
     const x = LS.get('hist', [])[b.dataset.i];
-    sel.value = x.gl; $('lang').value = x.hl; $('field').value = x.q; run();
+    setPicked(fromKey(x.gl), true); $('lang').value = x.hl; $('field').value = x.q; run();
   });
 
   // ---------- settings ----------
   const dlg = $('settings');
-  function openSettings() { const c = cfg(); $('setPass').value = c.pass; $('setApi').value = c.api.includes('PASTE') ? '' : c.api; $('setModel').value = c.model; dlg.showModal(); }
-  $('settingsBtn').addEventListener('click', openSettings);
+  function openSettings(bad) { $('passBad').hidden = !bad; const c = cfg(); $('setPass').value = c.pass; $('setApi').value = c.api.includes('PASTE') ? '' : c.api; $('setModel').value = c.model; dlg.showModal(); }
+  $('settingsBtn').addEventListener('click', () => openSettings(false));
   dlg.addEventListener('close', () => {
     if (dlg.returnValue !== 'save') return;
-    LS.set('pass', $('setPass').value.trim());
+    LS.set('pass', $('setPass').value.replace(/[\s"'“”]/g, ''));
     if ($('setApi').value.trim()) LS.set('api', $('setApi').value.trim());
     LS.set('model', $('setModel').value.trim() || 'qwen3:32b');
     toast('اتحفظ');
     trendFile = null; loadTrends();
   });
 
+  renderPicker();
   loadTrends();
-  if (!cfg().pass) setTimeout(openSettings, 400);
+  if (!cfg().pass) setTimeout(() => openSettings(false), 400);
 })();
