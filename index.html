@@ -64,13 +64,19 @@
         <p class="muted small">كام جملة بحث وكام شكوى وكام تعليق يوتيوب لقيناهم في كل دولة. الأعلى = الناس هناك مهتمة أكتر.</p>
         <div class="table-wrap"><table class="themes"><thead><tr><th>الدولة</th><th>🔎 بحث</th><th>😠 شكاوى</th><th>▶ يوتيوب</th><th></th></tr></thead><tbody id="byCountryBody"></tbody></table></div>
       </div>
-      <div class="panel">
-        <div class="row-head"><h2>أهم المشاكل والطلبات</h2>
-          <div class="btns"><button type="button" class="ghost" id="aiBtn">🤖 اقترح مشاريع (الذكاء الاصطناعي)</button><button type="button" class="ghost" id="csvBtn">⬇ Excel</button></div></div>
-        <p class="muted small">كل سطر = موضوع اتكرر. الأرقام = كام مرة ظهر في كل مصدر. <b>الدرجة</b> بتدّي وزن أكبر للناس اللي بتدفع، وبعدها اللي بتشتكي.</p>
-        <div class="table-wrap"><table class="themes"><thead><tr><th>الموضوع</th><th title="اقتراحات جوجل">🔎 بحث</th><th title="مشاريع فريلانس">💰 بيدفعوا</th><th title="تقييمات سيئة">😠 شكاوى</th><th title="أسئلة في المنتديات ويوتيوب والجروبات">❓ أسئلة</th><th>الدرجة</th></tr></thead><tbody id="themeBody"></tbody></table></div>
+      <div class="panel" id="probPanel">
+        <div class="row-head"><h2>المشاكل اللي الناس عايزة لها حل</h2>
+          <div class="btns"><button type="button" class="ghost" id="probAgain">🔄 حلّل تاني</button><button type="button" class="ghost" id="aiBtn">🤖 اقترح مشاريع</button><button type="button" class="ghost" id="csvBtn">⬇ Excel</button></div></div>
+        <p class="muted small">الذكاء الاصطناعي اللي على جهازك قرا كلام الناس وجمّعه في مشاكل بجمل واضحة. <b>الأرقام حقيقية</b>: الصفحة عدّت كل جملة فيها كلام عن المشكلة دي. <b>المشاريع المدفوعة</b> أقوى دليل (ناس بتدفع فلوس)، وبعدها <b>الشكاوى</b> من تطبيقات موجودة.</p>
+        <p class="prob-status" id="probStatus" hidden></p>
+        <div class="probs" id="probList"></div>
         <div class="ai-out" id="aiOut" hidden></div>
       </div>
+      <details class="panel list" id="themesBox">
+        <summary>🔤 كلمات متكررة (عدّ بسيط من غير ذكاء اصطناعي)</summary>
+        <p class="muted small">كل سطر = كلمة أو جملة اتكررت. الأرقام = كام مرة ظهرت في كل مصدر. <b>الدرجة</b> بتدّي وزن أكبر للناس اللي بتدفع، وبعدها اللي بتشتكي.</p>
+        <div class="table-wrap"><table class="themes"><thead><tr><th>الموضوع</th><th title="اقتراحات جوجل">🔎 بحث</th><th title="مشاريع فريلانس">💰 بيدفعوا</th><th title="تقييمات سيئة">😠 شكاوى</th><th title="أسئلة في المنتديات ويوتيوب والجروبات">❓ أسئلة</th><th>الدرجة</th></tr></thead><tbody id="themeBody"></tbody></table></div>
+      </details>
       <div class="lists" id="lists"></div>
     </div>
   </section>
@@ -108,7 +114,7 @@
     <label class="fld"><span>الباسورد</span><input id="setPass" type="text" dir="ltr" spellcheck="false" autocomplete="current-password"></label>
     <p class="muted small">الباسورد في شيت <b>Search Radar Database</b> (درايف ← My Business ← Search Radar)، تاب <b>Password</b>، الخانة <b>A2</b> (الصف التاني).</p>
     <label class="fld"><span>رابط الـ API</span><input id="setApi" type="url" dir="ltr"></label>
-    <label class="fld"><span>موديل الذكاء الاصطناعي على جهازك (Ollama)</span><input id="setModel" dir="ltr" placeholder="qwen3:32b"></label>
+    <label class="fld"><span>موديل الذكاء الاصطناعي على جهازك (Ollama)</span><input id="setModel" dir="ltr" placeholder="تلقائي (qwen3:30b-a3b)"></label>
     <p class="muted small">الذكاء الاصطناعي بيشتغل لما تفتح الصفحة من جهازك وOllama شغال، ومتظبط فيه OLLAMA_ORIGINS على رابط الصفحة.</p>
     <div class="btns"><button class="primary" value="save">حفظ</button><button class="ghost" value="cancel">إلغاء</button></div>
   </form>
@@ -116,6 +122,8 @@
 
 <div class="toast" id="toast" hidden></div>
 <script src="countries.js"></script>
+<script src="direct.js"></script>
+<script src="ai.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

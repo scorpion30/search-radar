@@ -8,7 +8,7 @@
     get: (k, d) => { try { const v = localStorage.getItem('radar-' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set: (k, v) => { try { localStorage.setItem('radar-' + k, JSON.stringify(v)); } catch { /* private mode */ } },
   };
-  const cfg = () => ({ api: LS.get('api', DEFAULT_API), pass: LS.get('pass', ''), model: LS.get('model', 'qwen3:32b') });
+  const cfg = () => ({ api: LS.get('api', DEFAULT_API), pass: LS.get('pass', ''), model: LS.get('model', '') });
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtN = (n) => Number(n || 0).toLocaleString('en-US');
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 3500); }
@@ -161,6 +161,29 @@
   let LAST = null;
   // Sources that change by country run once per picked country (or once worldwide); the others run once.
   const PER_COUNTRY = new Set(['suggest', 'reviews', 'youtube']);
+  // Freelancer, forums and App Store answer the browser directly (the visitor's own connection is not blocked like
+  // Google's shared servers). Mostaql, Google and YouTube still go through our Apps Script.
+  const D_ = () => window.RadarDirect;
+  async function source(k, q, g, hl) {
+    if (k === 'freelance') {
+      const [a, b] = await Promise.allSettled([D_().freelancer(q), api('freelance', { q, gl: g, hl })]);
+      const fl = a.status === 'fulfilled' ? a.value : null, srv = b.status === 'fulfilled' ? b.value : null;
+      if (!fl && !srv) throw new Error(b.reason?.message || a.reason?.message || 'الفريلانس ماردّش');
+      const most = (srv?.items || []).filter((x) => x.src === 'mostaql');
+      const items = [...(fl ? fl.items : (srv.items || []).filter((x) => x.src !== 'mostaql')), ...most];
+      return { items, totals: { freelancer: fl ? fl.total : srv?.totals?.freelancer || 0, mostaql: srv?.totals?.mostaql || most.length } };
+    }
+    if (k === 'questions') {
+      const [a, b] = await Promise.allSettled([D_().questions(q), api('questions', { q, gl: g, hl })]);
+      const items = [], seen = new Set();
+      [a, b].forEach((x) => x.status === 'fulfilled' && (x.value.items || []).forEach((it) => { if (!seen.has(it.u)) { seen.add(it.u); items.push(it); } }));
+      if (!items.length && a.status === 'rejected' && b.status === 'rejected') throw new Error(a.reason?.message || 'المنتديات ماردّتش');
+      return { items };
+    }
+    if (k === 'reviews') { try { return await D_().reviews(q, g); } catch { return api('reviews', { q, gl: g, hl }); } }
+    return api(k, { q, gl: g, hl });
+  }
+
   async function run() {
     const q = $('field').value.trim();
     if (!q) { $('field').focus(); return; }
@@ -172,6 +195,8 @@
     $('fieldEmpty').hidden = true;
     $('fieldOut').hidden = false;
     $('aiOut').hidden = true;
+    $('probList').innerHTML = '';
+    $('probStatus').hidden = true;
     $('themeBody').innerHTML = '';
     $('lists').innerHTML = '';
     $('byCountry').hidden = true;
@@ -192,7 +217,7 @@
     await Promise.all(steps.map(async ([k]) => {
       try {
         if (PER_COUNTRY.has(k) && each) {
-          const parts = await Promise.all(each.map((g) => api(k, { q, gl: g, hl }).then((r) => ({ g, r })).catch((e) => ({ g, r: { items: [], error: e.message } }))));
+          const parts = await Promise.all(each.map((g) => source(k, q, g, hl).then((r) => ({ g, r })).catch((e) => ({ g, r: { items: [], error: e.message } }))));
           const seen = new Set();
           R[k] = { items: [], apps: [] };
           for (const { g, r } of parts) {
@@ -207,7 +232,7 @@
             if (r.error && parts.every((p) => p.r.error)) R[k].error = r.error;
           }
         } else {
-          R[k] = await api(k, { q, gl: each ? each[0] : '', hl });
+          R[k] = await source(k, q, each ? each[0] : '', hl);
         }
       } catch (e) { R[k] = { error: e.message }; }
       paintCard(k, R[k]);
@@ -223,16 +248,17 @@
     const D = {
       suggest: (R.suggest?.items || []).map((x) => ({ text: x.t, u: 'https://www.google.com/search?q=' + encodeURIComponent(x.t) })),
       freelance: (R.freelance?.items || []).map((x) => ({ text: x.t + ' ' + (x.d || ''), u: x.u })),
-      reviews: (R.reviews?.items || []).map((x) => ({ text: x.t + '. ' + String(x.c).slice(0, 220) })),
+      reviews: (R.reviews?.items || []).map((x) => ({ text: x.t + '. ' + String(x.c).slice(0, 220), u: (R.reviews.apps || []).find((a) => a.name === x.app)?.u })),
       questions: [...(R.questions?.items || []).map((x) => ({ text: x.t, u: x.u })), ...(R.youtube?.items || []).map((x) => ({ text: x.t, u: x.u })), ...groups.map((t) => ({ text: t }))],
     };
     const T = themes(D, q);
     const gl = each ? glKey(each) : 'ALL';
-    LAST = { q, gl, hl, R, D, T, bing, per, at: new Date().toISOString() };
+    LAST = { q, gl, hl, R, D, T, P: null, bing, per, at: new Date().toISOString() };
     renderThemes(T);
     renderByCountry(per, each);
     renderLists(R, bing, groups);
     saveHistory();
+    runProblems();
     api('log', { q, gl, hl, s: D.suggest.length, f: D.freelance.length, r: D.reviews.length, qs: D.questions.length, top: T.slice(0, 10).map((t) => t.p).join(' | ') }).catch(() => {});
   }
   // Same field, country by country: where do people search and complain the most?
@@ -291,11 +317,66 @@
     $('lists').innerHTML = out.join('');
   }
 
+  // ---------- the problem list (your AI on this computer) ----------
+  const KIND = { s: 'بحث', f: 'مشروع مدفوع', r: 'شكوى', q: 'سؤال' };
+  function countsLine(c) {
+    const parts = [];
+    if (c.f) parts.push('<b class="pay">' + c.f + ' ' + (c.f === 1 ? 'مشروع مدفوع' : 'مشاريع مدفوعة') + '</b>');
+    if (c.r) parts.push('<b class="bad">' + c.r + ' ' + (c.r === 1 ? 'شكوى' : 'شكاوى') + '</b>');
+    if (c.q) parts.push('<b>' + c.q + ' ' + (c.q === 1 ? 'سؤال' : 'أسئلة') + '</b>');
+    if (c.s) parts.push('<b>' + c.s + ' بحث</b>');
+    return parts.join(' + ');
+  }
+  const exLi = (x) => '<li><span class="tag t-' + x.k + '">' + KIND[x.k] + '</span> ' + (x.u ? '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.text.slice(0, 220)) + '</a>' : esc(x.text.slice(0, 220))) + '</li>';
+  function renderProblems(P) {
+    if (!P.problems.length) { $('probList').innerHTML = '<p class="muted">الذكاء الاصطناعي مالقاش مشاكل واضحة في الكلام ده. جرّب "حلّل تاني"، أو مجال أوسع، أو لغة تانية.</p>'; return; }
+    $('probList').innerHTML = P.problems.map((p, i) => '<article class="prob v-' + p.v + '">' +
+      '<div class="prob-top"><span class="num">' + (i + 1) + '</span><span class="badge b-' + p.v + '">' + p.vText + '</span></div>' +
+      '<h3>' + esc(p.title) + ': <span class="counts">' + countsLine(p.c) + '</span></h3>' +
+      (p.need ? '<p class="need">💡 الحل اللي محتاجينه: ' + esc(p.need) + '</p>' : '') +
+      '<ul class="items ex3">' + p.ex.slice(0, 3).map(exLi).join('') + '</ul>' +
+      (p.ex.length > 3 ? '<details class="more"><summary>كل الأمثلة (' + p.ex.length + ')</summary><ul class="items">' + p.ex.slice(3).map(exLi).join('') + '</ul></details>' : '') +
+      '<p class="muted small">الكلمات اللي اتعدّت: <span dir="auto">' + esc(p.words.join('، ')) + '</span></p>' +
+      '</article>').join('');
+  }
+  async function runProblems() {
+    if (!LAST) return;
+    const st = $('probStatus');
+    st.hidden = false; st.className = 'prob-status';
+    st.textContent = 'بنجهّز الكلام للذكاء الاصطناعي…';
+    $('probList').innerHTML = '';
+    $('probAgain').disabled = true;
+    const t0 = Date.now();
+    try {
+      if (!window.RadarAI) throw new Error('no-ai');
+      const P = await window.RadarAI.problems({ field: LAST.q, country: label(fromKey(LAST.gl)), D: LAST.D, model: cfg().model, onStatus: (t) => { st.textContent = t + ' (ممكن ياخد دقيقة أو اتنين)'; } });
+      LAST.P = P;
+      st.textContent = 'خلص في ' + Math.round((Date.now() - t0) / 1000) + ' ثانية · قرا ' + P.read + ' جملة وعدّ في ' + P.total + ' (' + P.model + ')';
+      st.classList.add('done');
+      renderProblems(P);
+    } catch (e) {
+      const m = String(e.message || e);
+      st.classList.add('bad');
+      st.innerHTML = m === 'few-items' ? 'الكلام اللي اتجمع قليل أوي عشان يتحلل. جرّب مجال أوسع أو لغة تانية.'
+        : /no-model/.test(m) ? 'Ollama شغال بس مفيهوش موديل. نزّل واحد: <code dir="ltr">ollama pull qwen3:30b-a3b</code>'
+        : /fetch|network|Failed|abort|timeout|no-ai/i.test(m) ? 'المشاكل بتطلع من الذكاء الاصطناعي اللي على جهازك (Ollama)، ومقدرتش أوصل له. افتح الصفحة من الكمبيوتر وخلي Ollama شغال (ومتظبط فيه <code dir="ltr">OLLAMA_ORIGINS=https://scorpion30.github.io</code>)، وبعدين دوس "حلّل تاني". لحد كده شوف «كلمات متكررة» تحت.'
+        : 'التحليل وقف: ' + esc(m) + ' — دوس "حلّل تاني".';
+      $('themesBox').open = true;
+    } finally { $('probAgain').disabled = false; }
+  }
+  $('probAgain').addEventListener('click', runProblems);
+
   // ---------- export ----------
   $('csvBtn').addEventListener('click', () => {
     if (!LAST) return;
-    const rows = [['Topic', 'Searches', 'Paid jobs', 'Complaints', 'Questions', 'Score', 'Examples']]
-      .concat(LAST.T.map((t) => [t.p, t.s, t.f, t.r, t.q, t.score, t.ex.map((x) => x.t).join(' || ')]));
+    const rows = [];
+    if (LAST.P?.problems.length) {
+      rows.push(['Problem', 'Solution needed', 'Paid jobs', 'Complaints', 'Questions', 'Searches', 'Demand', 'Examples']);
+      LAST.P.problems.forEach((p) => rows.push([p.title, p.need, p.c.f, p.c.r, p.c.q, p.c.s, p.vText, p.ex.slice(0, 5).map((x) => x.text).join(' || ')]));
+      rows.push([]);
+    }
+    rows.push(['Topic', 'Searches', 'Paid jobs', 'Complaints', 'Questions', 'Score', 'Examples']);
+    LAST.T.forEach((t) => rows.push([t.p, t.s, t.f, t.r, t.q, t.score, t.ex.map((x) => x.t).join(' || ')]));
     rows.push([], ['Source', 'Text', 'Link']);
     for (const [k, list] of Object.entries(LAST.D)) list.forEach((x) => rows.push([k, x.text, x.u || '']));
     const csv = '﻿' + rows.map((r) => r.map((c) => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
@@ -311,16 +392,16 @@
     if (!LAST) return;
     const box = $('aiOut');
     box.hidden = false;
-    box.textContent = 'الذكاء الاصطناعي بيفكّر… (بيشتغل على جهازك)';
-    const lines = LAST.T.slice(0, 20).map((t) => `- ${t.p}: searches ${t.s}, paid jobs ${t.f}, complaints ${t.r}, questions ${t.q}. e.g. ${t.ex.slice(0, 2).map((x) => x.t).join(' / ')}`).join('\n');
-    const prompt = `You help an Egyptian architect in the UAE find small online businesses to build. Field: "${LAST.q}", country: ${label(fromKey(LAST.gl))}.
-Here is what people search, pay for, complain about and ask, grouped by topic:
-${lines}
-Answer in Egyptian Arabic. List the 5 best problems to solve, from the strongest demand. For each: the problem in one line, why the numbers say it is worth it, a product idea (website, tool, app or service), how to make money from it, and how hard it is (easy/medium/hard). Be short and concrete.`;
+    if (!LAST.P?.problems.length) { box.textContent = 'استنى لما قايمة المشاكل تخلص الأول (أو دوس "حلّل تاني").'; return; }
+    box.textContent = 'الذكاء الاصطناعي بيفكّر في مشاريع… (بيشتغل على جهازك)';
+    const NL = String.fromCharCode(10);
+    const lines = LAST.P.problems.map((p, i) => (i + 1) + '. ' + p.title + ' — paid jobs ' + p.c.f + ', complaints ' + p.c.r + ', questions ' + p.c.q + ', searches ' + p.c.s + '. e.g. ' + p.ex.slice(0, 2).map((x) => x.text.slice(0, 120)).join(' / ')).join(NL);
+    const prompt = 'You help a person find small online businesses to build. Field: "' + LAST.q + '", country: ' + label(fromKey(LAST.gl)) + '.' + NL + 'These are the problems people have, with real counts (paid freelance jobs are the strongest sign, then complaints about existing apps):' + NL + lines + NL + NL + 'Answer in Egyptian Arabic. Pick the 3 best problems to solve. For each: the problem in one line, why the numbers say it is worth it, a product idea (website, tool, app or service), how to make money from it, and how hard it is (سهل/متوسط/صعب). Be short and concrete.';
     try {
-      const r = await fetch('http://localhost:11434/api/generate', { method: 'POST', body: JSON.stringify({ model: cfg().model, prompt, stream: false, think: false }) });
+      const m = await window.RadarAI.pickModel(cfg().model);
+      const r = await fetch(window.RadarAI.OLLAMA + '/api/chat', { method: 'POST', body: JSON.stringify({ model: m, stream: false, think: true, options: { num_ctx: 16384, num_predict: 6000 }, messages: [{ role: 'user', content: prompt }] }) });
       const j = await r.json();
-      box.innerHTML = esc((j.response || j.error || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim()).replace(/\n/g, '<br>');
+      box.innerHTML = esc(((j.message && j.message.content) || j.error || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim()).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(NL).join('<br>');
     } catch {
       box.innerHTML = 'مقدرتش أوصل لـ Ollama. لازم تكون فاتح الصفحة من جهازك وOllama شغال، ومتظبط فيه <code dir="ltr">OLLAMA_ORIGINS=https://scorpion30.github.io</code>.';
     }
@@ -370,7 +451,7 @@ Answer in Egyptian Arabic. List the 5 best problems to solve, from the strongest
     if (dlg.returnValue !== 'save') return;
     LS.set('pass', $('setPass').value.replace(/[\s"'“”]/g, ''));
     if ($('setApi').value.trim()) LS.set('api', $('setApi').value.trim());
-    LS.set('model', $('setModel').value.trim() || 'qwen3:32b');
+    LS.set('model', $('setModel').value.trim());
     toast('اتحفظ');
     trendFile = null; loadTrends();
   });
