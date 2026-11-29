@@ -359,6 +359,13 @@
     return parts.join(' + ');
   }
   const exLi = (x) => '<li><span class="tag t-' + x.k + '">' + KIND[x.k] + '</span> ' + (x.u ? '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.text.slice(0, 220)) + '</a>' : esc(x.text.slice(0, 220))) + '</li>';
+  function kpLine(p) {
+    const v = window.RadarKP && window.RadarKP.volumeFor(p.words);
+    if (!v) return '';
+    if (!v.n) return '<p class="kpv muted small">🔢 مالقيتش الكلمات دي في ملف Keyword Planner.</p>';
+    return '<p class="kpv">🔢 حوالي <b dir="ltr">' + v.text + '</b> بحث في الشهر على جوجل <span class="muted small">(' + v.n + ' كلمة: ' + esc(v.top.join('، ')) + ')</span></p>';
+  }
+  document.addEventListener('radar-kp', () => { if (LAST && LAST.P) renderProblems(LAST.P); });
   function renderProblems(P) {
     if (!P.problems.length) { $('probList').innerHTML = '<p class="muted">الذكاء الاصطناعي مالقاش مشاكل واضحة في الكلام ده. جرّب "حلّل تاني"، أو مجال أوسع، أو لغة تانية.</p>'; return; }
     const by = $('probSort').value;
@@ -370,6 +377,7 @@
       '<div class="prob-top"><span class="num">' + (i + 1) + '</span><span class="badge b-' + p.v + '">' + p.vText + '</span></div>' +
       '<h3>' + esc(p.title) + ': <span class="counts">' + countsLine(p.c) + '</span></h3>' +
       (p.need ? '<p class="need">💡 الحل اللي محتاجينه: ' + esc(p.need) + '</p>' : '') +
+      kpLine(p) +
       '<ul class="items ex3">' + p.ex.slice(0, 3).map(exLi).join('') + '</ul>' +
       (p.ex.length > 3 ? '<details class="more"><summary>كل الأمثلة (' + p.ex.length + ')</summary><ul class="items">' + p.ex.slice(3).map(exLi).join('') + '</ul></details>' : '') +
       '<p class="muted small">الكلمات اللي اتعدّت: <span dir="auto">' + esc(p.words.join('، ')) + '</span></p>' +

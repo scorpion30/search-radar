@@ -135,3 +135,10 @@ dialog .fld input { min-width: 0; }
 .trend .ar { display: block; font-weight: 600; font-size: 13px; color: var(--accent); margin-top: 2px; }
 .trend .ar:empty { display: none; }
 .sort-help { margin: 4px 0 0; }
+.steps { margin: 6px 0 10px; padding-inline-start: 20px; line-height: 1.9; }
+.kp-load, .kp-filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 8px 0; }
+.file-btn { cursor: pointer; display: inline-flex; align-items: center; }
+#kpFind { font: inherit; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); min-width: 200px; }
+.up { color: var(--pay); font-weight: 700; } .down { color: var(--bad); font-weight: 700; }
+td.bad, span.bad, b.bad { color: var(--bad); }
+.prob .kpv { margin: 4px 0; font-size: 14px; }

@@ -7,7 +7,7 @@
 <title>Search Radar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261129d">
+<link rel="stylesheet" href="style.css?v=20261129e">
 </head>
 <body>
 <header class="top">
@@ -41,6 +41,7 @@
   <nav class="tabs" id="tabs">
     <button type="button" data-tab="trend" class="on">🔥 الرايج دلوقتي</button>
     <button type="button" data-tab="field">🔎 نتايج المجال</button>
+    <button type="button" data-tab="kp">🔢 أرقام جوجل</button>
     <button type="button" data-tab="groups">💬 بوستات الجروبات</button>
     <button type="button" data-tab="site">🌐 موقعنا</button>
     <button type="button" data-tab="history">🕘 أبحاث سابقة</button>
@@ -98,6 +99,38 @@
     </div>
   </section>
 
+  <section class="tab" id="tab-kp" hidden>
+    <div class="panel">
+      <h2>عدد البحث الحقيقي من Google Keyword Planner</h2>
+      <ol class="muted small steps">
+        <li>افتح <a href="https://ads.google.com/aw/keywordplanner/home" target="_blank" rel="noopener">Keyword Planner</a> ← <b>Discover new keywords</b>، واكتب كلمة أو أكتر (افصل بفاصلة)، واختار الدولة واللغة.</li>
+        <li>دوس <b>Download keyword ideas</b> ← <b>.csv</b>.</li>
+        <li>اختار الملف هنا. تقدر تحط كذا ملف (دول أو مجالات مختلفة) وعلّم «ضيف على اللي موجود».</li>
+      </ol>
+      <div class="kp-load">
+        <label class="ghost file-btn">📄 اختار ملف CSV<input type="file" id="kpFile" accept=".csv,text/csv" multiple hidden></label>
+        <label class="cbox"><input type="checkbox" id="kpAdd" checked> ضيف على اللي موجود</label>
+        <button type="button" class="ghost" id="kpClear">🗑 امسح الأرقام</button>
+      </div>
+      <p class="small" id="kpInfo"></p>
+      <div class="kp-filters">
+        <input id="kpFind" type="search" placeholder="دوّر في الكلمات…">
+        <label class="sort-by">رتّب حسب:
+          <select id="kpSort">
+            <option value="v">🔎 الأكتر بحثًا في الشهر</option>
+            <option value="yoy">📈 الأكتر زيادة عن السنة اللي فاتت</option>
+            <option value="m3">📈 الأكتر زيادة آخر 3 شهور</option>
+            <option value="bid">💰 المعلنين بيدفعوا فيها أكتر</option>
+          </select>
+        </label>
+        <label class="cbox paid-only"><input type="checkbox" id="kpGap"> ❌ بس اللي مالهاش صفحة في موقعنا</label>
+        <label class="cbox"><input type="checkbox" id="kpLow"> منافسة قليلة بس (Low)</label>
+      </div>
+      <div class="table-wrap" id="kpTable" hidden><table class="themes"><thead><tr><th>الكلمة</th><th>بحث في الشهر</th><th>آخر 3 شهور</th><th>عن السنة اللي فاتت</th><th>المنافسة</th><th>المعلن بيدفع (أعلى)</th><th>صفحة في موقعنا</th></tr></thead><tbody id="kpBody"></tbody></table></div>
+      <p class="muted small">الأرقام بتتحفظ في المتصفح ده بس. «صفحة في موقعنا» تقريبي: الصفحة بتقارن الكلمة بأسماء صفحات filemanagertoolkit.com.</p>
+    </div>
+  </section>
+
   <section class="tab" id="tab-groups" hidden>
     <div class="panel">
       <h2>بوستات من جروبات فيسبوك أو أي مكان</h2>
@@ -138,9 +171,10 @@
 </dialog>
 
 <div class="toast" id="toast" hidden></div>
-<script src="countries.js?v=20261129d"></script>
-<script src="direct.js?v=20261129d"></script>
-<script src="ai.js?v=20261129d"></script>
-<script src="app.js?v=20261129d"></script>
+<script src="countries.js?v=20261129e"></script>
+<script src="direct.js?v=20261129e"></script>
+<script src="ai.js?v=20261129e"></script>
+<script src="kp.js?v=20261129e"></script>
+<script src="app.js?v=20261129e"></script>
 </body>
 </html>
