@@ -69,6 +69,15 @@
           <div class="btns"><button type="button" class="ghost" id="probAgain">🔄 حلّل تاني</button><button type="button" class="ghost" id="aiBtn">🤖 اقترح مشاريع</button><button type="button" class="ghost" id="csvBtn">⬇ Excel</button></div></div>
         <p class="muted small">الذكاء الاصطناعي اللي على جهازك قرا كلام الناس وجمّعه في مشاكل بجمل واضحة. <b>الأرقام حقيقية</b>: الصفحة عدّت كل جملة فيها كلام عن المشكلة دي. <b>المشاريع المدفوعة</b> أقوى دليل (ناس بتدفع فلوس)، وبعدها <b>الشكاوى</b> من تطبيقات موجودة.</p>
         <p class="prob-status" id="probStatus" hidden></p>
+        <label class="sort-by" id="sortBox">رتّب حسب:
+          <select id="probSort">
+            <option value="score">الطلب الأقوى (كل المصادر)</option>
+            <option value="s">🔎 الأكتر بحثًا</option>
+            <option value="f">💰 الأكتر مشاريع مدفوعة</option>
+            <option value="r">😠 الأكتر شكاوى</option>
+            <option value="q">❓ الأكتر أسئلة</option>
+          </select>
+        </label>
         <div class="probs" id="probList"></div>
         <div class="ai-out" id="aiOut" hidden></div>
       </div>

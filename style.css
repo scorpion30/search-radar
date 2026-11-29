@@ -128,3 +128,6 @@ dialog .fld input { min-width: 0; }
 .prob .items { font-size: 13px; }
 .prob .more summary { cursor: pointer; font-size: 13px; color: var(--accent); margin-top: 6px; }
 #themesBox summary { font-weight: 700; }
+
+.sort-by { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; margin: 4px 0 2px; }
+.sort-by select { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
