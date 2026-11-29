@@ -39,6 +39,7 @@ function handle_(p) {
       case 'youtube': return out_({ ok: true, items: youtube_(q, gl, hl) });
       case 'bing': return out_({ ok: true, items: bing_(q, gl, hl) });
       case 'misses': return out_({ ok: true, items: misses_() });
+      case 'translate': return out_({ ok: true, items: translate_(p.q, p.to) });
       case 'log': return out_(logRun_(p));
       default: return out_({ ok: false, error: 'unknown-action' });
     }
@@ -269,4 +270,22 @@ function selfTest() {
   Logger.log('freelance ' + freelance_('excel', 'en').items.length);
   Logger.log('reviews ' + reviews_('invoice', 'AE').items.length);
   Logger.log('questions ' + questions_('invoice', 'en').length);
+}
+
+// Arabic (or another language) for a list of short texts. q = JSON array, up to 60 texts. Cached 6 hours.
+function translate_(q, to) {
+  to = String(to || 'ar').replace(/[^a-z-]/gi, '').slice(0, 5) || 'ar';
+  var list = [];
+  try { list = JSON.parse(q || '[]'); } catch (e) { return []; }
+  list = list.slice(0, 60).map(function (t) { return String(t || '').slice(0, 300); });
+  var cache = CacheService.getScriptCache();
+  var keys = list.map(function (t) { return 'tr:' + to + ':' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, t, Utilities.Charset.UTF_8)); });
+  var got = cache.getAll(keys);
+  return list.map(function (t, i) {
+    if (got[keys[i]] != null) return got[keys[i]];
+    var r = '';
+    try { r = LanguageApp.translate(t, '', to); } catch (e) { r = ''; }
+    if (r) cache.put(keys[i], r, 21600);
+    return r;
+  });
 }

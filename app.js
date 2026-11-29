@@ -110,15 +110,37 @@
       }
     }
     const bySearch = $('trendSort').value !== 'geos';
+    $('trendHelp').innerHTML = bySearch
+      ? '<b>الأكتر بحثًا</b> = الموضوع اللي اتعمل عليه بحث أكتر (الرقم الأخضر)، حتى لو في دولة واحدة بس.'
+      : '<b>الموجود في دول أكتر</b> = الموضوع اللي رايج في عدد دول أكبر في نفس الوقت (مكتوب جنبه "X دول")، حتى لو البحث عليه أقل. ده بيوريك الاهتمام المنتشر، مش اهتمام بلد واحدة.';
     const items = [...by.values()].sort((a, b) => (bySearch ? b.n - a.n || b.geos.length - a.geos.length : b.geos.length - a.geos.length || b.n - a.n)).slice(0, 150);
     if (!items.length) { $('trendList').innerHTML = '<li class="muted">مافيش بيانات للدول دي النهارده.</li>'; return; }
     const many = list.length > 1;
-    $('trendList').innerHTML = items.map((it) => `<li><button type="button" class="trend" data-q="${esc(it.t)}"><b>${esc(it.t)}</b><span class="traffic" dir="ltr">${fmtTraffic(it.n)}</span></button>
+    $('trendList').innerHTML = items.map((it) => `<li><button type="button" class="trend" data-q="${esc(it.t)}"><b>${esc(it.t)}${isForeign(it.t) ? `<small class="ar" data-src="${esc(it.t)}">${esc(TR[it.t] || '')}</small>` : ''}</b><span class="traffic" dir="ltr">${fmtTraffic(it.n)}</span></button>
       ${many ? `<span class="where">${it.geos.length > 1 ? `<b>${it.geos.length} دول:</b> ` : ''}${esc(it.geos.slice(0, 6).map(nm).join('، '))}${it.geos.length > 6 ? '…' : ''}</span>` : ''}
       ${(it.news || []).slice(0, 1).map((n) => `<a class="news" href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a>`).join('')}</li>`).join('');
+    translateShown();
   }
   try { $('trendSort').value = LS.get('tsort', 'n') || 'n'; } catch { /* default */ }
   $('trendSort').addEventListener('change', () => { LS.set('tsort', $('trendSort').value); loadTrends(); });
+  // Foreign words get their Arabic meaning under them (free Google translation through our Apps Script, kept in this browser).
+  const isForeign = (t) => !/[\u0600-\u06FF]/.test(t) && /\p{L}/u.test(t);
+  const TR = LS.get('tr', {}) || {};
+  async function translateShown() {
+    const els = [...document.querySelectorAll('#trendList .ar')];
+    const need = [...new Set(els.filter((e) => !TR[e.dataset.src]).map((e) => e.dataset.src))];
+    for (let i = 0; i < need.length; i += 40) {
+      const part = need.slice(i, i + 40);
+      try {
+        const r = await api('translate', { q: JSON.stringify(part), to: 'ar' });
+        part.forEach((t, k) => { if (r.items[k] && r.items[k] !== t) TR[t] = r.items[k]; });
+      } catch { break; }
+    }
+    const keys = Object.keys(TR);
+    if (keys.length > 3000) keys.slice(0, keys.length - 3000).forEach((k) => delete TR[k]);
+    LS.set('tr', TR);
+    els.forEach((e) => { e.textContent = TR[e.dataset.src] || ''; });
+  }
   $('trendList').addEventListener('click', (e) => { const b = e.target.closest('.trend'); if (b) { $('field').value = b.dataset.q; run(); } });
 
   // ---------- text analysis: group everything into themes ----------
