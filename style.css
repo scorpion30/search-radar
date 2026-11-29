@@ -131,3 +131,4 @@ dialog .fld input { min-width: 0; }
 
 .sort-by { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; margin: 4px 0 2px; }
 .sort-by select { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.paid-only { display: inline-flex; margin-inline-start: 14px; font-weight: 700; color: var(--pay); }

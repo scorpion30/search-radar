@@ -109,13 +109,16 @@
         by.set(k, e);
       }
     }
-    const items = [...by.values()].sort((a, b) => b.geos.length - a.geos.length || b.n - a.n).slice(0, 150);
+    const bySearch = $('trendSort').value !== 'geos';
+    const items = [...by.values()].sort((a, b) => (bySearch ? b.n - a.n || b.geos.length - a.geos.length : b.geos.length - a.geos.length || b.n - a.n)).slice(0, 150);
     if (!items.length) { $('trendList').innerHTML = '<li class="muted">مافيش بيانات للدول دي النهارده.</li>'; return; }
     const many = list.length > 1;
     $('trendList').innerHTML = items.map((it) => `<li><button type="button" class="trend" data-q="${esc(it.t)}"><b>${esc(it.t)}</b><span class="traffic" dir="ltr">${fmtTraffic(it.n)}</span></button>
       ${many ? `<span class="where">${it.geos.length > 1 ? `<b>${it.geos.length} دول:</b> ` : ''}${esc(it.geos.slice(0, 6).map(nm).join('، '))}${it.geos.length > 6 ? '…' : ''}</span>` : ''}
       ${(it.news || []).slice(0, 1).map((n) => `<a class="news" href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a>`).join('')}</li>`).join('');
   }
+  try { $('trendSort').value = LS.get('tsort', 'n') || 'n'; } catch { /* default */ }
+  $('trendSort').addEventListener('change', () => { LS.set('tsort', $('trendSort').value); loadTrends(); });
   $('trendList').addEventListener('click', (e) => { const b = e.target.closest('.trend'); if (b) { $('field').value = b.dataset.q; run(); } });
 
   // ---------- text analysis: group everything into themes ----------
@@ -286,7 +289,7 @@
 
   function renderThemes(T) {
     const by = $('probSort').value;
-    T = T.slice().sort((a, b) => (b[by] || 0) - (a[by] || 0) || b.score - a.score);
+    T = T.filter((t) => !$('paidOnly').checked || t.f > 0).sort((a, b) => (b[by] || 0) - (a[by] || 0) || b.score - a.score);
     if (!T.length) { $('themeBody').innerHTML = '<tr><td colspan="6" class="muted">مافيش مواضيع متكررة كفاية. جرّب كلمة أوسع أو لغة تانية.</td></tr>'; return; }
     const max = T[0].score || 1;
     $('themeBody').innerHTML = T.map((t, i) => `<tr data-i="${i}"><td><button type="button" class="link th">${esc(t.p)}</button></td>
@@ -334,7 +337,9 @@
     if (!P.problems.length) { $('probList').innerHTML = '<p class="muted">الذكاء الاصطناعي مالقاش مشاكل واضحة في الكلام ده. جرّب "حلّل تاني"، أو مجال أوسع، أو لغة تانية.</p>'; return; }
     const by = $('probSort').value;
     const val = (p) => (by === 'score' ? p.score : p.c[by]);
-    const list = P.problems.slice().sort((a, b) => val(b) - val(a) || b.score - a.score);
+    const paid = $('paidOnly').checked;
+    const list = P.problems.filter((p) => !paid || p.c.f > 0).sort((a, b) => val(b) - val(a) || b.score - a.score);
+    if (!list.length) { $('probList').innerHTML = '<p class="muted">مافيش مشكلة هنا عليها مشاريع مدفوعة. شيل علامة 💰 عشان تشوف الباقي، أو شوف قايمة «مشاريع بيدفعوا فيها» تحت.</p>'; return; }
     $('probList').innerHTML = list.map((p, i) => '<article class="prob v-' + p.v + '">' +
       '<div class="prob-top"><span class="num">' + (i + 1) + '</span><span class="badge b-' + p.v + '">' + p.vText + '</span></div>' +
       '<h3>' + esc(p.title) + ': <span class="counts">' + countsLine(p.c) + '</span></h3>' +
@@ -371,6 +376,15 @@
   }
   $('probAgain').addEventListener('click', runProblems);
   try { $('probSort').value = LS.get('sort', 'score') || 'score'; } catch { /* keep default */ }
+  try { $('paidOnly').checked = !!LS.get('paid', false); } catch { /* default */ }
+  $('paidOnly').addEventListener('change', () => {
+    LS.set('paid', $('paidOnly').checked);
+    if (!LAST) return;
+    if (LAST.P) renderProblems(LAST.P);
+    renderThemes(LAST.T);
+    const fl = [...document.querySelectorAll('#lists details')].find((d) => d.querySelector('summary').textContent.includes('بيدفعوا'));
+    if (fl && $('paidOnly').checked) { fl.open = true; }
+  });
   $('probSort').addEventListener('change', () => {
     LS.set('sort', $('probSort').value);
     if (!LAST) return;

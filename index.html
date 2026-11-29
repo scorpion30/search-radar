@@ -7,7 +7,7 @@
 <title>Search Radar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261129b">
 </head>
 <body>
 <header class="top">
@@ -50,6 +50,12 @@
     <div class="panel">
       <div class="row-head"><h2 id="trendTitle">الرايج دلوقتي</h2><small id="trendUpdated" class="muted"></small></div>
       <p class="muted small">من Google Trends. الرقم تقريبي (عدد عمليات البحث في آخر 24 ساعة تقريباً). اضغط على أي موضوع عشان تبحث عنه.</p>
+      <label class="sort-by">رتّب حسب:
+        <select id="trendSort">
+          <option value="n">🔎 الأكتر بحثًا</option>
+          <option value="geos">🌍 الموجود في دول أكتر</option>
+        </select>
+      </label>
       <ol class="trend-list" id="trendList"></ol>
     </div>
   </section>
@@ -78,6 +84,7 @@
             <option value="q">❓ الأكتر أسئلة</option>
           </select>
         </label>
+        <label class="cbox paid-only"><input type="checkbox" id="paidOnly"> 💰 بس الحاجات اللي الناس بيدفعوا فيها فلوس</label>
         <div class="probs" id="probList"></div>
         <div class="ai-out" id="aiOut" hidden></div>
       </div>
@@ -130,9 +137,9 @@
 </dialog>
 
 <div class="toast" id="toast" hidden></div>
-<script src="countries.js"></script>
-<script src="direct.js"></script>
-<script src="ai.js"></script>
-<script src="app.js"></script>
+<script src="countries.js?v=20261129b"></script>
+<script src="direct.js?v=20261129b"></script>
+<script src="ai.js?v=20261129b"></script>
+<script src="app.js?v=20261129b"></script>
 </body>
 </html>
