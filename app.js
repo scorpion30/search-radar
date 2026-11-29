@@ -129,13 +129,17 @@
   async function translateShown() {
     const els = [...document.querySelectorAll('#trendList .ar')];
     const need = [...new Set(els.filter((e) => !TR[e.dataset.src]).map((e) => e.dataset.src))];
-    for (let i = 0; i < need.length; i += 40) {
-      const part = need.slice(i, i + 40);
+    const fill = () => els.forEach((e) => { e.textContent = TR[e.dataset.src] || ''; });
+    fill();
+    const parts = [];
+    for (let i = 0; i < need.length; i += 15) parts.push(need.slice(i, i + 15));
+    await Promise.all(parts.map(async (part) => {
       try {
         const r = await api('translate', { q: JSON.stringify(part), to: 'ar' });
         part.forEach((t, k) => { if (r.items[k] && r.items[k] !== t) TR[t] = r.items[k]; });
-      } catch { break; }
-    }
+        fill();
+      } catch { /* this batch stays without Arabic */ }
+    }));
     const keys = Object.keys(TR);
     if (keys.length > 3000) keys.slice(0, keys.length - 3000).forEach((k) => delete TR[k]);
     LS.set('tr', TR);
