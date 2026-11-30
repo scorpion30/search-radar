@@ -7,7 +7,7 @@
 <title>Search Radar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261130a">
+<link rel="stylesheet" href="style.css?v=20261130c">
 </head>
 <body>
 <header class="top">
@@ -39,7 +39,8 @@
   </section>
 
   <nav class="tabs" id="tabs">
-    <button type="button" data-tab="trend" class="on">🔥 الرايج دلوقتي</button>
+    <button type="button" data-tab="ideas" class="on">🏆 أقوى المشاريع</button>
+    <button type="button" data-tab="trend">🔥 الرايج دلوقتي</button>
     <button type="button" data-tab="field">🔎 نتايج المجال</button>
     <button type="button" data-tab="kp">🔢 أرقام جوجل</button>
     <button type="button" data-tab="groups">💬 بوستات الجروبات</button>
@@ -47,7 +48,20 @@
     <button type="button" data-tab="history">🕘 أبحاث سابقة</button>
   </nav>
 
-  <section class="tab" id="tab-trend">
+  <section class="tab" id="tab-ideas">
+    <div class="panel">
+      <div class="row-head"><h2>أقوى المشاريع اللي ينفع تتعمل</h2><small id="ideaUpdated" class="muted"></small></div>
+      <p class="muted small">جهازك بيدوّر كل يوم الصبح في كلام الناس (بحث جوجل، مشاريع فريلانس مدفوعة، شكاوى من تطبيقات، أسئلة)، والذكاء الاصطناعي بيطلّع المشاكل ويدي كل واحدة درجة من 100. <b>✅ مشروع حقيقي</b> = الناس بتحتاجه كل يوم أو كل أسبوع، وفيه دليل إنهم بيدفعوا، ودرجته 55 أو أكتر. الدرجة بتعلى لما تحط أرقام جوجل (Keyword Planner).</p>
+      <div class="kp-filters">
+        <label class="cbox paid-only"><input type="checkbox" id="ideaReal" checked> 💪 بس الفرص القوية (40 أو أكتر)</label>
+        <select id="ideaField"></select>
+      </div>
+      <p class="small" id="ideaNote"></p>
+      <div class="ideas" id="ideaList"><p class="muted">بيحمّل…</p></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-trend" hidden>
     <div class="panel">
       <div class="row-head"><h2 id="trendTitle">الرايج دلوقتي</h2><small id="trendUpdated" class="muted"></small></div>
       <p class="muted small">من Google Trends. الرقم تقريبي (عدد عمليات البحث في آخر 24 ساعة تقريباً). اضغط على أي موضوع عشان تبحث عنه.</p>
@@ -173,10 +187,11 @@
 </dialog>
 
 <div class="toast" id="toast" hidden></div>
-<script src="countries.js?v=20261130a"></script>
-<script src="direct.js?v=20261130a"></script>
-<script src="ai.js?v=20261130a"></script>
-<script src="kp.js?v=20261130a"></script>
-<script src="app.js?v=20261130a"></script>
+<script src="countries.js?v=20261130c"></script>
+<script src="direct.js?v=20261130c"></script>
+<script src="ai.js?v=20261130c"></script>
+<script src="ideas.js?v=20261130c"></script>
+<script src="kp.js?v=20261130c"></script>
+<script src="app.js?v=20261130c"></script>
 </body>
 </html>

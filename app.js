@@ -373,17 +373,7 @@
   const PAY = { yes: 'أيوه', maybe: 'ممكن', no: 'غالبًا لأ (عايزينها ببلاش)' };
   function opp(p) {
     const v = window.RadarKP && window.RadarKP.volumeFor(p.words.concat(p.kw || []));
-    const kp = v && v.n ? v : null;
-    const mid = kp ? Math.sqrt(Math.max(1, kp.lo) * Math.max(1, kp.hi)) : 0;
-    const demand = kp ? Math.max(0, Math.min(30, Math.round((Math.log10(mid) - 1) * 6))) : Math.min(15, Math.round(p.c.s * 1.5));
-    const pain = Math.min(20, p.c.r * 2 + p.c.q);
-    const bid = kp && kp.bid != null ? kp.bid : 0;
-    const pay = Math.min(15, p.c.f * 5) + Math.min(10, Math.round(bid * 3)) + ({ yes: 5, maybe: 2 }[p.pay] || 0);
-    const use = (OFTEN[p.often] || [0, 0])[1];
-    const comp = kp ? Math.round(kp.low * 5) : 0;
-    const total = demand + pain + pay + use + comp;
-    const real = total >= 55 && (p.c.f > 0 || bid >= 1 || p.pay === 'yes') && (p.often === 'daily' || p.often === 'weekly');
-    return { total, demand, pain, pay, use, comp, kp, bid, real };
+    return window.RadarAI.opp(p, v && v.n ? v : null);
   }
   function oppBox(p) {
     const o = opp(p);

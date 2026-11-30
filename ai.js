@@ -36,10 +36,10 @@ How to work:
    - "تطبيقات حجز الملاعب بتلغي الحجز من غير ما تبلّغ ومفيش خدمة عملاء"
    Bad titles: one word, a vague phrase like "مشاكل عامة", the field name alone, or English.
 4. "need": a short Egyptian Arabic phrase: what product or service would solve it.
-5. "words": 3 to 8 short words or phrases, copied exactly as they appear in the items, that only items about THIS problem contain. Use the same language as the items (English and Arabic both if both appear). Prefer single words. Never use the field name itself or general words (like "pdf", "word", "convert", "free", "online", "best", "app", "tool", "مجاني", "برنامج").
+5. "words": 3 to 8 short words or phrases, copied exactly as they appear in the items, that only items about THIS problem contain. NEVER translate them: if the items are in English, the words are English, even though the title is Arabic. Use Arabic words only when Arabic items say them. Prefer single words. Never use the field name itself or general words (like "pdf", "word", "convert", "free", "online", "best", "app", "tool", "مجاني", "برنامج").
    Example for a problem about scanned files: ["scanned", "ocr", "image to text", "ممسوح", "صورة"]
 6. "who": who has this problem, a short Egyptian Arabic phrase (for example "المحاسبين في الشركات الصغيرة").
-7. "often": over a whole year, how often does ONE person need a product for this problem? "daily" = part of their job or daily life (an accountant entering invoices), "weekly", "monthly", or "rare" = a few times in their life. Something tied to a one-time event (a wedding, moving house, buying a car) is ALWAYS "rare" for the person who has the event, even if the preparation lasts weeks. A business that meets it for every customer counts by the business, not the customer. Be strict: when unsure, pick the less often answer.
+7. "often": how often does the person who has this problem need a solution? "daily" when it is part of their regular work or life (an accountant entering invoices, a shop counting stock, a clinic booking patients), "weekly", "monthly", or "rare" when it comes with a one-time event (a wedding, moving house, buying a car), even if the preparation lasts weeks.
 8. "pay": would these people pay money for a product or service that solves it? "yes" ONLY when f items about this problem show paid jobs, or the items say people pay, subscribe or complain about a price. "no" when people expect it free or it is easy to do for free. Otherwise "maybe". A complaint alone is not "yes". "payWhy": one short Egyptian Arabic sentence with the reason from the items.
 9. "kw": 2 or 3 full Google searches (2 to 5 words each) that a person with this problem would type to find a tool or service that solves it, in the SAME language as the field name and the s items (English field = English searches, Arabic field = Arabic searches), in natural word order. Example: ["scanned pdf to word", "image to text arabic"].
 10. Leave out items that are spam, unrelated to the field, sports or news, or only a brand name. Never invent a problem that the items do not show.
@@ -54,12 +54,13 @@ Answer with JSON only.`;
         items: {
           type: 'object',
           properties: {
-            title: { type: 'string' }, need: { type: 'string' }, words: { type: 'array', minItems: 3, maxItems: 8, items: { type: 'string' } },
+            words: { type: 'array', minItems: 3, maxItems: 8, items: { type: 'string' } },
+            title: { type: 'string' }, need: { type: 'string' },
             who: { type: 'string' }, often: { type: 'string', enum: ['daily', 'weekly', 'monthly', 'rare'] },
             pay: { type: 'string', enum: ['yes', 'maybe', 'no'] }, payWhy: { type: 'string' },
             kw: { type: 'array', minItems: 2, maxItems: 3, items: { type: 'string' } },
           },
-          required: ['title', 'need', 'words', 'who', 'often', 'pay', 'payWhy', 'kw'],
+          required: ['words', 'title', 'need', 'who', 'often', 'pay', 'payWhy', 'kw'],
         },
       },
     },
@@ -144,8 +145,24 @@ Answer with JSON only.`;
       const ex = hits[i].slice().sort((a, b) => 'frqs'.indexOf(a.k) - 'frqs'.indexOf(b.k));
       return { title: p.title, need: p.need, who: p.who, often: p.often, pay: p.pay, payWhy: p.payWhy, kw: p.kw, words: p.words, c, score, v, vText, ex };
     }).filter((p) => p.ex.length >= 2).sort((a, b) => b.score - a.score);
-    return { model: m, read: items.length, total: all.length, problems: res };
+    return { model: m, read: items.length, total: all.length, problems: res, raw: out.problems || [] };
   }
 
-  window.RadarAI = { models, pickModel, problems, OLLAMA };
+  // Is this a real project? Five signs, 100 points (same for the page and the daily job):
+  // demand (Google searches) 30 · pain (complaints, questions) 20 · pay (paid jobs, ad prices, AI) 30 · how often 15 · easy competition 5.
+  // kp = Keyword Planner numbers for the problem ({lo, hi, bid, low}) or null.
+  function opp(p, kp) {
+    const mid = kp ? Math.sqrt(Math.max(1, kp.lo) * Math.max(1, kp.hi)) : 0;
+    const demand = kp ? Math.max(0, Math.min(30, Math.round((Math.log10(mid) - 1) * 6))) : Math.min(15, Math.round(p.c.s * 1.5));
+    const pain = Math.min(20, p.c.r * 2 + p.c.q);
+    const bid = kp && kp.bid != null ? kp.bid : 0;
+    const pay = Math.min(15, p.c.f * 5) + Math.min(10, Math.round(bid * 3)) + ({ yes: 5, maybe: 2 }[p.pay] || 0);
+    const use = { daily: 15, weekly: 10, monthly: 5 }[p.often] || 0;
+    const comp = kp ? Math.round(kp.low * 5) : 0;
+    const total = demand + pain + pay + use + comp;
+    const real = total >= 55 && (p.c.f > 0 || bid >= 1 || p.pay === 'yes') && (p.often === 'daily' || p.often === 'weekly');
+    return { total, demand, pain, pay, use, comp, kp, bid, real };
+  }
+
+  window.RadarAI = { models, pickModel, problems, opp, OLLAMA };
 })();

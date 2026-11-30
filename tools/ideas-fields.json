@@ -1,0 +1,21 @@
+{
+  "_help": "Fields the daily job studies. gl '' = worldwide. Every day it takes the ones that were studied longest ago (count in daily-ideas.mjs).",
+  "fields": [
+    { "q": "invoice", "gl": "", "hl": "en" },
+    { "q": "excel", "gl": "", "hl": "en" },
+    { "q": "accounting", "gl": "", "hl": "en" },
+    { "q": "inventory management", "gl": "", "hl": "en" },
+    { "q": "appointment booking", "gl": "", "hl": "en" },
+    { "q": "payroll", "gl": "", "hl": "en" },
+    { "q": "construction project", "gl": "", "hl": "en" },
+    { "q": "real estate agent", "gl": "", "hl": "en" },
+    { "q": "restaurant management", "gl": "", "hl": "en" },
+    { "q": "clinic management", "gl": "", "hl": "en" },
+    { "q": "فاتورة", "gl": "SA", "hl": "ar" },
+    { "q": "محاسبة", "gl": "SA", "hl": "ar" },
+    { "q": "مخزون", "gl": "SA", "hl": "ar" },
+    { "q": "حجز مواعيد", "gl": "SA", "hl": "ar" },
+    { "q": "عقارات", "gl": "AE", "hl": "ar" },
+    { "q": "مطعم", "gl": "EG", "hl": "ar" }
+  ]
+}

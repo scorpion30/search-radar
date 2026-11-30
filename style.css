@@ -153,3 +153,18 @@ td.bad, span.bad, b.bad { color: var(--bad); }
 .chips b { color: var(--text); }
 .seed-out { margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: var(--surface-2); font-size: 14px; line-height: 1.8; }
 .seed-out code { display: inline-block; padding: 2px 8px; border-radius: 8px; background: var(--surface); word-break: break-word; }
+.ideas { display: grid; gap: 12px; margin-top: 10px; }
+.idea { border: 1px solid var(--line); border-inline-start: 5px solid var(--warn); border-radius: 14px; padding: 12px 16px; background: var(--surface); }
+.idea.real { border-inline-start-color: var(--pay); }
+.idea-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.idea .num { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.idea .score { font-size: 22px; font-weight: 800; color: var(--pay); }
+.idea .score small { font-size: 12px; color: var(--muted); font-weight: 400; }
+.idea .where { margin-inline-start: auto; font-size: 13px; color: var(--muted); }
+.idea h3 { font-size: 18px; line-height: 1.6; margin: 8px 0 2px; }
+.idea .prob-line { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+.idea .facts { list-style: none; padding: 0; margin: 6px 0; font-size: 14px; line-height: 1.9; }
+.idea .facts .pay { color: var(--pay); } .idea .facts .bad { color: var(--bad); }
+.idea .items { font-size: 13px; }
+.idea .more summary { cursor: pointer; font-size: 13px; color: var(--accent); margin-top: 6px; }
+#ideaField { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
