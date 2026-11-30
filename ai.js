@@ -38,7 +38,11 @@ How to work:
 4. "need": a short Egyptian Arabic phrase: what product or service would solve it.
 5. "words": 3 to 8 short words or phrases, copied exactly as they appear in the items, that only items about THIS problem contain. Use the same language as the items (English and Arabic both if both appear). Prefer single words. Never use the field name itself or general words (like "pdf", "word", "convert", "free", "online", "best", "app", "tool", "مجاني", "برنامج").
    Example for a problem about scanned files: ["scanned", "ocr", "image to text", "ممسوح", "صورة"]
-6. Leave out items that are spam, unrelated to the field, sports or news, or only a brand name. Never invent a problem that the items do not show.
+6. "who": who has this problem, a short Egyptian Arabic phrase (for example "المحاسبين في الشركات الصغيرة").
+7. "often": over a whole year, how often does ONE person need a product for this problem? "daily" = part of their job or daily life (an accountant entering invoices), "weekly", "monthly", or "rare" = a few times in their life. Something tied to a one-time event (a wedding, moving house, buying a car) is ALWAYS "rare" for the person who has the event, even if the preparation lasts weeks. A business that meets it for every customer counts by the business, not the customer. Be strict: when unsure, pick the less often answer.
+8. "pay": would these people pay money for a product or service that solves it? "yes" ONLY when f items about this problem show paid jobs, or the items say people pay, subscribe or complain about a price. "no" when people expect it free or it is easy to do for free. Otherwise "maybe". A complaint alone is not "yes". "payWhy": one short Egyptian Arabic sentence with the reason from the items.
+9. "kw": 2 or 3 full Google searches (2 to 5 words each) that a person with this problem would type to find a tool or service that solves it, in the SAME language as the field name and the s items (English field = English searches, Arabic field = Arabic searches), in natural word order. Example: ["scanned pdf to word", "image to text arabic"].
+10. Leave out items that are spam, unrelated to the field, sports or news, or only a brand name. Never invent a problem that the items do not show.
 
 Answer with JSON only.`;
 
@@ -49,8 +53,13 @@ Answer with JSON only.`;
         type: 'array', minItems: 5, maxItems: 12,
         items: {
           type: 'object',
-          properties: { title: { type: 'string' }, need: { type: 'string' }, words: { type: 'array', minItems: 3, maxItems: 8, items: { type: 'string' } } },
-          required: ['title', 'need', 'words'],
+          properties: {
+            title: { type: 'string' }, need: { type: 'string' }, words: { type: 'array', minItems: 3, maxItems: 8, items: { type: 'string' } },
+            who: { type: 'string' }, often: { type: 'string', enum: ['daily', 'weekly', 'monthly', 'rare'] },
+            pay: { type: 'string', enum: ['yes', 'maybe', 'no'] }, payWhy: { type: 'string' },
+            kw: { type: 'array', minItems: 2, maxItems: 3, items: { type: 'string' } },
+          },
+          required: ['title', 'need', 'words', 'who', 'often', 'pay', 'payWhy', 'kw'],
         },
       },
     },
@@ -114,6 +123,8 @@ Answer with JSON only.`;
     const common = (w) => GENERAL.has(w.trim()) || fieldN.includes(w) || all.filter((x) => x.n.includes(w)).length > all.length * 0.3;
     const probs = (out.problems || []).map((p) => ({
       title: String(p.title || '').trim(), need: String(p.need || '').trim(),
+      who: String(p.who || '').trim(), often: p.often || '', pay: p.pay || '', payWhy: String(p.payWhy || '').trim(),
+      kw: (p.kw || []).map((k) => String(k).replace(/\s+/g, ' ').trim().toLowerCase()).filter((k) => k.length > 2).slice(0, 3),
       words: [...new Set((p.words || []).map((w) => norm(w).trim()).filter((w) => w.length > 1))].filter((w) => !common(' ' + w + ' ') && !common(w)),
     })).filter((p) => p.title && p.words.length);
 
@@ -131,7 +142,7 @@ Answer with JSON only.`;
       const score = Math.round(c.s + c.f * 3 + c.r * 2 + c.q * 1.5);
       const [v, vText] = verdict(c, score);
       const ex = hits[i].slice().sort((a, b) => 'frqs'.indexOf(a.k) - 'frqs'.indexOf(b.k));
-      return { title: p.title, need: p.need, words: p.words, c, score, v, vText, ex };
+      return { title: p.title, need: p.need, who: p.who, often: p.often, pay: p.pay, payWhy: p.payWhy, kw: p.kw, words: p.words, c, score, v, vText, ex };
     }).filter((p) => p.ex.length >= 2).sort((a, b) => b.score - a.score);
     return { model: m, read: items.length, total: all.length, problems: res };
   }

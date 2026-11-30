@@ -7,7 +7,7 @@
 <title>Search Radar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261129e">
+<link rel="stylesheet" href="style.css?v=20261130a">
 </head>
 <body>
 <header class="top">
@@ -74,11 +74,13 @@
       </div>
       <div class="panel" id="probPanel">
         <div class="row-head"><h2>المشاكل اللي الناس عايزة لها حل</h2>
-          <div class="btns"><button type="button" class="ghost" id="probAgain">🔄 حلّل تاني</button><button type="button" class="ghost" id="aiBtn">🤖 اقترح مشاريع</button><button type="button" class="ghost" id="csvBtn">⬇ Excel</button></div></div>
+          <div class="btns"><button type="button" class="ghost" id="probAgain">🔄 حلّل تاني</button><button type="button" class="ghost" id="kpSeeds">🔢 هات أرقام جوجل</button><button type="button" class="ghost" id="aiBtn">🤖 اقترح مشاريع</button><button type="button" class="ghost" id="csvBtn">⬇ Excel</button></div></div>
         <p class="muted small">الذكاء الاصطناعي اللي على جهازك قرا كلام الناس وجمّعه في مشاكل بجمل واضحة. <b>الأرقام حقيقية</b>: الصفحة عدّت كل جملة فيها كلام عن المشكلة دي. <b>المشاريع المدفوعة</b> أقوى دليل (ناس بتدفع فلوس)، وبعدها <b>الشكاوى</b> من تطبيقات موجودة.</p>
         <p class="prob-status" id="probStatus" hidden></p>
+        <div class="seed-out" id="seedOut" hidden></div>
         <label class="sort-by" id="sortBox">رتّب حسب:
           <select id="probSort">
+            <option value="opp">🚀 أحسن فرصة مشروع</option>
             <option value="score">الطلب الأقوى (كل المصادر)</option>
             <option value="s">🔎 الأكتر بحثًا</option>
             <option value="f">💰 الأكتر مشاريع مدفوعة</option>
@@ -171,10 +173,10 @@
 </dialog>
 
 <div class="toast" id="toast" hidden></div>
-<script src="countries.js?v=20261129e"></script>
-<script src="direct.js?v=20261129e"></script>
-<script src="ai.js?v=20261129e"></script>
-<script src="kp.js?v=20261129e"></script>
-<script src="app.js?v=20261129e"></script>
+<script src="countries.js?v=20261130a"></script>
+<script src="direct.js?v=20261130a"></script>
+<script src="ai.js?v=20261130a"></script>
+<script src="kp.js?v=20261130a"></script>
+<script src="app.js?v=20261130a"></script>
 </body>
 </html>

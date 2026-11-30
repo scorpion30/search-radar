@@ -360,16 +360,53 @@
   }
   const exLi = (x) => '<li><span class="tag t-' + x.k + '">' + KIND[x.k] + '</span> ' + (x.u ? '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.text.slice(0, 220)) + '</a>' : esc(x.text.slice(0, 220))) + '</li>';
   function kpLine(p) {
-    const v = window.RadarKP && window.RadarKP.volumeFor(p.words);
+    const v = window.RadarKP && window.RadarKP.volumeFor(p.words.concat(p.kw || []));
     if (!v) return '';
     if (!v.n) return '<p class="kpv muted small">🔢 مالقيتش الكلمات دي في ملف Keyword Planner.</p>';
     return '<p class="kpv">🔢 حوالي <b dir="ltr">' + v.text + '</b> بحث في الشهر على جوجل <span class="muted small">(' + v.n + ' كلمة: ' + esc(v.top.join('، ')) + ')</span></p>';
   }
   document.addEventListener('radar-kp', () => { if (LAST && LAST.P) renderProblems(LAST.P); });
+
+  // Is this a real project? Five signs, 100 points:
+  // demand (Google searches) 30 · pain (complaints, questions) 20 · pay (paid jobs, ad prices, AI) 30 · how often 15 · easy competition 5.
+  const OFTEN = { daily: ['يوميًا', 15], weekly: ['كل أسبوع', 10], monthly: ['كل شهر', 5], rare: ['نادرًا', 0] };
+  const PAY = { yes: 'أيوه', maybe: 'ممكن', no: 'غالبًا لأ (عايزينها ببلاش)' };
+  function opp(p) {
+    const v = window.RadarKP && window.RadarKP.volumeFor(p.words.concat(p.kw || []));
+    const kp = v && v.n ? v : null;
+    const mid = kp ? Math.sqrt(Math.max(1, kp.lo) * Math.max(1, kp.hi)) : 0;
+    const demand = kp ? Math.max(0, Math.min(30, Math.round((Math.log10(mid) - 1) * 6))) : Math.min(15, Math.round(p.c.s * 1.5));
+    const pain = Math.min(20, p.c.r * 2 + p.c.q);
+    const bid = kp && kp.bid != null ? kp.bid : 0;
+    const pay = Math.min(15, p.c.f * 5) + Math.min(10, Math.round(bid * 3)) + ({ yes: 5, maybe: 2 }[p.pay] || 0);
+    const use = (OFTEN[p.often] || [0, 0])[1];
+    const comp = kp ? Math.round(kp.low * 5) : 0;
+    const total = demand + pain + pay + use + comp;
+    const real = total >= 55 && (p.c.f > 0 || bid >= 1 || p.pay === 'yes') && (p.often === 'daily' || p.often === 'weekly');
+    return { total, demand, pain, pay, use, comp, kp, bid, real };
+  }
+  function oppBox(p) {
+    const o = opp(p);
+    const often = OFTEN[p.often];
+    return '<div class="opp' + (o.real ? ' real' : '') + '">' +
+      '<div class="opp-head"><b>🚀 فرصة مشروع: <span dir="ltr">' + o.total + '/100</span></b>' + (o.real ? ' <span class="real-tag">✅ مشروع حقيقي يستاهل</span>' : '') + '</div>' +
+      '<div class="meter"><i style="width:' + o.total + '%"></i></div>' +
+      '<div class="chips">' +
+      '<span title="عدد البحث على جوجل">🔎 طلب <b>' + o.demand + '</b>/30</span>' +
+      '<span title="شكاوى وأسئلة">😣 ألم <b>' + o.pain + '</b>/20</span>' +
+      '<span title="مشاريع مدفوعة + سعر الإعلان + رأي الذكاء الاصطناعي">💰 دفع <b>' + o.pay + '</b>/30</span>' +
+      '<span title="الشخص بيقابل المشكلة كل قد إيه">🔁 استخدام <b>' + o.use + '</b>/15</span>' +
+      '<span title="منافسة قليلة في إعلانات جوجل">🥊 منافسة سهلة <b>' + o.comp + '</b>/5</span></div>' +
+      (p.who ? '<p>👥 <b>مين:</b> ' + esc(p.who) + '</p>' : '') +
+      (often ? '<p>🔁 <b>بيقابلها:</b> ' + often[0] + '</p>' : '') +
+      (p.pay ? '<p>💰 <b>هيدفعوا؟</b> ' + (PAY[p.pay] || '') + (p.payWhy ? ' — ' + esc(p.payWhy) : '') + (o.bid ? ' · المعلنين بيدفعوا لحد <b dir="ltr">$' + o.bid + '</b> في الضغطة' : '') + '</p>' : '') +
+      (o.kp ? '' : '<p class="muted small">الطلب محسوب من اقتراحات جوجل بس. دوس «🔢 هات أرقام جوجل» فوق عشان الرقم يبقى أدق.</p>') +
+      '</div>';
+  }
   function renderProblems(P) {
     if (!P.problems.length) { $('probList').innerHTML = '<p class="muted">الذكاء الاصطناعي مالقاش مشاكل واضحة في الكلام ده. جرّب "حلّل تاني"، أو مجال أوسع، أو لغة تانية.</p>'; return; }
     const by = $('probSort').value;
-    const val = (p) => (by === 'score' ? p.score : p.c[by]);
+    const val = (p) => (by === 'opp' ? opp(p).total : by === 'score' ? p.score : p.c[by]);
     const paid = $('paidOnly').checked;
     const list = P.problems.filter((p) => !paid || p.c.f > 0).sort((a, b) => val(b) - val(a) || b.score - a.score);
     if (!list.length) { $('probList').innerHTML = '<p class="muted">مافيش مشكلة هنا عليها مشاريع مدفوعة. شيل علامة 💰 عشان تشوف الباقي، أو شوف قايمة «مشاريع بيدفعوا فيها» تحت.</p>'; return; }
@@ -378,6 +415,7 @@
       '<h3>' + esc(p.title) + ': <span class="counts">' + countsLine(p.c) + '</span></h3>' +
       (p.need ? '<p class="need">💡 الحل اللي محتاجينه: ' + esc(p.need) + '</p>' : '') +
       kpLine(p) +
+      oppBox(p) +
       '<ul class="items ex3">' + p.ex.slice(0, 3).map(exLi).join('') + '</ul>' +
       (p.ex.length > 3 ? '<details class="more"><summary>كل الأمثلة (' + p.ex.length + ')</summary><ul class="items">' + p.ex.slice(3).map(exLi).join('') + '</ul></details>' : '') +
       '<p class="muted small">الكلمات اللي اتعدّت: <span dir="auto">' + esc(p.words.join('، ')) + '</span></p>' +
@@ -409,7 +447,30 @@
     } finally { $('probAgain').disabled = false; }
   }
   $('probAgain').addEventListener('click', runProblems);
-  try { $('probSort').value = LS.get('sort', 'score') || 'score'; } catch { /* keep default */ }
+  $('kpSeeds').addEventListener('click', async () => {
+    const box = $('seedOut');
+    box.hidden = false;
+    if (!LAST || !LAST.P?.problems.length) { box.textContent = 'استنى لما قايمة المشاكل تخلص الأول.'; return; }
+    const field = LAST.q.trim(), seeds = [field];
+    const ps = LAST.P.problems.slice().sort((a, b) => b.score - a.score);
+    // Keyword Planner takes up to 10: the searches the AI wrote for each problem, best problems first.
+    for (let round = 0; round < 3 && seeds.length < 10; round++) {
+      for (const p of ps) {
+        const k = (p.kw || [])[round] || (round === 0 && p.words.find((w) => w.includes(' ')));
+        if (k && seeds.length < 10 && !seeds.includes(k)) seeds.push(k);
+      }
+    }
+    const text = seeds.join(', ');
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch { /* show it to copy by hand */ }
+    window.open('https://ads.google.com/aw/keywordplanner/home', '_blank', 'noopener');
+    box.innerHTML = '<b>' + (copied ? '✅ اتنسخت الكلمات دي:' : 'انسخ الكلمات دي:') + '</b> <code dir="auto">' + esc(text) + '</code>' +
+      '<ol class="steps small"><li>في Keyword Planner اللي اتفتح: <b>Discover new keywords</b> ← الصق (Ctrl+V) ← اختار الدولة ← <b>Get results</b>.</li>' +
+      '<li><b>Download keyword ideas</b> ← <b>.csv</b>.</li>' +
+      '<li>ارجع هنا ودوس <button type="button" class="ghost" id="seedFile">📄 حط الملف</button> وكل مشكلة هتاخد رقم بحث حقيقي وفرصة أدق.</li></ol>';
+    $('seedFile').addEventListener('click', () => $('kpFile').click());
+  });
+  try { $('probSort').value = LS.get('sort', 'opp') || 'opp'; } catch { /* keep default */ }
   try { $('paidOnly').checked = !!LS.get('paid', false); } catch { /* default */ }
   $('paidOnly').addEventListener('change', () => {
     LS.set('paid', $('paidOnly').checked);
@@ -431,8 +492,8 @@
     if (!LAST) return;
     const rows = [];
     if (LAST.P?.problems.length) {
-      rows.push(['Problem', 'Solution needed', 'Paid jobs', 'Complaints', 'Questions', 'Searches', 'Demand', 'Examples']);
-      LAST.P.problems.forEach((p) => rows.push([p.title, p.need, p.c.f, p.c.r, p.c.q, p.c.s, p.vText, p.ex.slice(0, 5).map((x) => x.text).join(' || ')]));
+      rows.push(['Problem', 'Solution needed', 'Opportunity /100', 'Who', 'How often', 'Would pay', 'Paid jobs', 'Complaints', 'Questions', 'Searches', 'Demand', 'Examples']);
+      LAST.P.problems.forEach((p) => rows.push([p.title, p.need, opp(p).total, p.who || '', p.often || '', p.pay || '', p.c.f, p.c.r, p.c.q, p.c.s, p.vText, p.ex.slice(0, 5).map((x) => x.text).join(' || ')]));
       rows.push([]);
     }
     rows.push(['Topic', 'Searches', 'Paid jobs', 'Complaints', 'Questions', 'Score', 'Examples']);
@@ -455,8 +516,8 @@
     if (!LAST.P?.problems.length) { box.textContent = 'استنى لما قايمة المشاكل تخلص الأول (أو دوس "حلّل تاني").'; return; }
     box.textContent = 'الذكاء الاصطناعي بيفكّر في مشاريع… (بيشتغل على جهازك)';
     const NL = String.fromCharCode(10);
-    const lines = LAST.P.problems.map((p, i) => (i + 1) + '. ' + p.title + ' — paid jobs ' + p.c.f + ', complaints ' + p.c.r + ', questions ' + p.c.q + ', searches ' + p.c.s + '. e.g. ' + p.ex.slice(0, 2).map((x) => x.text.slice(0, 120)).join(' / ')).join(NL);
-    const prompt = 'You help a person find small online businesses to build. Field: "' + LAST.q + '", country: ' + label(fromKey(LAST.gl)) + '.' + NL + 'These are the problems people have, with real counts (paid freelance jobs are the strongest sign, then complaints about existing apps):' + NL + lines + NL + NL + 'Answer in Egyptian Arabic. Pick the 3 best problems to solve. For each: the problem in one line, why the numbers say it is worth it, a product idea (website, tool, app or service), how to make money from it, and how hard it is (سهل/متوسط/صعب). Be short and concrete.';
+    const lines = LAST.P.problems.slice().sort((a, b) => opp(b).total - opp(a).total).map((p, i) => { const o = opp(p); return (i + 1) + '. ' + p.title + ' — who: ' + (p.who || '?') + ', meets it: ' + (p.often || '?') + ', would pay: ' + (p.pay || '?') + ', opportunity score ' + o.total + '/100' + (o.kp ? ', Google searches/month ' + o.kp.text + (o.bid ? ', ad price up to $' + o.bid : '') : '') + ', paid jobs ' + p.c.f + ', complaints ' + p.c.r + ', questions ' + p.c.q + ', searches ' + p.c.s + '. e.g. ' + p.ex.slice(0, 2).map((x) => x.text.slice(0, 120)).join(' / '); }).join(NL);
+    const prompt = 'You help a person find small online businesses to build. Field: "' + LAST.q + '", country: ' + label(fromKey(LAST.gl)) + '.' + NL + 'These are the problems people have, with real counts (paid freelance jobs are the strongest sign, then complaints about existing apps):' + NL + lines + NL + NL + 'Answer in Egyptian Arabic. Pick the 3 best problems to solve. Prefer problems people meet daily or weekly AND would pay for. For each: the problem in one line, why the numbers say it is worth it, a product idea (website, tool, app or service) that people would open every day, how to make money from it (subscription, one-time price, ads, or a service) with a rough price, the smallest first version to build in a week, and how hard it is (سهل/متوسط/صعب). Be short and concrete.';
     try {
       const m = await window.RadarAI.pickModel(cfg().model);
       const r = await fetch(window.RadarAI.OLLAMA + '/api/chat', { method: 'POST', body: JSON.stringify({ model: m, stream: false, think: true, options: { num_ctx: 16384, num_predict: 6000 }, messages: [{ role: 'user', content: prompt }] }) });

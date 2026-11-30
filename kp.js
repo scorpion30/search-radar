@@ -121,7 +121,11 @@
     const hit = KP.rows.filter((r) => { const t = norm(r.k); return ws.some((w) => w.split(' ').every((v) => t.includes(' ' + v))); });
     if (!hit.length) return { n: 0 };
     const lo = hit.reduce((s, r) => s + r.lo, 0), hi = hit.reduce((s, r) => s + r.hi, 0);
-    return { n: hit.length, lo, hi, text: volText({ lo, hi }), top: hit.sort((a, b) => b.hi - a.hi).slice(0, 3).map((r) => r.k + ' (' + volText(r) + ')') };
+    const bids = hit.map((r) => r.bh).filter((b) => b != null);
+    const low = hit.reduce((s, r) => s + (/low|منخفض/i.test(r.comp) ? 1 : /medium|متوسط/i.test(r.comp) ? 0.5 : 0), 0) / hit.length;
+    const yoys = hit.map((r) => r.yoy).filter((y) => y != null);
+    return { n: hit.length, lo, hi, text: volText({ lo, hi }), bid: bids.length ? Math.max(...bids) : null, low,
+      yoy: yoys.length ? Math.round(yoys.reduce((s, y) => s + y, 0) / yoys.length) : null, top: hit.sort((a, b) => b.hi - a.hi).slice(0, 3).map((r) => r.k + ' (' + volText(r) + ')') };
   }
 
   function wire() {

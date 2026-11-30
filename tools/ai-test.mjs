@@ -19,6 +19,8 @@ const res = await ctx.window.RadarAI.problems({ field, country: 'worldwide', D, 
 console.log(`model ${res.model}, read ${res.read} of ${res.total}, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 for (const p of res.problems) {
   console.log(`\n[${p.vText}] ${p.title}\n   الحل: ${p.need}\n   بحث ${p.c.s} · مدفوع ${p.c.f} · شكاوى ${p.c.r} · أسئلة ${p.c.q} (score ${p.score})`);
+  console.log("   kw: " + (p.kw || []).join(" / "));
+  console.log("   who: " + p.who + " · often: " + p.often + " · pay: " + p.pay + " — " + p.payWhy);
   console.log("   words: " + p.words.join(", "));
   p.ex.slice(0, 3).forEach((x) => console.log('   - ' + x.k + ': ' + x.text.slice(0, 110)));
 }

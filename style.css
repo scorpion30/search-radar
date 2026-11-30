@@ -142,3 +142,14 @@ dialog .fld input { min-width: 0; }
 .up { color: var(--pay); font-weight: 700; } .down { color: var(--bad); font-weight: 700; }
 td.bad, span.bad, b.bad { color: var(--bad); }
 .prob .kpv { margin: 4px 0; font-size: 14px; }
+.opp { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 14px; line-height: 1.8; }
+.opp.real { outline: 2px solid var(--pay); }
+.opp p { margin: 2px 0; }
+.opp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.real-tag { color: var(--pay); font-weight: 700; }
+.meter { height: 8px; border-radius: 6px; background: var(--line); overflow: hidden; margin: 6px 0; }
+.meter i { display: block; height: 100%; background: var(--pay); border-radius: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.chips b { color: var(--text); }
+.seed-out { margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: var(--surface-2); font-size: 14px; line-height: 1.8; }
+.seed-out code { display: inline-block; padding: 2px 8px; border-radius: 8px; background: var(--surface); word-break: break-word; }
