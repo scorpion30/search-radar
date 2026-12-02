@@ -17,6 +17,7 @@
     const li = (arr) => (arr || []).map((t) => '<li>' + esc(t) + '</li>').join('');
     return '<article class="rep-idea">' +
       '<div class="idea-top"><span class="num">' + (i + 1) + '</span>' +
+      (x.field ? '<span class="field-tag">' + esc(x.field) + '</span>' : '') +
       (x.effort ? '<span class="effort ' + (EFFORT[x.effort] || '') + '">' + esc(x.effort) + '</span>' : '') +
       (x.fmt ? '<span class="fmt-tag">🧰 ' + esc(x.fmt) + '</span>' : '') + '</div>' +
       '<h3>' + esc(x.title) + '</h3>' +
@@ -40,7 +41,7 @@
         (r.summary ? '<div class="rep-sum">' + esc(r.summary) + '</div>' : '') +
         '<h2 class="rep-h">🏆 أحسن ' + (r.ideas || []).length + ' مشاريع الأسبوع ده</h2>' +
         '<div class="rep-ideas">' + (r.ideas || []).map(card).join('') + '</div>' +
-        (r.fmt?.length ? '<div class="panel rep-list"><h2>🛠 نعمل إيه في موقعنا (FMT)</h2><ol>' + r.fmt.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ol></div>' : '') +
+        (r.fmt?.length ? '<div class="panel rep-list"><h2>🧰 على الهامش: أفكار ممكن تتضاف لموقعنا (FMT)</h2><ol>' + r.fmt.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ol></div>' : '') +
         (r.watch?.length ? '<div class="panel rep-list"><h2>👀 حاجات بنراقبها</h2><ul>' + r.watch.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></div>' : '') +
         (r.next ? '<p class="muted small">التقرير الجاي: ' + esc(r.next) + '</p>' : '');
     } catch {
