@@ -168,3 +168,24 @@ td.bad, span.bad, b.bad { color: var(--bad); }
 .idea .items { font-size: 13px; }
 .idea .more summary { cursor: pointer; font-size: 13px; color: var(--accent); margin-top: 6px; }
 #ideaField { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+/* simple report page vs advanced tools */
+body:not(.adv) .adv-only, body:not(.adv) .adv-tab { display: none !important; }
+body.adv .simple-only { display: none !important; }
+.back-link, .adv-link { margin: 12px 0; text-align: center; }
+.rep-head h1 { font-size: 24px; margin: 0; }
+.rep-sum { margin: 12px 0; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--pay) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--pay) 35%, transparent); font-size: 16px; line-height: 1.9; }
+.rep-h { font-size: 19px; margin: 18px 4px 8px; }
+.rep-ideas { display: grid; gap: 14px; }
+.rep-idea { border: 1px solid var(--line); border-inline-start: 5px solid var(--pay); border-radius: 14px; padding: 14px 18px; background: var(--surface); }
+.rep-idea h3 { font-size: 20px; line-height: 1.6; margin: 8px 0 4px; }
+.rep-problem { margin: 0 0 8px; font-size: 15px; line-height: 1.8; }
+.rep-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 8px 0; font-size: 15px; line-height: 1.8; }
+.rep-facts dt { font-weight: 700; white-space: nowrap; }
+.rep-facts dd { margin: 0; }
+@media (max-width: 560px) { .rep-facts { grid-template-columns: 1fr; } .rep-facts dd { margin-bottom: 6px; } }
+.rep-ev { font-size: 14px; line-height: 1.8; }
+.rep-links { font-size: 13px; margin: 6px 0 0; }
+.effort { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); }
+.e-easy { color: var(--pay); } .e-mid { color: var(--warn); } .e-hard { color: var(--bad); }
+.fmt-tag { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 700; }
+.rep-list { margin-top: 14px; } .rep-list h2 { font-size: 18px; } .rep-list li { margin: 6px 0; line-height: 1.8; }

@@ -2,7 +2,9 @@
 // For a few fields: collects what people write (Google suggestions, paid freelance jobs, bad app reviews, forum questions),
 // lets the local AI (Ollama) find the problems, scores each one as a project, and saves data/ideas/latest.json,
 // which the page shows in its first tab "🏆 أقوى المشاريع". Then commits and pushes.
-// Usage: node tools/daily-ideas.mjs [how many fields, default 8] [--no-push]
+// Since 2026-12-02 it only COLLECTS by default (all fields, saved to _data/<date>/, not pushed): Claude writes the weekly
+// report from that data (tools/digest.mjs -> data/report/latest.json). --ai also runs the local AI ideas like before.
+// Usage: node tools/daily-ideas.mjs [how many fields] [--ai] [--no-push]
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -11,7 +13,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const COUNT = Number(args.find((a) => /^\d+$/.test(a)) || 8);
+const RUN_AI = args.includes('--ai');
+const COUNT = Number(args.find((a) => /^\d+$/.test(a)) || (RUN_AI ? 8 : 99));
 const PUSH = !args.includes('--no-push');
 const OUT = path.join(ROOT, 'data', 'ideas', 'latest.json');
 const LOGDIR = path.join(ROOT, '_logs');
@@ -58,8 +61,8 @@ async function collect(q, gl, hl) {
   const questions = [...(qs ? qs.items : []), ...(qsSrv.items || [])].filter((x) => !seen.has(x.u) && seen.add(x.u));
   return {
     suggest: (sg.items || []).map((x) => ({ text: x.t, u: 'https://www.google.com/search?q=' + encodeURIComponent(x.t) })),
-    freelance: freelance.map((x) => ({ text: x.t + ' ' + (x.d || ''), u: x.u })),
-    reviews: (reviews.items || []).map((x) => ({ text: x.t + '. ' + String(x.c).slice(0, 220), u: (reviews.apps || []).find((a) => a.name === x.app)?.u })),
+    freelance: freelance.map((x) => ({ text: x.t + ' ' + (x.d || ''), u: x.u, b: x.max ? [x.min, x.max, x.cur].join(' ') : '', src: x.src || 'freelancer', bids: x.bids })),
+    reviews: (reviews.items || []).map((x) => ({ text: x.t + '. ' + String(x.c).slice(0, 400), u: (reviews.apps || []).find((a) => a.name === x.app)?.u, app: x.app })),
     questions: questions.map((x) => ({ text: x.t, u: x.u })),
   };
 }
@@ -67,7 +70,29 @@ async function collect(q, gl, hl) {
 const COUNTRY = { '': 'worldwide', SA: 'Saudi Arabia', AE: 'United Arab Emirates', EG: 'Egypt', US: 'United States', GB: 'United Kingdom' };
 const keyOf = (f) => [f.q, f.gl, f.hl].join('|');
 
+async function collectOnly() {
+  const { fields } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'ideas-fields.json'), 'utf8'));
+  const day = new Date().toISOString().slice(0, 10);
+  const base = path.join(ROOT, '_data'), dir = path.join(base, day);
+  fs.mkdirSync(dir, { recursive: true });
+  log('collect', day, fields.length, 'fields');
+  for (const f of fields.slice(0, COUNT)) {
+    const t0 = Date.now();
+    try {
+      const D = await collect(f.q, f.gl, f.hl);
+      const n = Object.fromEntries(Object.entries(D).map(([k, v]) => [k, v.length]));
+      const name = (f.q + '_' + (f.gl || 'world') + '_' + f.hl).replace(/[^\p{L}\p{N}]+/gu, '-');
+      fs.writeFileSync(path.join(dir, name + '.json'), JSON.stringify({ ...f, at: new Date().toISOString(), n, D }));
+      log('collected', f.q, f.gl || 'world', JSON.stringify(n), Math.round((Date.now() - t0) / 1000) + 's');
+    } catch (e) { log('fail', f.q, String(e.message || e)); }
+  }
+  // keep the last 30 days
+  const old = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  for (const d of fs.readdirSync(base)) if (d < old) fs.rmSync(path.join(base, d), { recursive: true, force: true });
+}
+
 async function main() {
+  if (!RUN_AI) return collectOnly();
   // Ollama starts with Windows; give it a little time after the PC wakes up.
   let model = null;
   for (let i = 0; i < 12 && !model; i++) {

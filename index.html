@@ -7,7 +7,7 @@
 <title>Search Radar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261130c">
+<link rel="stylesheet" href="style.css?v=20261202a">
 </head>
 <body>
 <header class="top">
@@ -16,7 +16,17 @@
 </header>
 
 <main>
-  <section class="panel controls">
+  <section id="report" class="simple-only">
+    <div class="panel rep-head">
+      <div class="row-head"><h1>📋 تقرير الأسبوع</h1><small id="repWhen" class="muted"></small></div>
+      <p class="muted small">جهازك بيجمع كل يوم كلام الناس عن 16 مجال شغل (بحث جوجل، مشاريع فريلانس مدفوعة، شكاوى من تطبيقات، أسئلة). مرة في الأسبوع Claude بيقرا كل ده ويكتب هنا المشاريع اللي فيها فلوس فعلًا.</p>
+    </div>
+    <div id="repBody"><p class="muted">بيحمّل…</p></div>
+    <p class="adv-link"><button type="button" class="ghost" id="advOn">🧰 أدوات متقدمة (دوّر بنفسك في أي مجال)</button></p>
+  </section>
+
+  <p class="adv-only back-link"><button type="button" class="ghost" id="advOff">⬅ رجوع لتقرير الأسبوع</button></p>
+  <section class="panel controls adv-only">
     <div class="fld picker"><span>الدولة</span>
       <button type="button" class="pick-btn" id="countryBtn" aria-haspopup="true">الإمارات</button>
       <div class="pick-pop panel" id="countryPop" hidden>
@@ -38,9 +48,8 @@
     </div>
   </section>
 
-  <nav class="tabs" id="tabs">
-    <button type="button" data-tab="ideas" class="on">🏆 أقوى المشاريع</button>
-    <button type="button" data-tab="trend">🔥 الرايج دلوقتي</button>
+  <nav class="tabs adv-only" id="tabs">
+    <button type="button" data-tab="trend" class="on">🔥 الرايج دلوقتي</button>
     <button type="button" data-tab="field">🔎 نتايج المجال</button>
     <button type="button" data-tab="kp">🔢 أرقام جوجل</button>
     <button type="button" data-tab="groups">💬 بوستات الجروبات</button>
@@ -48,20 +57,7 @@
     <button type="button" data-tab="history">🕘 أبحاث سابقة</button>
   </nav>
 
-  <section class="tab" id="tab-ideas">
-    <div class="panel">
-      <div class="row-head"><h2>أقوى المشاريع اللي ينفع تتعمل</h2><small id="ideaUpdated" class="muted"></small></div>
-      <p class="muted small">جهازك بيدوّر كل يوم الصبح في كلام الناس (بحث جوجل، مشاريع فريلانس مدفوعة، شكاوى من تطبيقات، أسئلة)، والذكاء الاصطناعي بيطلّع المشاكل ويدي كل واحدة درجة من 100. <b>✅ مشروع حقيقي</b> = الناس بتحتاجه كل يوم أو كل أسبوع، وفيه دليل إنهم بيدفعوا، ودرجته 55 أو أكتر. الدرجة بتعلى لما تحط أرقام جوجل (Keyword Planner).</p>
-      <div class="kp-filters">
-        <label class="cbox paid-only"><input type="checkbox" id="ideaReal" checked> 💪 بس الفرص القوية (40 أو أكتر)</label>
-        <select id="ideaField"></select>
-      </div>
-      <p class="small" id="ideaNote"></p>
-      <div class="ideas" id="ideaList"><p class="muted">بيحمّل…</p></div>
-    </div>
-  </section>
-
-  <section class="tab" id="tab-trend" hidden>
+  <section class="tab adv-tab" id="tab-trend">
     <div class="panel">
       <div class="row-head"><h2 id="trendTitle">الرايج دلوقتي</h2><small id="trendUpdated" class="muted"></small></div>
       <p class="muted small">من Google Trends. الرقم تقريبي (عدد عمليات البحث في آخر 24 ساعة تقريباً). اضغط على أي موضوع عشان تبحث عنه.</p>
@@ -76,7 +72,7 @@
     </div>
   </section>
 
-  <section class="tab" id="tab-field" hidden>
+  <section class="tab adv-tab" id="tab-field" hidden>
     <div class="empty panel" id="fieldEmpty">اكتب مجال فوق واضغط <b>ابحث</b>.</div>
     <div id="fieldOut" hidden>
       <p class="muted small" id="scopeNote"></p>
@@ -115,7 +111,7 @@
     </div>
   </section>
 
-  <section class="tab" id="tab-kp" hidden>
+  <section class="tab adv-tab" id="tab-kp" hidden>
     <div class="panel">
       <h2>عدد البحث الحقيقي من Google Keyword Planner</h2>
       <ol class="muted small steps">
@@ -147,7 +143,7 @@
     </div>
   </section>
 
-  <section class="tab" id="tab-groups" hidden>
+  <section class="tab adv-tab" id="tab-groups" hidden>
     <div class="panel">
       <h2>بوستات من جروبات فيسبوك أو أي مكان</h2>
       <p class="muted small">انسخ أسئلة أو شكاوى الناس من الجروبات وحطها هنا (كل بوست في سطر أو فقرة). هتدخل في تحليل المجال كمصدر "أسئلة". محفوظة على جهازك بس.</p>
@@ -156,7 +152,7 @@
     </div>
   </section>
 
-  <section class="tab" id="tab-site" hidden>
+  <section class="tab adv-tab" id="tab-site" hidden>
     <div class="panel">
       <div class="row-head"><h2>دوّروا في موقعنا ومالقوش</h2><button type="button" class="ghost" id="missLoad">تحديث</button></div>
       <p class="muted small">الكلمات اللي الزوار كتبوها في خانة البحث في filemanagertoolkit.com وماطلعلهاش أداة. دي طلبات مباشرة.</p>
@@ -164,7 +160,7 @@
     </div>
   </section>
 
-  <section class="tab" id="tab-history" hidden>
+  <section class="tab adv-tab" id="tab-history" hidden>
     <div class="panel">
       <h2>أبحاث سابقة</h2>
       <p class="muted small">كل بحث بيتسجّل في شيت "Search Radar Database" على الدرايف (تاب Runs). دي آخر الأبحاث من الجهاز ده:</p>
@@ -187,11 +183,11 @@
 </dialog>
 
 <div class="toast" id="toast" hidden></div>
-<script src="countries.js?v=20261130c"></script>
-<script src="direct.js?v=20261130c"></script>
-<script src="ai.js?v=20261130c"></script>
-<script src="ideas.js?v=20261130c"></script>
-<script src="kp.js?v=20261130c"></script>
-<script src="app.js?v=20261130c"></script>
+<script src="countries.js?v=20261202a"></script>
+<script src="direct.js?v=20261202a"></script>
+<script src="ai.js?v=20261202a"></script>
+<script src="report.js?v=20261202a"></script>
+<script src="kp.js?v=20261202a"></script>
+<script src="app.js?v=20261202a"></script>
 </body>
 </html>

@@ -569,5 +569,5 @@
 
   renderPicker();
   loadTrends();
-  if (!cfg().pass) setTimeout(() => openSettings(false), 400);
+  if (!cfg().pass && window.RadarReport?.isAdv()) setTimeout(() => openSettings(false), 400);
 })();
