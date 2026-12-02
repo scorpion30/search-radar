@@ -76,7 +76,7 @@ async function collectOnly() {
   const base = path.join(ROOT, '_data'), dir = path.join(base, day);
   fs.mkdirSync(dir, { recursive: true });
   log('collect', day, fields.length, 'fields');
-  for (const f of fields.slice(0, COUNT)) {
+  for (const f of fields) { // always all fields (the Windows task still passes "8" from before)
     const t0 = Date.now();
     try {
       const D = await collect(f.q, f.gl, f.hl);
