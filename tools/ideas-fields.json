@@ -1,49 +1,204 @@
 {
-  "_help": "Fields the daily job collects, from every area of life (not only our own field). gl '' = worldwide. All are collected every day.",
-  "fields": [
-    { "q": "invoice", "gl": "", "hl": "en" },
-    { "q": "accounting", "gl": "", "hl": "en" },
-    { "q": "inventory management", "gl": "", "hl": "en" },
-    { "q": "appointment booking", "gl": "", "hl": "en" },
-    { "q": "payroll", "gl": "", "hl": "en" },
-    { "q": "construction project", "gl": "", "hl": "en" },
-    { "q": "real estate agent", "gl": "", "hl": "en" },
-    { "q": "restaurant management", "gl": "", "hl": "en" },
-    { "q": "clinic management", "gl": "", "hl": "en" },
-    { "q": "landlord rent", "gl": "", "hl": "en" },
-    { "q": "small online store", "gl": "", "hl": "en" },
-    { "q": "content creator", "gl": "", "hl": "en" },
-    { "q": "delivery driver", "gl": "", "hl": "en" },
-    { "q": "teacher", "gl": "", "hl": "en" },
-    { "q": "student study", "gl": "", "hl": "en" },
-    { "q": "job search resume", "gl": "", "hl": "en" },
-    { "q": "personal budget", "gl": "", "hl": "en" },
-    { "q": "fitness workout", "gl": "", "hl": "en" },
-    { "q": "diet meal plan", "gl": "", "hl": "en" },
-    { "q": "parents kids", "gl": "", "hl": "en" },
-    { "q": "pet owner", "gl": "", "hl": "en" },
-    { "q": "travel planning", "gl": "", "hl": "en" },
-    { "q": "car owner", "gl": "", "hl": "en" },
-    { "q": "home repair", "gl": "", "hl": "en" },
-    { "q": "elderly care", "gl": "", "hl": "en" },
-    { "q": "language learning", "gl": "", "hl": "en" },
-    { "q": "salon beauty", "gl": "", "hl": "en" },
-    { "q": "event planning", "gl": "", "hl": "en" },
-    { "q": "فاتورة", "gl": "SA", "hl": "ar" },
-    { "q": "برنامج محاسبة", "gl": "SA", "hl": "ar" },
-    { "q": "حجز مواعيد", "gl": "SA", "hl": "ar" },
-    { "q": "عقارات", "gl": "AE", "hl": "ar" },
-    { "q": "مطعم", "gl": "EG", "hl": "ar" },
-    { "q": "متجر الكتروني", "gl": "SA", "hl": "ar" },
-    { "q": "مدرس دروس خصوصية", "gl": "EG", "hl": "ar" },
-    { "q": "طلاب ومذاكرة", "gl": "EG", "hl": "ar" },
-    { "q": "وظيفة وسيرة ذاتية", "gl": "EG", "hl": "ar" },
-    { "q": "ميزانية البيت", "gl": "EG", "hl": "ar" },
-    { "q": "رجيم ودايت", "gl": "EG", "hl": "ar" },
-    { "q": "تربية الاطفال", "gl": "EG", "hl": "ar" },
-    { "q": "صيانة العربية", "gl": "EG", "hl": "ar" },
-    { "q": "سفر وحجز فنادق", "gl": "SA", "hl": "ar" },
-    { "q": "صالون تجميل", "gl": "AE", "hl": "ar" },
-    { "q": "توصيل طلبات", "gl": "SA", "hl": "ar" }
-  ]
+ "_help": "What the daily job collects. 3 report sets x 4 regions. English fields: full collection worldwide (jobs, questions, searches, US App Store reviews) + searches and App Store reviews for the USA and Europe/UK. Arabic fields: full collection in their own country (they make the Arab-countries report).",
+ "regions": {
+  "world": {
+   "name": "العالم كله"
+  },
+  "us": {
+   "name": "أمريكا",
+   "gl": "US"
+  },
+  "eu": {
+   "name": "أوروبا وبريطانيا",
+   "gl": "GB"
+  },
+  "arab": {
+   "name": "الدول العربية"
+  }
+ },
+ "sets": {
+  "general": {
+   "name": "🏆 أحسن المشاريع",
+   "en": [
+    "invoice",
+    "accounting",
+    "inventory management",
+    "appointment booking",
+    "payroll",
+    "construction project",
+    "real estate agent",
+    "restaurant management",
+    "clinic management",
+    "landlord rent",
+    "small online store",
+    "content creator",
+    "delivery driver",
+    "teacher",
+    "student study",
+    "job search resume",
+    "personal budget",
+    "fitness workout",
+    "diet meal plan",
+    "parents kids",
+    "pet owner",
+    "travel planning",
+    "car owner",
+    "home repair",
+    "elderly care",
+    "language learning",
+    "salon beauty",
+    "event planning"
+   ],
+   "ar": [
+    {
+     "q": "فاتورة",
+     "gl": "SA"
+    },
+    {
+     "q": "برنامج محاسبة",
+     "gl": "SA"
+    },
+    {
+     "q": "حجز مواعيد",
+     "gl": "SA"
+    },
+    {
+     "q": "عقارات",
+     "gl": "AE"
+    },
+    {
+     "q": "مطعم",
+     "gl": "EG"
+    },
+    {
+     "q": "متجر الكتروني",
+     "gl": "SA"
+    },
+    {
+     "q": "مدرس دروس خصوصية",
+     "gl": "EG"
+    },
+    {
+     "q": "طلاب ومذاكرة",
+     "gl": "EG"
+    },
+    {
+     "q": "وظيفة وسيرة ذاتية",
+     "gl": "EG"
+    },
+    {
+     "q": "ميزانية البيت",
+     "gl": "EG"
+    },
+    {
+     "q": "رجيم ودايت",
+     "gl": "EG"
+    },
+    {
+     "q": "تربية الاطفال",
+     "gl": "EG"
+    },
+    {
+     "q": "صيانة العربية",
+     "gl": "EG"
+    },
+    {
+     "q": "سفر وحجز فنادق",
+     "gl": "SA"
+    },
+    {
+     "q": "صالون تجميل",
+     "gl": "AE"
+    },
+    {
+     "q": "توصيل طلبات",
+     "gl": "SA"
+    }
+   ]
+  },
+  "fmt": {
+   "name": "🧰 مشاريع لموقعنا (FMT)",
+   "en": [
+    "pdf tool",
+    "merge pdf",
+    "pdf to excel",
+    "excel formula",
+    "convert word to pdf",
+    "compress image",
+    "online calculator",
+    "free template",
+    "unit converter",
+    "image to text",
+    "qr code generator",
+    "date calculator"
+   ],
+   "ar": [
+    {
+     "q": "تحويل pdf",
+     "gl": "EG"
+    },
+    {
+     "q": "دمج ملفات pdf",
+     "gl": "SA"
+    },
+    {
+     "q": "اكسل",
+     "gl": "EG"
+    },
+    {
+     "q": "ضغط الصور",
+     "gl": "SA"
+    },
+    {
+     "q": "حاسبة",
+     "gl": "SA"
+    },
+    {
+     "q": "نموذج جاهز",
+     "gl": "EG"
+    },
+    {
+     "q": "تحويل التاريخ",
+     "gl": "SA"
+    },
+    {
+     "q": "تحويل صورة الى نص",
+     "gl": "EG"
+    }
+   ]
+  },
+  "revix": {
+   "name": "🏗 مشاريع لـ ReviX",
+   "en": [
+    "revit",
+    "revit family",
+    "revit sheets",
+    "revit schedule",
+    "revit export",
+    "dynamo revit",
+    "bim coordination",
+    "autocad",
+    "navisworks",
+    "revit plugin"
+   ],
+   "ar": [
+    {
+     "q": "ريفيت",
+     "gl": "EG"
+    },
+    {
+     "q": "اوتوكاد",
+     "gl": "EG"
+    },
+    {
+     "q": "بيم BIM",
+     "gl": "SA"
+    },
+    {
+     "q": "مهندس معماري",
+     "gl": "SA"
+    }
+   ]
+  }
+ }
 }

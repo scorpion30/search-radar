@@ -190,3 +190,19 @@ body.adv .simple-only { display: none !important; }
 .fmt-tag { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 700; }
 .rep-list { margin-top: 14px; } .rep-list h2 { font-size: 18px; } .rep-list li { margin: 6px 0; line-height: 1.8; }
 .field-tag { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--pay) 14%, transparent); color: var(--pay); }
+/* main page tabs + region picker */
+.rep-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: thin; }
+.rep-tabs button { flex: 0 0 auto; font: inherit; font-weight: 700; font-size: 15px; padding: 9px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.rep-tabs button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rep-regions { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.rep-regions[hidden] { display: none; }
+.rep-regions button { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.rep-regions button.on { border-color: var(--pay); background: color-mix(in srgb, var(--pay) 16%, var(--surface)); font-weight: 700; }
+.rep-trend { list-style: none; padding: 6px 14px; margin: 10px 0; counter-reset: t; }
+.rep-trend li { counter-increment: t; padding: 9px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 2em 1fr auto; gap: 2px 8px; align-items: baseline; }
+.rep-trend li:last-child { border-bottom: 0; }
+.rep-trend li::before { content: counter(t); color: var(--muted); font-size: 13px; grid-row: span 3; }
+.rep-trend .t { font-weight: 700; color: var(--text); text-decoration: none; }
+.rep-trend .where, .rep-trend .news { grid-column: 2 / 4; }
+.rep-idea.innov { border-inline-start-color: var(--accent); }
+.rep-idea h3 a { color: inherit; }

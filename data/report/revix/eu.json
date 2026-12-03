@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-03T09:00:00Z", "from": "2026-12-02", "to": "2026-12-02",
+ "based": "مبني على بحث جوجل في بريطانيا عن Revit و AutoCAD (أول تقرير — يوم واحد، البيانات قليلة)",
+ "summary": "البيانات البريطانية لسه قليلة، بس اللي باين: تصدير الجداول لـ Excel، Scope Boxes ومستويات العناصر، و IFC بـ section box (مهم في بريطانيا علشان ISO 19650). نستنى أسبوع بيانات كامل قبل ما نحكم.",
+ "ideas": [
+  {"field": "الجداول", "title": "تصدير الجداول لـ Excel بضغطة", "problem": "حتى أبسط سؤال «إزاي أصدّر الجدول لـ Excel» من أكتر البحث في بريطانيا.", "who": "المعماريين ومهندسين الكميات — كل أسبوع", "money": "ميزة في ReviX", "mvp": "اختار جداول → ملف Excel واحد، كل جدول في شيت، بالتنسيق", "effort": "سهل", "fmt": "", "evidence": ["بحث بريطاني: «revit how to export schedule to excel»", "بحث عالمي: «revit export schedule to excel with formatting»"], "links": [{"t": "بحث: revit how to export schedule to excel", "u": "https://www.google.com/search?q=revit+how+to+export+schedule+to+excel"}]},
+  {"field": "IFC", "title": "تصدير IFC بالجملة بإعدادات ISO 19650", "problem": "الشركات البريطانية بتسلّم IFC بشكل مستمر، ومحتاجة تصدّر جزء من الموديل (section box) بإعدادات ثابتة.", "who": "منسقين BIM في بريطانيا — كل تسليم", "money": "ميزة في ReviX (ومعاها أداة MIDP اللي في FMT)", "mvp": "قوالب إعدادات IFC محفوظة + تصدير بالجملة + اسم ملف حسب naming convention", "effort": "متوسط", "fmt": "", "evidence": ["بحث بريطاني: «revit export ifc section box»", "FMT عنده صفحة «check submission against MIDP ISO 19650» — نفس الجمهور"], "links": [{"t": "بحث: revit export ifc section box", "u": "https://www.google.com/search?q=revit+export+ifc+section+box"}]},
+  {"field": "الأدوات", "title": "تعديل Scope Box و Level لعناصر كتير مرة واحدة", "problem": "تغيير المستوى المرتبط بعنصر أو تعديل scope box حاجات بتتعمل واحدة واحدة.", "who": "المعماريين — كل يوم", "money": "ميزة في ReviX", "mvp": "اختار عناصر → غيّر الـ level من غير ما تتحرك، وطبّق scope box على views كتير", "effort": "سهل", "fmt": "", "evidence": ["بحث بريطاني: «revit how to change associated level»، «revit how to edit scope box»، «revit glue add in»"], "links": [{"t": "بحث: revit change associated level", "u": "https://www.google.com/search?q=revit+how+to+change+associated+level"}]}
+ ],
+ "fmt": [],
+ "watch": ["«revit templates free download» و«revit library free download» — محتوى مجاني ممكن يجيب زيارات لـ ReviX", "AutoCAD للموبايل: «Can’t even get coordinates of points» — مهندسين الموقع محتاجين viewer بيقيس"],
+ "next": "الاتنين 7 ديسمبر الساعة 11 الصبح"
+}
