@@ -1,111 +1,119 @@
 {
-  "at": "2026-12-02T18:30:00Z",
-  "from": "2026-12-02",
-  "to": "2026-12-02",
-  "based": "مبني على 20,811 جملة من 44 مجال في يوم واحد (أول تقرير — السبت الجاي هيبقى أسبوع كامل)",
-  "summary": "أقوى دليل على فلوس لسه عند المحاسبين: ناس بتدفع لحد ينقل فواتير PDF لـ Excel. بس برّه شغلنا فيه فرص واضحة كمان: سائقين التوصيل محتاجين يعرفوا مكسبهم الحقيقي كل يوم، والناس زهقانة من تطبيقات الدايت والميزانية اللي بقت كلها باشتراك. لو هتبدأ بحاجة سريعة: حاسبة مكسب سائق التوصيل.",
-  "ideas": [
+ "at": "2026-12-06T12:44:17.375Z",
+ "from": "2026-12-02",
+ "to": "2026-12-03",
+ "based": "مبني على بحث جوجل (العالم + أمريكا + بريطانيا + الدول العربية) + شكاوى App Store + مشاريع فريلانس وأسئلة، 29 مجال إنجليزي و18 عربي — يومين بس (2 و3 ديسمبر)، الجهاز مجمعش بيانات من يوم 4",
+ "summary": "أقوى غضب الأسبوع ده من برامج صغيرة كانت رخيصة وفجأة سعرها اتضاعف: برنامج مخزون (Sortly) ناس بتدفع فيه آلاف الدولارات، وتطبيق فواتير بقى يدي 3 فواتير بس في الشهر. وبرّه البيزنس، تطبيقات التمارين والسفر قفلت كل حاجة ورا اشتراك. ابدأ ببرنامج مخزون بسيط بسعر ثابت — الدليل على الفلوس فيه هو الأوضح.",
+ "ideas": [
+  {
+   "field": "المخزون",
+   "title": "برنامج مخزون بسيط بسعر ثابت (بديل Sortly)",
+   "problem": "أصحاب المحلات والورش والجمعيات بيقولوا إن Sortly «More Than Doubled My Subscription» و«900% price increase in two years»، ومش لاقيين بديل سهل بنفس البساطة.",
+   "who": "محلات صغيرة، ورش، مخازن جمعيات، وناس بتجرد حاجات البيت — بيستخدموه كل يوم",
+   "money": "سعر ثابت مدى الحياة أو 5–9 دولار في الشهر من غير حد للأصناف",
+   "mvp": "ويب يشتغل على الموبايل: أصناف + صورة + كمية + باركود بالكاميرا + تنبيه لما الكمية تقل + تصدير Excel",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "72 تقييم سيئ لـ Sortly في أمريكا، و24 في بريطانيا",
+    "«After paying $119 monthly I was suddenly charged $5,376 today for a new enterprise subscription»",
+    "«I’ve been a Sortly customer for 5–6 years, paying $1,180» ثم السعر اتضاعف",
+    "«Great until you hit 100 items then have to pay $300»، وفي بريطانيا «Costs £500 a year»",
+    "مشروع فريلانس: «Multi-Location Inventory Web App» بميزانية 25,000–100,000 روبية و144 عرض"
+   ],
+   "links": [
     {
-      "field": "المحاسبين",
-      "title": "أداة تحوّل فواتير PDF لجدول Excel",
-      "problem": "المحاسبين وأصحاب المحلات عندهم كوم فواتير PDF، وبيدخّلوا بياناتها في Excel بإيدهم أو بيدفعوا لحد يعملها.",
-      "who": "المحاسبين والـ bookkeepers وأصحاب البيزنس الصغير — شغل يومي أو أسبوعي",
-      "money": "مجاني لعدد صفحات قليل، وباقة حوالي 9$ في الشهر للكميات الكبيرة",
-      "mvp": "ارفع PDF فيه نص → جدول تقدر تعدّله (التاريخ، رقم الفاتورة، الأصناف، الإجمالي) مع مراجعة الإجمالي → تنزيل Excel",
-      "effort": "متوسط",
-      "fmt": "ممكن تبقى أداة في FMT",
-      "evidence": [
-        "مشروع «PDF Invoices to Excel Conversion» بـ 15–25$ في الساعة وعليه 113 عرض",
-        "مشروعين كمان لنفس الطلب: «Extract Invoice Items to Excel» (30 عرض) و«Sales Invoice Data Entry Assistant» (42 عرض)",
-        "شركة عايزة نظام يطلّع بيانات من PDF والصور والإيصالات بميزانية 5,000–10,000$"
-      ],
-      "links": [
-        { "t": "مشروع PDF Invoices → Excel", "u": "https://www.freelancer.com/projects/data-extraction/Convert-PDF-Invoices-Excel" },
-        { "t": "بحث: pdf invoice to excel", "u": "https://www.google.com/search?q=pdf+invoice+to+excel" }
-      ]
+     "t": "بحث: inventory management app free",
+     "u": "https://www.google.com/search?q=inventory%20management%20app%20free"
     },
     {
-      "field": "سائقين التوصيل",
-      "title": "تطبيق يحسب مكسب سائق التوصيل الحقيقي كل يوم",
-      "problem": "سائقين التوصيل شغالين على كذا تطبيق (طلبات، كريم، مرسول، أوبر…)، ومش عارفين بيكسبوا كام فعلًا بعد البنزين والوقت. والشكاوى كلها إن الأجر قليل ومش واضح.",
-      "who": "سائقين التوصيل والتاكسي الأونلاين — بيستخدموه كل يوم",
-      "money": "مجاني بإعلانات، ونسخة مدفوعة بـ 2–3$ في الشهر فيها تقارير شهرية وتصدير للضرايب",
-      "mvp": "صفحة على الموبايل: السائق يكتب دخل كل تطبيق + الكيلومترات + البنزين → يشوف صافي الكسب في الساعة واليوم والشهر",
-      "effort": "سهل",
-      "fmt": "",
-      "evidence": [
-        "264 تقييم سيء على تطبيقات السائقين، أغلبها عن الأجر: «3 orders… total pay» و«Pay isn't worth it»",
-        "بحث جوجل: «delivery driver apps to make money» و«delivery driver apps with no waitlist»، وبالعربي «ازاي اشتغل توصيل طلبات»",
-        "176 تقييم سيء على تطبيق «مرسول» في السعودية — السوق العربي كبير ومليان مشاكل"
-      ],
-      "links": [
-        { "t": "بحث: delivery driver earnings tracker", "u": "https://www.google.com/search?q=delivery+driver+earnings+tracker" },
-        { "t": "بحث: ازاي اشتغل توصيل طلبات", "u": "https://www.google.com/search?q=%D8%A7%D8%B2%D8%A7%D9%8A+%D8%A7%D8%B4%D8%AA%D8%BA%D9%84+%D8%AA%D9%88%D8%B5%D9%8A%D9%84+%D8%B7%D9%84%D8%A8%D8%A7%D8%AA" }
-      ]
-    },
-    {
-      "field": "الدايت والأكل الصحي",
-      "title": "خطة أكل أسبوعية + قايمة مشتريات، بأكلنا العربي",
-      "problem": "تطبيقات خطط الأكل بتاخد اشتراك قبل ما تشوفها، وبتقترح أكل غريب (سمك على الفطار)، ومش بتعمل خطة للأسبوع كله ولا بتتعدّل.",
-      "who": "اللي بيعملوا دايت أو عايزين ياكلوا صحي — بيستخدموها كل يوم",
-      "money": "خطة أسبوع مجانية، وبعدها 3–5$ في الشهر للتعديل الكامل وقايمة المشتريات",
-      "mvp": "الوزن والهدف وإيه اللي مابتاكلوش → خطة 7 أيام من أكلات مصرية وخليجية معروفة + قايمة مشتريات تتطبع",
-      "effort": "متوسط",
-      "fmt": "",
-      "evidence": [
-        "106 تقييم سيء على تطبيقات خطط الأكل، منها: «paid for six months… error»، «who's gonna eat cod for breakfast»، «doesn't plan meals»",
-        "بحث: «weight loss meal plan app»، «healthy meal plan cheap»، «diet meal plan cheap»",
-        "أسئلة متكررة في المنتديات: «Meal Planning App?» و«How do you decide what to eat?»"
-      ],
-      "links": [
-        { "t": "بحث: healthy meal plan cheap", "u": "https://www.google.com/search?q=healthy+meal+plan+cheap" }
-      ]
-    },
-    {
-      "field": "البيع أونلاين",
-      "title": "متجر بسيط بالطلب على واتساب، من غير سجل تجاري",
-      "problem": "البياعين الصغيرين عايزين يعرضوا منتجاتهم ويستقبلوا طلبات، بس المنصات معقدة أو غالية، والتطبيقات العربي الموجودة بتعلّق ومش بترفع الصور.",
-      "who": "الستات اللي بتبيع من البيت، والمحلات الصغيرة، والبياعين على إنستجرام — بيستخدموه كل يوم",
-      "money": "مجاني لـ 20 منتج، وبعدها 5$ في الشهر",
-      "mvp": "صفحة للبائع فيها صور المنتجات والأسعار → الزبون يختار وزرار «اطلب على واتساب» يبعت الطلب جاهز",
-      "effort": "متوسط",
-      "fmt": "",
-      "evidence": [
-        "بحث عربي: «متجر الكتروني مجاني»، «متجر الكتروني بدون سجل تجاري»، «بدون وثيقة عمل حر»",
-        "شكاوى على تطبيق «متاجر» العربي: «عدم القدرة على تثبيت صور المنتجات»، «كل شوي يجي خطأ في السيرفر»",
-        "شكاوى على Kyte (برنامج كاشير ومتجر): شاشة بيضا، وبيسحب فلوس بعد إلغاء الاشتراك"
-      ],
-      "links": [
-        { "t": "بحث: متجر الكتروني بدون سجل تجاري", "u": "https://www.google.com/search?q=%D9%85%D8%AA%D8%AC%D8%B1+%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A+%D8%A8%D8%AF%D9%88%D9%86+%D8%B3%D8%AC%D9%84+%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A" }
-      ]
-    },
-    {
-      "field": "ميزانية البيت",
-      "title": "برنامج بسيط لميزانية البيت بالعربي",
-      "problem": "أشهر تطبيقات الميزانية بقت معقدة ومليانة مشاكل (معاملات بتتكرر، الشهر بيتقفل لوحده)، والناس بتدوّر على قالب Excel أو طريقة سهلة تقسم بيها المصروف.",
-      "who": "الأسر والمتزوجين الجداد — بيستخدموه كل يوم أو كل أسبوع",
-      "money": "قالب Excel/Sheets مجاني يجيب زيارات، وتطبيق بـ 2$ في الشهر للمزامنة بين الزوج والزوجة",
-      "mvp": "صفحة: الدخل + بنود المصروف (أكل، إيجار، مدارس…) → كام فاضل، وفين بنصرف أكتر، ونصيحة توفير",
-      "effort": "سهل",
-      "fmt": "ممكن قالب أو حاسبة في FMT",
-      "evidence": [
-        "209 تقييم سيء على تطبيقات الميزانية، أشهرها EveryDollar: «duplicate transactions»، «overcomplicated»، «Month Close is terrible»",
-        "بحث: «personal budget template excel free download»، «personal budget tracker»، «template google sheets»",
-        "بحث مصري: «حساب ميزانية البيت»، «ازاي اوفر في ميزانية البيت»، «كيف اقسم ميزانية البيت»"
-      ],
-      "links": [
-        { "t": "بحث: ازاي اوفر في ميزانية البيت", "u": "https://www.google.com/search?q=%D8%A7%D8%B2%D8%A7%D9%8A+%D8%A7%D9%88%D9%81%D8%B1+%D9%81%D9%8A+%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9+%D8%A7%D9%84%D8%A8%D9%8A%D8%AA" }
-      ]
+     "t": "بحث: inventory management excel with barcode scanner",
+     "u": "https://www.google.com/search?q=inventory%20management%20excel%20with%20barcode%20scanner"
     }
-  ],
-  "fmt": [
-    "حاسبة «Delivery driver earnings calculator» (صافي الكسب بعد البنزين) — سهلة وبتتبحث",
-    "قالب «personal budget template excel» + نسخة عربي «ميزانية البيت»"
-  ],
-  "watch": [
-    "تطبيقات كشف تاريخ العربية (VIN / رقم اللوحة) كانت مجانية وبقت 25$ في الشهر والناس غضبانة — فرصة لو لقينا مصدر بيانات رخيص",
-    "خدمات الصيانة المنزلية (Taskrabbit): إلغاء في آخر لحظة وأسعار مش واضحة — «حاسبة السعر العادل لتصليحات البيت» ممكن تبقى فكرة",
-    "تطبيقات الرقابة على الأطفال مش شغالة كويس على الآيفون والأهالي بيدفعوا وزعلانين — صعبة تقنيًا بس الطلب كبير"
-  ],
-  "next": "السبت 5 ديسمبر الساعة 11 الصبح"
+   ]
+  },
+  {
+   "field": "الفواتير",
+   "title": "صانع فواتير من غير حد شهري + سحب بيانات الفواتير PDF لـ Excel",
+   "problem": "الحرفيين وأصحاب الشغل الصغير بيشتكوا إن Invoice Simple بقى يدي «THREE» فواتير بس في الشهر حتى للي دافع، والسعر بيزيد كل سنة. وفي نفس الوقت ناس بتدفع لحد ينقل بنود فواتير PDF لجدول Excel بإيده.",
+   "who": "الـ freelancers والحرفيين (كل أسبوع) + المحاسبين ومدخلي البيانات (كل شهر)",
+   "money": "الصانع مجاني، ونسخة بـ 3–5 دولار فيها حفظ العملاء والتقارير؛ وسحب الـ PDF لـ Excel بالصفحة أو باشتراك صغير",
+   "mvp": "صانع الفواتير اللي عندنا + حفظ العملاء على الجهاز + زرار «ارفع فواتير PDF وخد Excel» للفواتير اللي النص فيها قابل للتحديد",
+   "effort": "سهل",
+   "fmt": "invoice-generator موجود — نضيف PDF invoice → Excel",
+   "evidence": [
+    "196 تقييم سيئ لـ Invoice Simple في العالم و170 في بريطانيا",
+    "«They recently reduced the number of invoices per month to THREE. That’s PAID»",
+    "مشروع «PDF Invoices to Excel Conversion» بـ 15–25 دولار و113 عرض، و«Extract Invoice Items to Excel» و30 عرض",
+    "مشروع «Build AI Document Extraction Review Platform» بـ 5,000–10,000 دولار و255 عرض",
+    "بحث: «invoice generator free online»، «invoice maker free»، «invoice tracker template excel»"
+   ],
+   "links": [
+    {
+     "t": "بحث: invoice generator free online",
+     "u": "https://www.google.com/search?q=invoice%20generator%20free%20online"
+    },
+    {
+     "t": "صانع الفواتير في FMT",
+     "u": "https://filemanagertoolkit.com/invoice-generator.html"
+    }
+   ]
+  },
+  {
+   "field": "الرياضة في البيت",
+   "title": "تطبيق تمارين سريع تجرّبه ببلاش وتدفع مرة واحدة",
+   "problem": "ناس كانت بتستخدم تطبيقات تمارين مجانية من سنين وفجأة بقت «WEEKLY fee» أو بتطلب فلوس قبل ما تشوف التطبيق، وواحدة كتبت «I just want a quick workout app».",
+   "who": "اللي بيتمرنوا في البيت أو الجيم — كل يوم أو 3 مرات في الأسبوع",
+   "money": "مجاني لأول برنامج، وفتح الكل بدفعة واحدة 5–10 دولار (من غير اشتراك)",
+   "mvp": "ويب/موبايل: 5 برامج جاهزة (10 و20 دقيقة) + تايمر + تسجيل اللي اتعمل، من غير حساب ومن غير ما تسأل عن الوزن",
+   "effort": "سهل",
+   "fmt": "",
+   "evidence": [
+    "103 تقييم سيئ في العالم و133 في بريطانيا لتطبيقات التمارين",
+    "«i have been using this FREE app since 2021. today i… have to subscribe and pay a WEEKLY fee»",
+    "«Used to be able to use basic features free. Now you only get 3 days»",
+    "بريطانيا: «it cost money and 40 quid» و«charged me the £25» من غير ما تقصد",
+    "بحث: «gym workout apps free»، «gym workout excel template»، «fitness workout plan template»"
+   ],
+   "links": [
+    {
+     "t": "بحث: gym workout apps free",
+     "u": "https://www.google.com/search?q=gym%20workout%20apps%20free"
+    }
+   ]
+  },
+  {
+   "field": "السفر",
+   "title": "مخطط رحلة بسيط بسعر واضح + ميزانية الرحلة",
+   "problem": "اللي بيخططوا رحلات بيقولوا إن Wanderlog وTripsy بيجبروك تشترك قبل ما تجرب، وواحد اتخصم منه £25 بعد التجربة المجانية، وكل حاجة عليها علامة «pro».",
+   "who": "العائلات والأصحاب اللي مسافرين — قبل كل رحلة (كذا مرة في السنة)",
+   "money": "مجاني للرحلة الأولى، و5 دولار للرحلة أو 15 في السنة؛ وقالب Excel مجاني يجيب زيارات",
+   "mvp": "صفحة: أيام الرحلة + أماكن على الخريطة + ميزانية مقسومة على الأفراد + مشاركة بلينك، من غير تسجيل",
+   "effort": "متوسط",
+   "fmt": "قالب «travel planning budget template» Excel",
+   "evidence": [
+    "142 تقييم سيئ لتطبيقات تخطيط السفر في العالم و116 في بريطانيا",
+    "«Opted for a free trial gor charged for the year £25»",
+    "«Everything has the pro label on it, so it’s not very useful» (Tripsy)",
+    "بحث: «travel planning google sheets template»، «travel planning budget template»، «travel cost planner template»، «travel planning app for groups»"
+   ],
+   "links": [
+    {
+     "t": "بحث: travel planning budget template",
+     "u": "https://www.google.com/search?q=travel%20planning%20budget%20template"
+    }
+   ]
+  }
+ ],
+ "fmt": [
+  "قالب «personal budget tracker» Excel/Google Sheets (بحث: personal budget template excel free download، personal budget tracker.xlsx) — مش موجود في الموقع",
+  "قالب «travel planning budget template» (ميزانية رحلة مقسومة على الأفراد)",
+  "أداة «PDF invoice to Excel» جنب صانع الفواتير"
+ ],
+ "watch": [
+  "شغل البيت (Taskrabbit + Urban Company + Ajeer): إلغاء في آخر لحظة و«support fees» عالية — لو الشكاوى زادت ممكن تبقى أداة للفني المستقل يحجز بيها عملاؤه مباشرة",
+  "تطبيقات الرقابة على الأطفال (Bark, FlashGet, Amazon Kids): 283 تقييم سيئ في العالم، «Will not connect or monitor iPhone» — طلب كبير بس صعب تقنيًا",
+  "الجهاز مجمعش بيانات بعد 3 ديسمبر — لازم نتأكد إن tools/daily-ideas.mjs شغال عشان التقرير الجاي يبقى على أسبوع كامل"
+ ],
+ "next": "السبت الجاي الساعة 11 الصبح"
 }

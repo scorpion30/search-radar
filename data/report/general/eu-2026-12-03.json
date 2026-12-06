@@ -1,0 +1,109 @@
+{
+ "at": "2026-12-06T12:44:17.375Z",
+ "from": "2026-12-02",
+ "to": "2026-12-03",
+ "based": "مبني على بحث جوجل بريطانيا + شكاوى App Store بريطانيا + مشاريع فريلانس وأسئلة من كل العالم، 29 مجال — يومين بس (2 و3 ديسمبر)",
+ "summary": "المميز في بريطانيا: مستخدمين QuickBooks Self-Employed اتجبروا ينقلوا لنسخة أغلى وأصعب («I’ve been forced to move over to quickbooks online»)، وبيدوّروا على «best accounting software for sole trader». وكمان شكاوى من Rover (جليسة الحيوانات) وتطبيقات التمارين والسفر اللي بتخصم فلوس بعد التجربة. ابدأ ببرنامج حسابات بسيط للـ sole trader.",
+ "ideas": [
+  {
+   "field": "الحسابات",
+   "title": "حسابات بسيطة للـ sole trader البريطاني (بديل QuickBooks Self-Employed)",
+   "problem": "الـ sole traders في بريطانيا بيقولوا «Self employed worked well… Now I have to figure everything out again»، والتطبيق «Incredibly expensive» وبيشيل مزايا مع كل تحديث، وفيه ناس «keep charging me even after cancelling».",
+   "who": "الـ sole traders والحرفيين في بريطانيا — كل أسبوع، وقت الضرايب السنوي بالذات",
+   "money": "4–6 جنيه في الشهر ثابتة، من غير زيادة كل سنة",
+   "mvp": "دخل ومصروفات بفئات بريطانية + صورة الإيصال + فاتورة UK + ملخص سنوي للـ Self Assessment",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "161 تقييم سيئ للمحاسبة في بريطانيا (أكتر من أمريكا 85)",
+    "«I’ve been forced to move over to quickbooks online. Self employed worked well»",
+    "«Hard to use, Incredibly expensive… I will be switching to another provider after this tax year»",
+    "بحث بريطاني: «best accounting software for sole trader»، «best accounting software for small business uk»، «sage one accounting not working»",
+    "مشروع «Xero Account Reconciliation Specialist» بـ 10–15 جنيه و63 عرض"
+   ],
+   "links": [
+    {
+     "t": "بحث: best accounting software for sole trader",
+     "u": "https://www.google.com/search?q=best%20accounting%20software%20for%20sole%20trader"
+    }
+   ]
+  },
+  {
+   "field": "الحيوانات الأليفة",
+   "title": "صفحة حجز ودفع لجليسة الكلاب أو الـ dog walker المستقل",
+   "problem": "أصحاب الحيوانات في بريطانيا بيشتكوا من Rover: «Very expensive»، «Zero trust»، و«£20 to register as sitter»، وصعب تلاقي حد في الأعياد. والجليسة المستقلة نفسها مش لاقية أداة بسيطة غير Acuity اللي «keeps logging me out».",
+   "who": "الـ dog walkers وجليسات الحيوانات المستقلين بيدفعوا؛ الحجز بيتكرر كل أسبوع",
+   "money": "5–8 جنيه في الشهر للجليسة، من غير عمولة على كل حجز",
+   "mvp": "صفحة باسمها: الخدمات والأسعار + أيام فاضية + حجز + تذكير + ملف كل حيوان (أكل، دوا، طوارئ)",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "47 تقييم سيئ لتطبيقات الحيوانات في بريطانيا، أغلبها Rover",
+    "«Appalling customer service. Been trying to sort out some payment errors with Rover for over a month»",
+    "«I tried to find a sitter during the holiday season, which was extremely difficult»",
+    "112 تقييم سيئ لتطبيقات الحجز في بريطانيا: Acuity «App keeps logging me out»، «feels like it’s from the 90s»",
+    "بحث بريطاني: «make a free booking website»، «appointment booking website template free»"
+   ],
+   "links": [
+    {
+     "t": "بحث: make a free booking website",
+     "u": "https://www.google.com/search?q=make%20a%20free%20booking%20website"
+    }
+   ]
+  },
+  {
+   "field": "الرياضة في البيت",
+   "title": "تطبيق تمارين سريع من غير اشتراك إجباري",
+   "problem": "البريطانيين بيكتبوا «I just want a quick workout app»، و«it cost money and 40 quid»، وواحدة دوست خروج فاتخصم منها £25.",
+   "who": "اللي بيتمرنوا في البيت — كل يوم أو كذا مرة في الأسبوع",
+   "money": "أول برنامج مجاني، وفتح الكل بدفعة واحدة 5 جنيه",
+   "mvp": "برامج 10/20 دقيقة من غير أدوات + تايمر + تسجيل الأيام، من غير حساب ومن غير «problem areas»",
+   "effort": "سهل",
+   "fmt": "",
+   "evidence": [
+    "133 تقييم سيئ لتطبيقات التمارين في بريطانيا",
+    "«Slow. I just want a quick workout app»",
+    "«I was given the option to pay for 6 months which is £25, I tried to click exit… then it charged me the £25»",
+    "«Downloaded the app but deleted pretty quickly once I had to identify my ‘problem’ areas»"
+   ],
+   "links": [
+    {
+     "t": "بحث: home workout app free uk",
+     "u": "https://www.google.com/search?q=home%20workout%20app%20free%20uk"
+    }
+   ]
+  },
+  {
+   "field": "السفر",
+   "title": "مخطط رحلة بسعر واضح من غير فخ التجربة المجانية",
+   "problem": "في بريطانيا بيقولوا عن Wanderlog «Forced to subscribe»، «constantly asking me to pay»، وفيه «timeout and 502 errors».",
+   "who": "العائلات والأصحاب قبل كل رحلة",
+   "money": "مجاني لرحلة واحدة، و£4 للرحلة أو £12 في السنة",
+   "mvp": "أيام الرحلة + أماكن + ميزانية مقسومة + لينك مشاركة، من غير تسجيل",
+   "effort": "متوسط",
+   "fmt": "قالب ميزانية رحلة Excel",
+   "evidence": [
+    "116 تقييم سيئ لتطبيقات تخطيط السفر في بريطانيا",
+    "«Opted for a free trial gor charged for the year £25»",
+    "«Didn’t get to try the app because it forces the subscription on you»",
+    "بحث بريطاني: «cheap trip planning»، «trip without planning»"
+   ],
+   "links": [
+    {
+     "t": "بحث: cheap trip planning",
+     "u": "https://www.google.com/search?q=cheap%20trip%20planning"
+    }
+   ]
+  }
+ ],
+ "fmt": [
+  "قالب «invoice template uk» بـ VAT جوه صانع الفواتير (لسه مش موجود كقالب UK)",
+  "قالب «travel planning budget template» (ميزانية رحلة)"
+ ],
+ "watch": [
+  "سواقين الطرود (InPost): «drive 3 min to jones lane, drive 3 mins back to 24 smith street» — ترتيب المسار لسه شكوى متكررة",
+  "Duolingo: «constant ads popping up to upgrade… we cannot afford another bill» — الناس عايزة تعلم لغات من غير ألعاب وإعلانات",
+  "Procore: «Not suitable in current format for Uk market» — لسه موجودة بس الشكاوى قليلة (18 تقييم)"
+ ],
+ "next": "السبت الجاي الساعة 11 الصبح"
+}

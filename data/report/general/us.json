@@ -1,15 +1,91 @@
 {
- "at": "2026-12-03T08:00:00Z", "from": "2026-12-02", "to": "2026-12-02",
- "based": "مبني على بحث جوجل في أمريكا + شكاوى App Store أمريكا + مشاريع فريلانس وأسئلة، 28 مجال (أول تقرير — يوم واحد)",
- "summary": "في أمريكا الغضب الأكبر من الاشتراكات اللي سعرها بيزيد كل شوية: تطبيق فواتير بقى يسمح بـ 3 فواتير بس في الشهر، وتطبيق مخزون سعره قفز من 500 لـ 5,376 دولار في السنة. أي بديل بسيط وسعره ثابت وواضح عنده فرصة. ابدأ بصانع الفواتير لأنه موجود عندنا أصلًا في FMT.",
+ "at": "2026-12-06T12:44:17.375Z",
+ "from": "2026-12-02",
+ "to": "2026-12-03",
+ "based": "مبني على بحث جوجل أمريكا + شكاوى App Store أمريكا + مشاريع فريلانس وأسئلة من كل العالم، 29 مجال — يومين بس (2 و3 ديسمبر)",
+ "summary": "المميز في أمريكا: صاحب الشغل الصغير لوحده (sole proprietor) غضبان من QuickBooks اللي بـ 130 دولار في الشهر ومن تطبيقات الفواتير اللي حددت العدد، وبيدوّر بالحرف على «best accounting software for sole proprietor». كمان الموظفين بيشتكوا من ساعة الحضور في ADP، وأصحاب الحيوانات من تطبيق العيادة اللي اتفرض عليهم. ابدأ بدفتر حسابات + فواتير بسيط لصاحب الشغل الواحد.",
  "ideas": [
-  {"field": "الفواتير", "title": "صانع فواتير من غير حد للفواتير ومن غير اشتراك", "problem": "أصحاب الشغل الصغير بيدفعوا اشتراك في Invoice Simple، وفجأة بقى مسموح لهم بـ 3 فواتير بس في الشهر إلا لو دفعوا 19.99 دولار.", "who": "الحرفيين والفريلانسرز وأصحاب الشغل الصغير — كل أسبوع", "money": "مجاني بالكامل على الموقع (بيجيب زيارات وإعلانات)، ونسخة بـ 3–5 دولار فيها حفظ العملاء والتذكير بالدفع", "mvp": "صفحة: بيانات العميل والبنود → فاتورة PDF حلوة + حفظ آخر عملاء على الجهاز", "effort": "سهل", "fmt": "موجود في FMT — محتاج تسويق لأمريكا", "evidence": ["8 تقييمات سيئة على Invoice Simple أمريكا: «reduced the number of invoices per month to THREE»، «keep raising the price»، «Money grab»", "بحث أمريكي: «invoice generator online free»، «invoice maker free online»، «invoice google sheets template»", "بحث: «content creator invoice template» و«home repair invoice template»"], "links": [{"t": "بحث: invoice generator online free", "u": "https://www.google.com/search?q=invoice+generator+online+free"}]},
-  {"field": "المخزون", "title": "برنامج مخزون بسيط بسعر ثابت (بديل Sortly)", "problem": "Sortly رفع أسعاره جامد: ناس كانت بتدفع أقل من 500 دولار في السنة جالها إشعار بـ 5,376، والمجاني بيقف عند 100 صنف.", "who": "المحلات الصغيرة والورش والجمعيات اللي بتعد حاجاتها — كل يوم", "money": "اشتراك ثابت 5–10 دولار في الشهر مهما كان عدد الأصناف", "mvp": "قايمة أصناف بصور وباركود من كاميرا الموبايل + زوّد/نقّص + تنبيه لما الكمية تقل + تصدير Excel", "effort": "متوسط", "fmt": "", "evidence": ["8 تقييمات سيئة على Sortly أمريكا، أغلبها عن السعر: «Price GOUGE increase»، «Pricing has SKYROCKETED»", "«Limit for free account is 100 items, then $24 a MONTH»", "«If problems are not addressed we will have to develop our app» — زبون مستعد يسيب"], "links": [{"t": "بحث: Sortly alternative", "u": "https://www.google.com/search?q=sortly+alternative"}]},
-  {"field": "حجز المواعيد", "title": "صفحة حجز مواعيد بسيطة لصاحب شغل لوحده", "problem": "Square Appointments بقى معقد ومليان مشاكل بعد التحديثات، وAcuity مش بيخلّي الزباين يحجزوا من التطبيق.", "who": "الحلاقين والمدربين والمعالجين والمصورين اللي شغالين لوحدهم — كل يوم", "money": "مجاني لـ 20 حجز في الشهر، و5 دولار بعدها", "mvp": "لينك واحد: الزبون يختار خدمة وميعاد فاضي → إيميل تأكيد للطرفين وتذكير قبلها بيوم", "effort": "متوسط", "fmt": "", "evidence": ["شكاوى Square Appointments: «The worst most complicated app»، «it will not load for DAYS»", "Acuity: «Clients cannot use the app to schedule appointments»", "بحث: «appointment booking site free»، «appointment booking pages automatic scheduling for clients»"], "links": [{"t": "بحث: appointment booking site free", "u": "https://www.google.com/search?q=appointment+booking+site+free"}]},
-  {"field": "سائقين التوصيل", "title": "حاسبة مكسب سائق التوصيل الحقيقي", "problem": "سائقين Gopuff وغيره بيشتغلوا ساعات طويلة ومكسبهم الصافي قليل جدًا بعد البنزين، ومش بيعرفوا يقارنوا بين التطبيقات.", "who": "سائقين التوصيل في أمريكا — كل يوم", "money": "مجاني بإعلانات، و2–3 دولار في الشهر للتقارير والضرايب (mileage)", "mvp": "صفحة موبايل: دخل كل تطبيق + الأميال + البنزين → صافي الساعة، وأي تطبيق أحسن", "effort": "سهل", "fmt": "حاسبة في FMT", "evidence": ["«online for 26 hrs in two day span and profited 65$»", "«$2.75 is the most you’re gonna get for a drive»، «very low base pay»", "بحث: «best delivery driver app to work for»، «best delivery driver jobs reddit»"], "links": [{"t": "بحث: best delivery driver app to work for", "u": "https://www.google.com/search?q=best+delivery+driver+app+to+work+for"}]},
-  {"field": "الدايت", "title": "خطة أكل أسبوعية تتجرّب ببلاش بجد", "problem": "تطبيقات خطط الأكل بتطلب اشتراك قبل ما تشوف أي حاجة، وبعضها بيسحب الفلوس أثناء التجربة المجانية، ومش بتسمح تعدّل الماكروز.", "who": "اللي بيعملوا دايت أو meal prep — كل يوم", "money": "أسبوع كامل مجاني من غير كارت، وبعدها 4 دولار في الشهر", "mvp": "الهدف والسعرات وإيه اللي مابتاكلوش → خطة 7 أيام + قايمة مشتريات، تقدر تبدّل أي وجبة", "effort": "متوسط", "fmt": "", "evidence": ["8 تقييمات سيئة على MealPrepPro: «They charge the membership during the free trial»، «Cannot adjust macros»", "بحث: «diet meal plans free»، «best diet meal plans»"], "links": [{"t": "بحث: diet meal plans free", "u": "https://www.google.com/search?q=diet+meal+plans+free"}]}
+  {
+   "field": "الحسابات",
+   "title": "دفتر حسابات + فواتير لصاحب الشغل الواحد بسعر ثابت",
+   "problem": "أصحاب الشغل الصغير في أمريكا بيقولوا عن QuickBooks: «For $130 a month, you would expect this to work»، وعن Invoice Simple إنه بقى 3 فواتير بس في الشهر لو مش هتدفع 19 دولار.",
+   "who": "الـ sole proprietors والحرفيين والجمعيات الصغيرة — بيستخدموه كل أسبوع",
+   "money": "5–9 دولار في الشهر ثابتة، أو مجاني للفواتير وتدفع على تقرير الضرايب السنوي",
+   "mvp": "فواتير بلا حد + تسجيل مصروفات بصورة الإيصال + تقرير دخل/مصروف شهري + تصدير CSV للمحاسب",
+   "effort": "متوسط",
+   "fmt": "invoice-generator موجود — نضيف قالب «invoice hours» بالساعات",
+   "evidence": [
+    "85 تقييم سيئ للمحاسبة في أمريكا: «If there were a good alternative to quickbooks, I would take it in a heartbeat»",
+    "«Failure to send invoices… Do you ever rely on invoices to get paid in a timely manner?» (QuickBooks)",
+    "195 تقييم سيئ لـ Invoice Simple في أمريكا: «limit the amount of invoices you can send per month unless you update to a $19…»",
+    "بحث أمريكي: «best accounting software for sole proprietor»، «best accounting software for small nonprofits»، «invoice hours template»، «can i invoice through zelle»",
+    "مشروع «Daycare Bookkeeping Setup on QuickBooks» بـ 250–750 دولار كندي و102 عرض"
+   ],
+   "links": [
+    {
+     "t": "بحث: best accounting software for sole proprietor",
+     "u": "https://www.google.com/search?q=best%20accounting%20software%20for%20sole%20proprietor"
+    },
+    {
+     "t": "بحث: invoice hours template",
+     "u": "https://www.google.com/search?q=invoice%20hours%20template"
+    }
+   ]
+  },
+  {
+   "field": "المرتبات",
+   "title": "ساعة حضور وحساب ساعات بسيط للمحل الصغير",
+   "problem": "الموظفين بيقولوا عن ADP: «Quick clock never works» و«timesheet… giving incorrect information»، وأصحاب المحلات بيدوّروا على حاسبة ساعات ومرتبات ببلاش.",
+   "who": "أصحاب المطاعم والمحلات اللي عندهم 2–15 موظف — كل يوم (دخول/خروج) وكل أسبوعين (المرتب)",
+   "money": "2–3 دولار للموظف في الشهر، والحاسبة نفسها مجانية",
+   "mvp": "لينك/QR على الموبايل للحضور والانصراف + جدول ساعات أسبوعي + تصدير Excel للمرتبات",
+   "effort": "متوسط",
+   "fmt": "حاسبة «payroll hours calculator» مجانية",
+   "evidence": [
+    "279 تقييم سيئ لـ ADP في أمريكا",
+    "«Quick clock never works, always have to log in to punch in and punch out»",
+    "«I am not happy about this time clock because it’s not working properly»",
+    "بحث أمريكي: «payroll hours calculator app»، «payroll software for small business free»، وفي العالم «payroll hours calculator free»"
+   ],
+   "links": [
+    {
+     "t": "بحث: payroll hours calculator app",
+     "u": "https://www.google.com/search?q=payroll%20hours%20calculator%20app"
+    }
+   ]
+  },
+  {
+   "field": "الحيوانات الأليفة",
+   "title": "تطبيق بسيط بين عيادة البيطري وصاحب الحيوان",
+   "problem": "أصحاب الكلاب والقطط بيقولوا إن تطبيق العيادة (Otto) «Designed for vets, not for clients»، مبيفتحش، والرسايل مبتوصلش — وهما مجبرين عليه لأن الدكتور غيّر له.",
+   "who": "عيادات البيطري الصغيرة بتدفع شهري؛ صاحب الحيوان بيستخدمه كل زيارة وكل تذكير تطعيم",
+   "money": "30–60 دولار في الشهر للعيادة",
+   "mvp": "ويب من غير تطبيق: حجز موعد + رسايل + ملف تطعيمات + فورم موافقة يتمضي من الموبايل",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "48 تقييم سيئ لتطبيقات أصحاب الحيوانات في أمريكا، أغلبها على Otto",
+    "«I was forced to download this app; after vet is no longer using Petpro Connect»",
+    "«My vet uses this app to send legal documents for me to fill out and sign» بس الميزة ناقصة",
+    "«Unlike PetDesk, which I preferred to this app that my vet recently changed to»"
+   ],
+   "links": [
+    {
+     "t": "بحث: pet owner app",
+     "u": "https://www.google.com/search?q=pet%20owner%20app"
+    }
+   ]
+  }
  ],
- "fmt": ["قالب «landlord rent payment tracker excel» مجاني (بحث أمريكي بالحرف)", "قالب «event planning list template» و«event planning organizer template»"],
- "watch": ["Taskrabbit: الشغيلة بيلغوا ورسوم «support» عالية — مكان لسوق خدمات منزلية أوضح في الأسعار", "ADP: موظفين مش عارفين يدخلوا يشوفوا قسيمة المرتب — بس الشركات هي اللي بتختار البرنامج", "QuickBooks: «If there were a good alternative to quickbooks, I would take it in a heartbeat» — سوق كبير بس صعب"],
- "next": "السبت 5 ديسمبر الساعة 11 الصبح"
+ "fmt": [
+  "حاسبة «payroll hours calculator» (ساعات + أوفر تايم + المرتب)",
+  "قالب «invoice hours template» (فاتورة بالساعات) جوه صانع الفواتير",
+  "قالب «content creator invoice template» (بحث أمريكي بالحرف)"
+ ],
+ "watch": [
+  "Sortly: لسه أقوى شكوى أسعار («$5,376»، «$468 → +$1,000») — موجودة كفكرة أولى في تقرير العالم",
+  "تطبيقات الأكل الصحي (MealPrepPro): «They charge the membership during the free trial» — نفس قصة الاشتراك الإجباري",
+  "Zillow: «PLEASE regulate AI photos» — صور الشقق المعمولة بالذكاء الاصطناعي ممكن تبقى مشكلة متكررة"
+ ],
+ "next": "السبت الجاي الساعة 11 الصبح"
 }
