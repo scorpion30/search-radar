@@ -65,6 +65,34 @@ for (const d of days) {
 
 const PROBLEM = /not working|without|free|alternative|how to|how do|can i|problem|error|fix|convert|template|automat|track|manage|best|cheap|software|app|tool|plugin|add.?in|script|export|import|batch|mistake|slow|مشكل|ازاي|إزاي|كيف|طريق|بدون|مجان|برنامج|تطبيق|نموذج|افضل|أفضل|تحويل|حساب|شرح|تحميل/i;
 const L = (m) => [...(m || new Map()).values()];
+// ---------- cleaning (2026-12-06) ----------
+// The job sites return the same general list for many searches → drop jobs that show up in 3+ fields.
+// App Store search often brings games ("Restaurant Game" for restaurant management) → drop them.
+// Show reviews from several apps (not only the first app), with a count of bad reviews per app.
+// Keep only real forum questions (Ask/Show HN or a question mark), and drop Arabic searches that drift to another meaning.
+const GAME = /game|\bsim\b|simulator|frenzy|madness|cooking legend|pizza ready|scary teacher|dr\. cares|monster high|sally's|serenity's spa|perfect beauty salon|study room/i;
+const DRIFT = { 'مخزون': /حديد|مبيض|بويض|سكر|الدم|الجسم|للشعر/ };
+const jobKey = (x) => String(x.text || '').toLowerCase().slice(0, 60);
+const jobFields = new Map();
+for (const e of by.values()) for (const R of Object.values(e.R)) for (const x of R.freelance.values()) {
+  const k = e.hl + '|' + jobKey(x);
+  (jobFields.get(k) || jobFields.set(k, new Set()).get(k)).add(e.q);
+}
+const dropped = { jobs: 0, reviews: 0 };
+const realJobs = (list, hl) => {
+  const keep = list.filter((x) => (jobFields.get(hl + '|' + jobKey(x))?.size || 0) < 3).sort((a, b) => (b.bids || 0) - (a.bids || 0));
+  dropped.jobs += list.length - keep.length;
+  return keep;
+};
+const realReviews = (list) => {
+  const byApp = new Map();
+  for (const x of list) if (!GAME.test(x.app || '')) (byApp.get(x.app) || byApp.set(x.app, []).get(x.app)).push(x);
+  const lists = [...byApp.values()].sort((a, b) => b.length - a.length), mixed = [];
+  for (let i = 0; lists.some((l) => l[i]); i++) for (const l of lists) if (l[i]) mixed.push(l[i]);
+  dropped.reviews += list.length - mixed.length;
+  return { list: mixed, count: lists.map((l) => `${l[0].app || '?'} ${l.length}`).join(', ') };
+};
+const realQuestion = (t) => /^(ask|show|tell|launch) hn|\?/i.test(t);
 const NAME = { world: 'World (Google worldwide, US App Store)', us: 'USA (Google US, US App Store)', eu: 'Europe/UK (Google UK, UK App Store)' };
 const en = [...by.values()].filter((e) => e.hl === 'en').sort((a, b) => a.q.localeCompare(b.q));
 const ar = [...by.values()].filter((e) => e.hl === 'ar').sort((a, b) => a.q.localeCompare(b.q));
@@ -73,17 +101,18 @@ out.push(`# Search Radar digest — set "${SET}" — ${allDays[0] || '?'} → ${
 out.push('# PART 1 — English fields (for the World, USA and Europe/UK reports)', '');
 for (const e of en) {
   const W = e.R.world || {};
-  out.push(`## ${e.q} — paid jobs ${L(W.freelance).length}, questions ${L(W.questions).length}`);
-  out.push('### Paid jobs, worldwide (title | budget | bids)');
-  L(W.freelance).slice(0, 18).forEach((x) => out.push(`- ${one(x.text, 140)} | ${x.b || '?'} | ${x.bids ?? '?'}`));
+  const jobs = realJobs(L(W.freelance), 'en'), qs = L(W.questions).filter((x) => realQuestion(x.text));
+  out.push(`## ${e.q} — paid jobs ${jobs.length}, questions ${qs.length}`);
+  out.push('### Paid jobs, worldwide, most bids first (title | budget | bids)');
+  jobs.slice(0, 15).forEach((x) => out.push(`- ${one(x.text, 140)} | ${x.b || '?'} | ${x.bids ?? '?'}`));
   out.push('### Questions, worldwide');
-  L(W.questions).slice(0, 14).forEach((x) => out.push(`- ${one(x.text, 140)}`));
+  qs.slice(0, 10).forEach((x) => out.push(`- ${one(x.text, 140)}`));
   const shown = new Set(); // a search or review already listed for an earlier region is not repeated
   for (const r of ['world', 'us', 'eu']) {
     const R = e.R[r];
     if (!R) continue;
-    const s = L(R.suggest), rv = L(R.reviews);
-    out.push(`### ${NAME[r]} — searches ${s.length}, bad reviews ${rv.length}`);
+    const s = L(R.suggest), { list: rv, count } = realReviews(L(R.reviews));
+    out.push(`### ${NAME[r]} — searches ${s.length}, bad reviews ${rv.length}${count ? ' (' + count + ')' : ''}`);
     rv.filter((x) => !shown.has(x.text)).slice(0, r === 'world' ? 12 : 8).forEach((x) => { shown.add(x.text); out.push(`- review ${x.app || '?'}: ${one(x.text, 200)}`); });
     const ss = s.map((x) => x.text).filter((t) => PROBLEM.test(t) && !shown.has(t));
     ss.forEach((t) => shown.add(t));
@@ -95,7 +124,11 @@ out.push('# PART 2 — Arabic fields (for the Arab-countries report)', '');
 for (const e of ar) {
   const R = e.R.arab || {};
   const D = Object.fromEntries(['suggest', 'freelance', 'reviews', 'questions'].map((k) => [k, L(R[k])]));
-  out.push(`## ${e.q} · ${e.gl} — searches ${D.suggest.length}, paid jobs ${D.freelance.length}, bad reviews ${D.reviews.length}, questions ${D.questions.length}`);
+  const rr = realReviews(D.reviews);
+  D.freelance = realJobs(D.freelance, 'ar');
+  D.reviews = rr.list;
+  if (DRIFT[e.q]) D.suggest = D.suggest.filter((x) => !DRIFT[e.q].test(x.text));
+  out.push(`## ${e.q} · ${e.gl} — searches ${D.suggest.length}, paid jobs ${D.freelance.length}, bad reviews ${D.reviews.length}${rr.count ? ' (' + rr.count + ')' : ''}, questions ${D.questions.length}`);
   out.push('### Paid jobs (title | budget | bids)');
   D.freelance.slice(0, 15).forEach((x) => out.push(`- ${one(x.text, 140)} | ${x.b || '?'} | ${x.bids ?? '?'}`));
   out.push('### Bad app reviews (app: text)');
@@ -106,5 +139,6 @@ for (const e of ar) {
   out.push(D.suggest.map((x) => x.text).filter((t) => PROBLEM.test(t)).slice(0, 40).map((t) => one(t, 70)).join(' · '));
   out.push('');
 }
+out.splice(1, 0, `Cleaned: removed ${dropped.jobs} paid jobs that repeat in 3+ fields and ${dropped.reviews} reviews of games.`, '');
 fs.mkdirSync(base, { recursive: true });
 write();
