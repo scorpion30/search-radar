@@ -1,14 +1,92 @@
 {
- "at": "2026-12-03T08:30:00Z", "from": "2026-12-02", "to": "2026-12-02",
- "based": "مبني على بحث جوجل في أمريكا + شكاوى App Store أمريكا، 12 أداة (أول تقرير — يوم واحد)",
- "summary": "الأمريكان بيكتبوها صريحة في جوجل: «actually free»، «no login»، «without subscription». وكتير بيدوروا على الحل من الآيفون والماك. يعني صفحاتنا لازم تقول في العنوان «Free, no sign up» وتشتغل كويس على الموبايل.",
+ "at": "2026-12-06T13:03:46Z",
+ "from": "2026-12-02",
+ "to": "2026-12-03",
+ "based": "مبني على يومين بس (2 و3 ديسمبر): بحث جوجل في أمريكا، تقييمات نجمة ونجمتين من App Store أمريكا، والشغلانات والأسئلة من كل العالم.",
+ "summary": "الجديد في أمريكا: شكاوى حاسبات التاريخ أقوى بكتير من بريطانيا (76 مقابل 9)، والبحث فيه طلبات محددة زي «without login» و«without losing metadata» و«with signature». ابدأ بـ Word → PDF اللي بيشتغل على الآيفون من غير تسجيل، وبعده حاسبة التواريخ.",
  "ideas": [
-  {"field": "Word و PDF", "title": "Word → PDF مجاني من غير تسجيل، يشتغل على الآيفون", "problem": "تطبيقات التحويل الأمريكية بتسحب الفلوس أول ما تبدأ التجربة ومش بتقولك تلغي إزاي.", "who": "طلاب وموظفين — كل أسبوع", "money": "زيارات وإعلانات", "mvp": "docx → PDF على المتصفح، يشتغل من موبايل الآيفون، ومعاه «Word to PDF and merge»", "effort": "متوسط", "fmt": "PDF", "evidence": ["بحث أمريكي: «convert word to pdf on iphone free»، «without losing formatting»، «and merge online free»، «with signature»", "«Just signed up for a 3-day trial, and they charged me already»"], "links": [{"t": "بحث: convert word to pdf on iphone free", "u": "https://www.google.com/search?q=convert+word+to+pdf+on+iphone+free"}]},
-  {"field": "QR", "title": "تحسين: صفحة «QR code مجاني ومش بينتهي»", "problem": "تطبيقات QR بتحط لينكاتها هي جوه الكود، وبعد فترة الكود يقف إلا لو دفعت اشتراك.", "who": "المطاعم والمحلات والمسوّقين — كل أسبوع", "money": "زيارات وإعلانات", "mvp": "صفحة جديدة على أداة QR بتاعتنا: «Static QR — never expires, no sign up, no watermark» + تنزيل SVG/PNG", "effort": "سهل", "fmt": "تحسين أداة موجودة", "evidence": ["بحث أمريكي: «qr code generator actually free»، «free no expiration no sign up»، «without watermark»، «without subscription»", "شكاوى QRHyper: «constant barrage of scammy phishy pop up ads»، «Works once. Then VERY AGGRESSIVE advertising»"], "links": [{"t": "بحث: qr code generator that is actually free", "u": "https://www.google.com/search?q=qr+code+generator+that+is+actually+free"}]},
-  {"field": "OCR", "title": "تحسين: تحويل صورة لنص من غير حد يومي", "problem": "تطبيقات «Image to Text» بتسمح بـ 4 مسحات في اليوم بس وبعدين إعلانات، وكمان بترفع الصور على النت والناس قلقانة على خصوصيتها.", "who": "طلاب وموظفين — كل يوم", "money": "زيارات وإعلانات", "mvp": "أداة OCR بتاعتنا: صفحة «image to text extractor free, no limits, works offline» + نسخ للجدول", "effort": "سهل", "fmt": "تحسين أداة موجودة", "evidence": ["«only allowing 4 free scans per day unless you watch ads»", "«Why need online? I don’t want to expose my info»", "بحث: «image to text extractor free»، «image to text website free»"], "links": [{"t": "بحث: image to text extractor free", "u": "https://www.google.com/search?q=image+to+text+extractor+free"}]},
-  {"field": "PDF و Excel", "title": "PDF → Excel من غير إيميل", "problem": "مواقع التحويل بتطلب إيميل أو اشتراك، وAcrobat بيدخلك في سحابته.", "who": "محاسبين — كل أسبوع", "money": "زيارات + ميزة مدفوعة للكميات", "mvp": "PDF فيه نص → Excel. محتاج موافقتك الأول", "effort": "صعب", "fmt": "PDF", "evidence": ["بحث أمريكي: «pdf to excel converter free no sign up»، «online free without email»، «pdf to excel by ai free»", "Acrobat: «Stop directing users to stay within your cloud ecosystem»"], "links": [{"t": "بحث: pdf to excel converter free no sign up", "u": "https://www.google.com/search?q=pdf+to+excel+converter+free+no+sign+up"}]}
+  {
+   "field": "PDF",
+   "title": "Word → PDF مجاني يشتغل على الآيفون",
+   "problem": "الأمريكان بيحوّلوا من الموبايل، والتطبيقات «bait’n switch»: شكلها مجاني وبعدين لازم premium. واحد كتب: «just use the free web based pdf convert».",
+   "who": "طلبة وموظفين بيبعتوا ورق من الموبايل، كل أسبوع.",
+   "money": "زيارات AdSense من بحث كبير في أمريكا.",
+   "mvp": "صفحة docx → PDF في المتصفح، شغالة كويس على Safari الآيفون، العنوان: Free, no sign up, works on iPhone.",
+   "effort": "متوسط",
+   "fmt": "PDF",
+   "evidence": [
+    "69 تقييم سيئ في App Store أمريكا لتطبيقات Word to PDF",
+    "«So there is no PDF file that is free you have to pay to get what u want smh»",
+    "بحث في أمريكا: «convert word to pdf on iphone free»، «how to convert word to pdf for free»، «how to convert word to pdf on mac free»",
+    "بحث: «convert word to pdf with signature» و«convert word to pdf with track changes»"
+   ],
+   "links": [
+    {"t": "بحث: word to pdf on iphone free", "u": "https://www.google.com/search?q=convert+word+to+pdf+on+iphone+free"}
+   ]
+  },
+  {
+   "field": "حاسبات",
+   "title": "حاسبة التواريخ وأيام العمل من غير إعلانات",
+   "problem": "تطبيقات حساب الأيام في أمريكا بقت بتفتح على إعلان قبل ما تحسب، حتى لو دفعت. واحد كتب: «Paid and still get fake virus warnings».",
+   "who": "موظفين، محاسبين، ستات حوامل بيحسبوا ميعاد الولادة، كل أسبوع.",
+   "money": "زيارات AdSense من بحث «date calculator» وفروعه.",
+   "mvp": "صفحة: الفرق بين تاريخين + زوّد أيام + أيام العمل من غير السبت والحد. بتراعي السنة الكبيسة.",
+   "effort": "سهل",
+   "fmt": "حاسبات",
+   "evidence": [
+    "76 تقييم سيئ لحاسبات التاريخ في App Store أمريكا (Date and Time Calculator 40 لوحده)",
+    "«Want to quickly calculate and know how many days between two dates? Well, look elsewhere»",
+    "«Does not work, does not account for leap year»",
+    "بحث في أمريكا: «date calculator tool»، «calculate dates without weekends in excel»، «due date calculator without lmp»"
+   ],
+   "links": [
+    {"t": "بحث: dates without weekends", "u": "https://www.google.com/search?q=calculate+dates+without+weekends+in+excel"},
+    {"t": "بحث: date calculator tool", "u": "https://www.google.com/search?q=date+calculator+tool"}
+   ]
+  },
+  {
+   "field": "صور",
+   "title": "ضغط الصور من غير تسجيل ومن غير ما يمسح بيانات الصورة",
+   "problem": "الأمريكان بيدوروا على ضغط «without login» ومن غير ما يضيع الـ GPS أو التاريخ اللي جوه الصورة. والتطبيق الأشهر بيطلب إذن لكل صورك: «Security nightmare».",
+   "who": "مصورين، سماسرة عقارات، ناس بترفع صور على مواقع، كل أسبوع.",
+   "money": "زيارات AdSense. صفحات فرعية زي «to 100kb».",
+   "mvp": "ضغط في المتصفح لحجم بالـ KB، مع اختيار «احتفظ بالـ metadata»، والصور ما بتتنقلش لأي سيرفر.",
+   "effort": "سهل",
+   "fmt": "صور",
+   "evidence": [
+    "بحث في أمريكا: «compress image without login»، «compress image without losing metadata»، «compress image without losing geotagging online»",
+    "بحث: «compress image without losing quality to 100kb» و«compress image without changing dpi»",
+    "«They will not let you use this app unless you give them access to all your photos. Security nightmare!!!»",
+    "«Only having an option for Heic files rather than JPEG is not an option for me»"
+   ],
+   "links": [
+    {"t": "بحث: compress without metadata loss", "u": "https://www.google.com/search?q=compress+image+without+losing+metadata"}
+   ]
+  },
+  {
+   "field": "Excel",
+   "title": "ليه معادلة Excel مش شغالة؟",
+   "problem": "ناس بتكتب المعادلة وتظهر نص، أو ما تتحسبش غير لما تدوس دبل كليك. بيدوروا على السبب.",
+   "who": "موظفين مكاتب ومحاسبين، يوميًا.",
+   "money": "زيارات AdSense من أسئلة كتير.",
+   "mvp": "صفحة تلصق فيها المعادلة وتختار العرَض (بتظهر نص / بتطلع 0 / مش بتتحدث) وتاخد الحل خطوة بخطوة.",
+   "effort": "متوسط",
+   "fmt": "Excel",
+   "evidence": [
+    "بحث في أمريكا: «excel formula not working just showing formula»، «excel formula not working unless i double click in each box»",
+    "بحث: «excel formula parse error»، «problem excel formula not calculating»",
+    "سؤال: «How do I convert this excel formula to work in Google Sheets?»"
+   ],
+   "links": [
+    {"t": "بحث: formula just showing formula", "u": "https://www.google.com/search?q=excel+formula+not+working+just+showing+formula"}
+   ]
+  }
  ],
  "fmt": [],
- "watch": ["Merge PDF: «merge pdf free no account»، «without sign in» — عندنا، نحط الجملة دي في عنوان الصفحة", "Calculate84 (آلة حاسبة رسوم بيانية): الطلاب غضبانين من الاشتراك — Desmos مجاني، مش لازم ندخل"],
- "next": "الحد 6 ديسمبر الساعة 11 الصبح"
+ "watch": [
+  "QR موجود عندنا: في أمريكا «qr code generator actually free»، «without subscription»، «no login»، وشكوى «it said the cost was $49.99» — نحط ده في عنوان صفحة QR.",
+  "Merge PDF موجود: «merge pdf free no account» و«merge pdf without sign in»، وشكوى إن التطبيق بيرفع الملفات على سيرفر — نكتب «بيشتغل على جهازك».",
+  "PDF → Excel: «pdf to excel converter free no sign up» في أمريكا — محتاج موافقة أشرف قبل البناء."
+ ],
+ "next": "الحد الجاي الساعة 11 الصبح"
 }

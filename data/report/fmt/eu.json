@@ -1,14 +1,74 @@
 {
- "at": "2026-12-03T08:30:00Z", "from": "2026-12-02", "to": "2026-12-02",
- "based": "مبني على بحث جوجل في بريطانيا + شكاوى App Store بريطانيا، 12 أداة (أول تقرير — يوم واحد)",
- "summary": "في بريطانيا الشكاوى عن اشتراكات بتتسحب من غير ما تعرف (QR بـ 45 جنيه في الشهر!) وتطبيقات بقت إعلانات. البحث فيه حاجات عملية: تحويل Word لـ PDF «in bulk» و«under 100kb»، وضغط الصور على اللابتوب.",
+ "at": "2026-12-06T13:03:46Z",
+ "from": "2026-12-02",
+ "to": "2026-12-03",
+ "based": "مبني على يومين بس (2 و3 ديسمبر): بحث جوجل في بريطانيا، تقييمات نجمة ونجمتين من App Store بريطانيا، والشغلانات والأسئلة من كل العالم.",
+ "summary": "اللي مميّز بريطانيا: آلات حاسبة بتسحب 6 و7.99 جنيه في الأسبوع، ومحوّلات وحدات مش بتعرف الـ stone ولا الـ cups الأمريكي. ابدأ بتحسين محوّل الوحدات الموجود (أسرع حاجة)، وبعده Word → PDF اللي عليه 68 شكوى هنا.",
  "ideas": [
-  {"field": "Word و PDF", "title": "Word → PDF بالجملة وبحجم صغير", "problem": "الناس محتاجة تحوّل كذا ملف مرة واحدة أو تطلع PDF أقل من 100KB للرفع على مواقع حكومية.", "who": "موظفين ومتقدمين لوظايف — كل أسبوع", "money": "زيارات وإعلانات", "mvp": "اسحب كذا docx → PDFs مرة واحدة + خيار «أصغر حجم»", "effort": "متوسط", "fmt": "PDF", "evidence": ["بحث بريطاني: «convert word to pdf in bulk»، «under 100kb»، «in one page»، «mac»", "شكاوى: «Doesn’t even allow one free scan»، «Robbed me of money»"], "links": [{"t": "بحث: convert word to pdf in bulk", "u": "https://www.google.com/search?q=convert+word+to+pdf+in+bulk"}]},
-  {"field": "الصور", "title": "ضغط الصور على اللابتوب من غير ما الجودة تبوظ", "problem": "تطبيقات الضغط بتبوّظ الصور لدرجة إنها تبقى pixelated ومش بترجع.", "who": "أي حد بيرفع صور — كل أسبوع", "money": "زيارات وإعلانات", "mvp": "اسحب صور → حجم أو جودة → معاينة قبل/بعد → تنزيل", "effort": "سهل", "fmt": "صور", "evidence": ["بحث: «how to compress image size in laptop»، «without losing quality»", "«Renders some photos useless as they are pixelated beyond repair»"], "links": [{"t": "بحث: compress image size in laptop", "u": "https://www.google.com/search?q=how+to+compress+image+size+in+laptop"}]},
-  {"field": "QR", "title": "تحسين: «QR مجاني من غير تسجيل ومن غير إعلانات»", "problem": "مستخدمين QRHyper في بريطانيا بيتسحب منهم أكتر من 45 جنيه في الشهر ومش عارفين يلغوا.", "who": "المحلات والمطاعم — كل أسبوع", "money": "زيارات", "mvp": "صفحة على أداة QR بتاعتنا بالكلام ده صريح + QR للموقع (location)", "effort": "سهل", "fmt": "تحسين أداة موجودة", "evidence": ["«I keep getting charged over £45 per month and struggling to cancel it»", "بحث بريطاني: «qr code generator free without ads»، «without registration»، «for location free»، «safe and free»"], "links": [{"t": "بحث: qr code generator free without ads", "u": "https://www.google.com/search?q=qr+code+generator+free+without+ads"}]},
-  {"field": "PDF و Excel", "title": "كشف الحساب البنكي من PDF لـ Excel", "problem": "الناس عايزة تحوّل كشف الحساب لـ Excel علشان الحسابات والضرايب، والتطبيقات المدفوعة مش شغالة.", "who": "الـ sole traders والمحاسبين — كل شهر", "money": "زيارات + ميزة مدفوعة", "mvp": "كشف حساب PDF → جدول (التاريخ، الوصف، المبلغ). محتاج موافقتك الأول", "effort": "صعب", "fmt": "PDF", "evidence": ["بحث بريطاني: «pdf to excel converter bank statement»، «pdf to excel reddit free»", "«I paid to upgrade and it doesn’t work»"], "links": [{"t": "بحث: pdf to excel bank statement", "u": "https://www.google.com/search?q=pdf+to+excel+converter+bank+statement"}]}
+  {
+   "field": "تحويل وحدات",
+   "title": "تحسين: محوّل الوحدات بالـ stone والـ cups",
+   "problem": "البريطانيين محتاجين stones ↔ kg وأكواب الطبخ الأمريكي ↔ جرام، والتطبيقات قافلاها ورا اشتراك أو بتغلط: «It gives 1 stone as 13.9 pounds instead of 14».",
+   "who": "ناس بتوزن نفسها أو بتطبخ من وصفات أمريكية، كل أسبوع.",
+   "money": "زيارات AdSense. صفحات فرعية زي «stone to kg» و«cups to grams».",
+   "mvp": "زوّد في unit-converter: stone/pounds، وcups → grams لمكونات مشهورة (دقيق، سكر، زبدة). وصفحتين صغيرين بنفس شكل kg-to-lbs.",
+   "effort": "سهل",
+   "fmt": "تحسين أداة موجودة",
+   "evidence": [
+    "128 تقييم سيئ لتطبيقات تحويل الوحدات في App Store بريطانيا",
+    "«Downloaded as needed a weight stones to kg converter and American cup measures to grams. Not unlocked!»",
+    "«Useless in UK. It gives 1 stone as 13.9 pounds instead of 14»",
+    "«They have suddenly introduced unskippable and long video adverts, making it much slower than just googling a conversion»"
+   ],
+   "links": [
+    {"t": "صفحتنا الحالية", "u": "https://filemanagertoolkit.com/unit-converter.html"},
+    {"t": "بحث: stone to kg", "u": "https://www.google.com/search?q=stone+to+kg"}
+   ]
+  },
+  {
+   "field": "PDF",
+   "title": "Word → PDF مجاني من غير اشتراك",
+   "problem": "في بريطانيا التطبيقات مش بتسيب ولا تحويل واحد ببلاش، وبعضها مجرد إعلان لتطبيق تاني: «Con trick».",
+   "who": "طلبة وموظفين، كل أسبوع.",
+   "money": "زيارات AdSense.",
+   "mvp": "docx → PDF في المتصفح، من غير رفع، العنوان: Free, no sign up.",
+   "effort": "متوسط",
+   "fmt": "PDF",
+   "evidence": [
+    "68 تقييم سيئ في App Store بريطانيا (PDF Converter - Word to PDF لوحده 61)",
+    "«Doesn’t even allow one free scan»",
+    "«No emails regarding subscription. Robbed me of money»",
+    "بحث في بريطانيا: «how to convert word to pdf in microsoft word»، «how to convert word to pdf mac»"
+   ],
+   "links": [
+    {"t": "بحث: convert word to pdf free", "u": "https://www.google.com/search?q=convert+word+to+pdf+free"}
+   ]
+  },
+  {
+   "field": "حاسبات",
+   "title": "آلة حاسبة أونلاين بسيطة بالشاشة كاملة",
+   "problem": "في بريطانيا تطبيقات الآلة الحاسبة بتسحب فلوس بالأسبوع من غير ما تاخد بالك: «Sneakily priced at £6 a week!!».",
+   "who": "أي حد على الكمبيوتر أو الموبايل، يوميًا.",
+   "money": "زيارات AdSense حوالين الحاسبة (مش جواها).",
+   "mvp": "آلة حاسبة عادية + علمية في صفحة واحدة، بالكيبورد، فيها backspace وسجل العمليات، full screen.",
+   "effort": "سهل",
+   "fmt": "حاسبات",
+   "evidence": [
+    "119 تقييم سيئ لتطبيقات الآلة الحاسبة في App Store بريطانيا",
+    "«£7.99 per week SCAM. Be careful. They make it too easy to accidentally click»",
+    "بحث: «online calculator uk free»، «best online calculator uk»، «online calculator free full screen»",
+    "«There’s no backspace, and the clear display clears everything out» (أمريكا)"
+   ],
+   "links": [
+    {"t": "بحث: online calculator uk free", "u": "https://www.google.com/search?q=online+calculator+uk+free"}
+   ]
+  }
  ],
  "fmt": [],
- "watch": ["Unit Converter: أشهر تطبيق بقى إعلانات بعد التحديث («Now the app just gets stuck in their adverts») — صفحتنا موجودة", "iLovePDF: «2 free compressions, then paid upgrade» — ناس بتدوّر على بديل مجاني فعلًا"],
- "next": "الحد 6 ديسمبر الساعة 11 الصبح"
+ "watch": [
+  "iLovePDF في بريطانيا: «requires internet connection to split PDFs» و«£50 a year» — أدواتنا بتشتغل على الجهاز، نقولها صريحة في صفحات Merge وSplit.",
+  "Merge PDF موجود: بحث «how to merge pdf offline» و«merge pdf free unlimited» في بريطانيا — نحطهم في العنوان.",
+  "تحويل صورة لنص (OCR موجود): 29 شكوى في بريطانيا «Can’t even copy the text without premium» — نتأكد إن النسخ عندنا من غير حدود ونقول كده."
+ ],
+ "next": "الحد الجاي الساعة 11 الصبح"
 }

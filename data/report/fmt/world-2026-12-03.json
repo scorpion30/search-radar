@@ -1,0 +1,97 @@
+{
+ "at": "2026-12-06T13:03:46Z",
+ "from": "2026-12-02",
+ "to": "2026-12-03",
+ "based": "مبني على يومين بس من البيانات (2 و3 ديسمبر): بحث جوجل في العالم وأمريكا وبريطانيا والدول العربية، تقييمات نجمة ونجمتين من App Store، وأسئلة المنتديات. يوم 6 ديسمبر لسه ما اتجمعش.",
+ "summary": "الصورة ثابتة عن الأسبوع اللي فات: الناس عايزة أدوات «free» و«no sign up»، والتطبيقات بتسحب اشتراكات أسبوعية أو مليانة إعلانات. اليوم التاني أكّد إن Word → PDF هو الأقوى (69 شكوى في أمريكا و68 في بريطانيا)، فابدأ بيه، وبعده ضغط الصور لحجم معيّن بالـ KB.",
+ "ideas": [
+  {
+   "field": "PDF",
+   "title": "تحويل Word → PDF جوه المتصفح",
+   "problem": "اللي عايز يحوّل ملف Word واحد بيلاقي تطبيقات بتطلب اشتراك قبل أول تحويل، أو بتسحب 9.99$ في الأسبوع. واحد كتب: «I paid a small fee to convert a single document and now it’s trying to charge me $50».",
+   "who": "طلبة وموظفين وأي حد بيقدّم ورق رسمي، كل أسبوع تقريبًا.",
+   "money": "زيارات AdSense من بحث ضخم (الإعلانات حوالين الأداة مش جواها). بعدين ميزة مدفوعة: تحويل بالجملة.",
+   "mvp": "صفحة ترفع فيها docx وتنزل PDF في المتصفح من غير رفع على سيرفر، مع اختيار «حجم صغير». العنوان: Free, no sign up.",
+   "effort": "متوسط",
+   "fmt": "PDF",
+   "evidence": [
+    "69 تقييم سيئ لتطبيقات Word to PDF في أمريكا و68 في بريطانيا، أغلبها عن اشتراك أو إعلانات",
+    "«Subscription says try it for 3 days THEN pay 9.99/weekly. Well, they charge you immediately»",
+    "بحث: «convert word to pdf free no sign up»، «convert word to pdf bulk»، «convert word to pdf below 200kb»",
+    "بحث: «convert word to pdf arabic» و«how to convert word to pdf without losing formatting»",
+    "سؤال في المنتديات: «What's the best tool to convert any doc to PDF?»"
+   ],
+   "links": [
+    {"t": "بحث: word to pdf no sign up", "u": "https://www.google.com/search?q=convert+word+to+pdf+free+no+sign+up"},
+    {"t": "بحث: word to pdf below 200kb", "u": "https://www.google.com/search?q=convert+word+to+pdf+below+200kb"}
+   ]
+  },
+  {
+   "field": "صور",
+   "title": "ضغط الصور لحجم معيّن بالـ KB",
+   "problem": "الناس محتاجة صورة أقل من حجم محدد (100KB، 500KB لموقع أو فورم)، والتطبيقات بتطلّع HEIC أو بتفشل. واحد كتب إنه استخدم تطبيقين وبرضه «could not meet Reddit 500kb».",
+   "who": "أي حد بيرفع صور على مواقع حكومية أو جامعات أو واتساب، كل أسبوع.",
+   "money": "زيارات AdSense. صفحات فرعية زي «compress image to 100kb» تجيب بحث طويل.",
+   "mvp": "صفحة تختار فيها الحجم المطلوب بالـ KB والأداة تضغط لحد ما توصله، تحفظ JPG، ومن غير رفع على سيرفر. نسخة عربي بنفس الوقت.",
+   "effort": "سهل",
+   "fmt": "صور",
+   "evidence": [
+    "17 تقييم سيئ لتطبيق «Resize it - compress any image» في أمريكا: «unable to compress the file. Useless»",
+    "بحث: «compress image kb to mb online free»، «compress image without losing quality to 100kb»، «compress image without login»",
+    "بالعربي: «ضغط الصور إلى 100 كيلو بايت مجانًا» و«ضغط الصور بدون فقدان الجودة»",
+    "سؤال: «Show HN: SwiftShrink – compress an image to an exact KB size, in the browser»"
+   ],
+   "links": [
+    {"t": "بحث: compress image to 100kb", "u": "https://www.google.com/search?q=compress+image+without+losing+quality+to+100kb"},
+    {"t": "بحث: ضغط الصور 100 كيلو", "u": "https://www.google.com/search?q=%D8%B6%D8%BA%D8%B7+%D8%A7%D9%84%D8%B5%D9%88%D8%B1+%D8%A5%D9%84%D9%89+100+%D9%83%D9%8A%D9%84%D9%88+%D8%A8%D8%A7%D9%8A%D8%AA"}
+   ]
+  },
+  {
+   "field": "حاسبات",
+   "title": "حاسبة التواريخ من غير إعلانات",
+   "problem": "حاسبات «كام يوم بين تاريخين» على الموبايل بقت إعلانات كاملة الشاشة. واحد كتب: «Had app 30 seconds 5 ads».",
+   "who": "موظفين ومحاسبين وناس بتحسب مواعيد عقود أو إجازات أو حمل، كل أسبوع.",
+   "money": "زيارات AdSense من بحث «date calculator» وصفحات فرعية (add days، بدون weekends).",
+   "mvp": "صفحة فيها 3 حاجات: الفرق بين تاريخين، زوّد أو اطرح أيام، وأيام العمل من غير الويك إند.",
+   "effort": "سهل",
+   "fmt": "حاسبات",
+   "evidence": [
+    "76 تقييم سيئ لتطبيقات حاسبة التاريخ في أمريكا و9 في بريطانيا، أغلبها عن الإعلانات",
+    "«Following upgrade, all the app does is show full-page advertisements. Cannot dismiss them!»",
+    "بحث: «date calculator by adding days»، «calculate dates without weekends in excel»، «date calculator online free»",
+    "بالعربي: «تحويل التاريخ الفرق بين تاريخين» و61 تقييم سيئ لتطبيقات تحويل التاريخ"
+   ],
+   "links": [
+    {"t": "بحث: date calculator online free", "u": "https://www.google.com/search?q=date+calculator+online+free"},
+    {"t": "بحث: dates without weekends", "u": "https://www.google.com/search?q=calculate+dates+without+weekends"}
+   ]
+  },
+  {
+   "field": "Excel",
+   "title": "مصلّح معادلات Excel + المبلغ بالكلام",
+   "problem": "ناس كتير المعادلة عندهم مش شغالة ومش فاهمين ليه: «excel formula not working returns 0»، «just showing formula». وفيه طلب على معادلة تحوّل الرقم لكلام.",
+   "who": "محاسبين وموظفين مكاتب بيشتغلوا على Excel يوميًا.",
+   "money": "زيارات AdSense من مئات أسئلة «why excel formula not working».",
+   "mvp": "صفحة تلصق فيها المعادلة، تقولك الغلط الشائع (رقم مكتوب كنص، حساب يدوي مقفول، مسافة) وتديك الحل. وجنبها أداة «Number to words» بالإنجليزي والعربي.",
+   "effort": "متوسط",
+   "fmt": "Excel",
+   "evidence": [
+    "بحث: «excel formula not working returns 0»، «why excel formula not updating automatically»، «excel formula not working unless i double click in each box»",
+    "بحث: «excel formula to convert number to words» و«how to excel formula amount in words»",
+    "سؤال: «Ask HN: How do you deal with large, hard-to-read Excel formulas?»",
+    "48 شغلانة مدفوعة ظهرت في مجال excel formula (فيها نويز كتير)"
+   ],
+   "links": [
+    {"t": "بحث: excel formula not working", "u": "https://www.google.com/search?q=excel+formula+not+working+returns+0"},
+    {"t": "بحث: number to words excel", "u": "https://www.google.com/search?q=excel+formula+to+convert+number+to+words"}
+   ]
+  }
+ ],
+ "fmt": [],
+ "watch": [
+  "PDF → Excel: شكاوى «only converts 1-2 pages with the free version» وبحث «pdf to excel bank statement converter free». محتاج موافقة أشرف قبل البناء.",
+  "Merge PDF و QR موجودين عندنا: الناس بتكتب «merge pdf free no login» و«qr code generator that doesn't expire» — نحط الكلام ده في عناوين الصفحات.",
+  "محوّل الوحدات موجود: أشهر التطبيقات قفلت التحويلات ورا اشتراك (176 شكوى في أمريكا) — فرصة SEO لصفحتنا."
+ ],
+ "next": "الحد الجاي الساعة 11 الصبح"
+}
