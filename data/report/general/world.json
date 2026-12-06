@@ -1,9 +1,9 @@
 {
- "at": "2026-12-06T12:44:17.375Z",
+ "at": "2026-12-06T13:31:17.155Z",
  "from": "2026-12-02",
- "to": "2026-12-03",
- "based": "مبني على بحث جوجل (العالم + أمريكا + بريطانيا + الدول العربية) + شكاوى App Store + مشاريع فريلانس وأسئلة، 29 مجال إنجليزي و18 عربي — يومين بس (2 و3 ديسمبر)، الجهاز مجمعش بيانات من يوم 4",
- "summary": "أقوى غضب الأسبوع ده من برامج صغيرة كانت رخيصة وفجأة سعرها اتضاعف: برنامج مخزون (Sortly) ناس بتدفع فيه آلاف الدولارات، وتطبيق فواتير بقى يدي 3 فواتير بس في الشهر. وبرّه البيزنس، تطبيقات التمارين والسفر قفلت كل حاجة ورا اشتراك. ابدأ ببرنامج مخزون بسيط بسعر ثابت — الدليل على الفلوس فيه هو الأوضح.",
+ "to": "2026-12-06",
+ "based": "مبني على بحث جوجل (العالم + أمريكا + بريطانيا + الدول العربية) + شكاوى App Store + مشاريع فريلانس وأسئلة، 29 مجال إنجليزي و18 عربي — 3 أيام (2 و3 و6 ديسمبر؛ الجهاز كان مقفول 4 و5)، بعد تنضيف الضوضاء",
+ "summary": "أقوى غضب الأسبوع ده من برامج صغيرة كانت رخيصة وفجأة سعرها اتضاعف: برنامج مخزون (Sortly) ناس بتدفع فيه آلاف الدولارات، وتطبيق فواتير بقى يدي 3 فواتير بس في الشهر. وبعد ما نضّفنا البيانات من الألعاب ظهر مجال جديد قوي: الملاك الصغيرين غضبانين من تطبيقات الإيجار (163 شكوى). وبرّه البيزنس، تطبيقات التمارين والسفر قفلت كل حاجة ورا اشتراك. ابدأ ببرنامج مخزون بسيط بسعر ثابت — الدليل على الفلوس فيه هو الأوضح.",
  "ideas": [
   {
    "field": "المخزون",
@@ -15,7 +15,7 @@
    "effort": "متوسط",
    "fmt": "",
    "evidence": [
-    "72 تقييم سيئ لـ Sortly في أمريكا، و24 في بريطانيا",
+    "63 تقييم سيئ لـ Sortly في أمريكا و20 في بريطانيا (من 97 شكوى على برامج المخزون)",
     "«After paying $119 monthly I was suddenly charged $5,376 today for a new enterprise subscription»",
     "«I’ve been a Sortly customer for 5–6 years, paying $1,180» ثم السعر اتضاعف",
     "«Great until you hit 100 items then have to pay $300»، وفي بريطانيا «Costs £500 a year»",
@@ -33,6 +33,28 @@
    ]
   },
   {
+   "field": "إيجار الشقق",
+   "title": "دفتر إيجار بسيط لصاحب الشقق الصغير",
+   "problem": "الملاك اللي عندهم شقة أو 10 شقق بيقولوا إن RentRedi «After being bought out they are way more expensive»، وTurboTenant «Aggressive Upselling»، والتطبيقات بتقفل وتطلّعهم بره كل شوية.",
+   "who": "المالك الصغير (1–10 شقق) — كل شهر وقت الإيجار، وكل سنة وقت الضرايب",
+   "money": "سعر ثابت صغير للشقة (مثلًا 5 دولار في الشهر) من غير بيع خدمات زيادة؛ وقالب Excel مجاني يجيب زيارات",
+   "mvp": "الشقق والمستأجرين + الإيجار اتدفع ولا لأ + إيصال PDF + تذكير قبل الميعاد + المصاريف + تقرير سنوي للضرايب",
+   "effort": "متوسط",
+   "fmt": "قالب «landlord rent ledger / receipt» Excel",
+   "evidence": [
+    "163 تقييم سيئ لتطبيقات الملاك في أمريكا: RentRedi 69، TurboTenant 50، Zillow Rental Manager 44",
+    "«After being bought out they are way more expensive and the service spends more time trying to get you to do all these other fancy services»",
+    "مشاريع فريلانس: «Automate Rent Collection Workflow»، و«Ongoing Property Documentation & Rent Tracking… about ten properties»",
+    "بحث: «landlord rent tracker»، «landlord rent ledger template»، «landlord rent receipt template»، «landlord rent payment tracker excel template free download»"
+   ],
+   "links": [
+    {
+     "t": "بحث: landlord rent tracker",
+     "u": "https://www.google.com/search?q=landlord%20rent%20tracker"
+    }
+   ]
+  },
+  {
    "field": "الفواتير",
    "title": "صانع فواتير من غير حد شهري + سحب بيانات الفواتير PDF لـ Excel",
    "problem": "الحرفيين وأصحاب الشغل الصغير بيشتكوا إن Invoice Simple بقى يدي «THREE» فواتير بس في الشهر حتى للي دافع، والسعر بيزيد كل سنة. وفي نفس الوقت ناس بتدفع لحد ينقل بنود فواتير PDF لجدول Excel بإيده.",
@@ -42,7 +64,7 @@
    "effort": "سهل",
    "fmt": "invoice-generator موجود — نضيف PDF invoice → Excel",
    "evidence": [
-    "196 تقييم سيئ لـ Invoice Simple في العالم و170 في بريطانيا",
+    "220 تقييم سيئ لتطبيقات الفواتير في العالم (Invoice Simple لوحده 76) و170 في بريطانيا",
     "«They recently reduced the number of invoices per month to THREE. That’s PAID»",
     "مشروع «PDF Invoices to Excel Conversion» بـ 15–25 دولار و113 عرض، و«Extract Invoice Items to Excel» و30 عرض",
     "مشروع «Build AI Document Extraction Review Platform» بـ 5,000–10,000 دولار و255 عرض",
@@ -69,7 +91,7 @@
    "effort": "سهل",
    "fmt": "",
    "evidence": [
-    "103 تقييم سيئ في العالم و133 في بريطانيا لتطبيقات التمارين",
+    "106 تقييم سيئ في العالم و133 في بريطانيا لتطبيقات التمارين",
     "«i have been using this FREE app since 2021. today i… have to subscribe and pay a WEEKLY fee»",
     "«Used to be able to use basic features free. Now you only get 3 days»",
     "بريطانيا: «it cost money and 40 quid» و«charged me the £25» من غير ما تقصد",
@@ -92,7 +114,7 @@
    "effort": "متوسط",
    "fmt": "قالب «travel planning budget template» Excel",
    "evidence": [
-    "142 تقييم سيئ لتطبيقات تخطيط السفر في العالم و116 في بريطانيا",
+    "149 تقييم سيئ لتطبيقات تخطيط السفر في العالم (Rhyme لوحده 75) و134 في بريطانيا",
     "«Opted for a free trial gor charged for the year £25»",
     "«Everything has the pro label on it, so it’s not very useful» (Tripsy)",
     "بحث: «travel planning google sheets template»، «travel planning budget template»، «travel cost planner template»، «travel planning app for groups»"
@@ -112,8 +134,8 @@
  ],
  "watch": [
   "شغل البيت (Taskrabbit + Urban Company + Ajeer): إلغاء في آخر لحظة و«support fees» عالية — لو الشكاوى زادت ممكن تبقى أداة للفني المستقل يحجز بيها عملاؤه مباشرة",
-  "تطبيقات الرقابة على الأطفال (Bark, FlashGet, Amazon Kids): 283 تقييم سيئ في العالم، «Will not connect or monitor iPhone» — طلب كبير بس صعب تقنيًا",
-  "الجهاز مجمعش بيانات بعد 3 ديسمبر — لازم نتأكد إن tools/daily-ideas.mjs شغال عشان التقرير الجاي يبقى على أسبوع كامل"
+  "تطبيقات الرقابة على الأطفال (Bark 84، Amazon Kids 82، Boop Kids 78): 289 تقييم سيئ في العالم، «Will not connect or monitor iPhone» — طلب كبير بس صعب تقنيًا",
+  "تطبيقات الميزانية (Rocket Money 82، EveryDollar 60، Goodbudget 49): «charged me after I cancelled» — وبحث كبير على قوالب الميزانية"
  ],
  "next": "السبت الجاي الساعة 11 الصبح"
 }

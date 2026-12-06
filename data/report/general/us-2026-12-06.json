@@ -1,0 +1,113 @@
+{
+ "at": "2026-12-06T13:31:17.155Z",
+ "from": "2026-12-02",
+ "to": "2026-12-06",
+ "based": "مبني على بحث جوجل أمريكا + شكاوى App Store أمريكا + مشاريع فريلانس وأسئلة من كل العالم، 29 مجال — 3 أيام (2 و3 و6 ديسمبر)، بعد تنضيف الضوضاء",
+ "summary": "المميز في أمريكا: صاحب الشغل الصغير لوحده (sole proprietor) غضبان من QuickBooks اللي بـ 130 دولار في الشهر ومن تطبيقات الفواتير اللي حددت العدد، وبيدوّر بالحرف على «best accounting software for sole proprietor». كمان الموظفين بيشتكوا من ساعة الحضور في ADP، وأصحاب الحيوانات من تطبيق العيادة اللي اتفرض عليهم. وبعد التنضيف ظهر كمان غضب الملاك الصغيرين من RentRedi وTurboTenant. ابدأ بدفتر حسابات + فواتير بسيط لصاحب الشغل الواحد، وبعده دفتر الإيجار.",
+ "ideas": [
+  {
+   "field": "الحسابات",
+   "title": "دفتر حسابات + فواتير لصاحب الشغل الواحد بسعر ثابت",
+   "problem": "أصحاب الشغل الصغير في أمريكا بيقولوا عن QuickBooks: «For $130 a month, you would expect this to work»، وعن Invoice Simple إنه بقى 3 فواتير بس في الشهر لو مش هتدفع 19 دولار.",
+   "who": "الـ sole proprietors والحرفيين والجمعيات الصغيرة — بيستخدموه كل أسبوع",
+   "money": "5–9 دولار في الشهر ثابتة، أو مجاني للفواتير وتدفع على تقرير الضرايب السنوي",
+   "mvp": "فواتير بلا حد + تسجيل مصروفات بصورة الإيصال + تقرير دخل/مصروف شهري + تصدير CSV للمحاسب",
+   "effort": "متوسط",
+   "fmt": "invoice-generator موجود — نضيف قالب «invoice hours» بالساعات",
+   "evidence": [
+    "92 تقييم سيئ للمحاسبة في أمريكا (QuickBooks لوحده 54): «If there were a good alternative to quickbooks, I would take it in a heartbeat»",
+    "«Failure to send invoices… Do you ever rely on invoices to get paid in a timely manner?» (QuickBooks)",
+    "219 تقييم سيئ لتطبيقات الفواتير في أمريكا (Invoice Simple 76): «limit the amount of invoices you can send per month unless you update to a $19…»",
+    "بحث أمريكي: «best accounting software for sole proprietor»، «best accounting software for small nonprofits»، «invoice hours template»، «can i invoice through zelle»",
+    "مشروع «Daycare Bookkeeping Setup on QuickBooks» بـ 250–750 دولار كندي و102 عرض"
+   ],
+   "links": [
+    {
+     "t": "بحث: best accounting software for sole proprietor",
+     "u": "https://www.google.com/search?q=best%20accounting%20software%20for%20sole%20proprietor"
+    },
+    {
+     "t": "بحث: invoice hours template",
+     "u": "https://www.google.com/search?q=invoice%20hours%20template"
+    }
+   ]
+  },
+  {
+   "field": "إيجار الشقق",
+   "title": "دفتر إيجار بسيط لصاحب الشقق الصغير",
+   "problem": "الملاك اللي عندهم شقة أو 10 شقق بيقولوا إن RentRedi «After being bought out they are way more expensive»، وTurboTenant «Aggressive Upselling»، والتطبيقات بتقفل وتطلّعهم بره كل شوية.",
+   "who": "المالك الصغير (1–10 شقق) — كل شهر وقت الإيجار، وكل سنة وقت الضرايب",
+   "money": "سعر ثابت صغير للشقة (مثلًا 5 دولار في الشهر) من غير بيع خدمات زيادة؛ وقالب Excel مجاني يجيب زيارات",
+   "mvp": "الشقق والمستأجرين + الإيجار اتدفع ولا لأ + إيصال PDF + تذكير قبل الميعاد + المصاريف + تقرير سنوي للضرايب",
+   "effort": "متوسط",
+   "fmt": "قالب «landlord rent ledger / receipt» Excel",
+   "evidence": [
+    "163 تقييم سيئ لتطبيقات الملاك في أمريكا: RentRedi 69، TurboTenant 50، Zillow Rental Manager 44",
+    "«After being bought out they are way more expensive and the service spends more time trying to get you to do all these other fancy services»",
+    "مشاريع فريلانس: «Automate Rent Collection Workflow»، و«Ongoing Property Documentation & Rent Tracking… about ten properties»",
+    "بحث: «landlord rent tracker»، «landlord rent ledger template»، «landlord rent receipt template»، «landlord rent payment tracker excel template free download»"
+   ],
+   "links": [
+    {
+     "t": "بحث: landlord rent tracker",
+     "u": "https://www.google.com/search?q=landlord%20rent%20tracker"
+    }
+   ]
+  },
+  {
+   "field": "المرتبات",
+   "title": "ساعة حضور وحساب ساعات بسيط للمحل الصغير",
+   "problem": "الموظفين بيقولوا عن ADP: «Quick clock never works» و«timesheet… giving incorrect information»، وأصحاب المحلات بيدوّروا على حاسبة ساعات ومرتبات ببلاش.",
+   "who": "أصحاب المطاعم والمحلات اللي عندهم 2–15 موظف — كل يوم (دخول/خروج) وكل أسبوعين (المرتب)",
+   "money": "2–3 دولار للموظف في الشهر، والحاسبة نفسها مجانية",
+   "mvp": "لينك/QR على الموبايل للحضور والانصراف + جدول ساعات أسبوعي + تصدير Excel للمرتبات",
+   "effort": "متوسط",
+   "fmt": "حاسبة «payroll hours calculator» مجانية",
+   "evidence": [
+    "350 تقييم سيئ لبرامج المرتبات في أمريكا: ADP 115، Paychex 87، QuickBooks Workforce 70",
+    "«Quick clock never works, always have to log in to punch in and punch out»",
+    "«I am not happy about this time clock because it’s not working properly»",
+    "بحث أمريكي: «payroll hours calculator app»، «payroll software for small business free»، وفي العالم «payroll hours calculator free»"
+   ],
+   "links": [
+    {
+     "t": "بحث: payroll hours calculator app",
+     "u": "https://www.google.com/search?q=payroll%20hours%20calculator%20app"
+    }
+   ]
+  },
+  {
+   "field": "الحيوانات الأليفة",
+   "title": "تطبيق بسيط بين عيادة البيطري وصاحب الحيوان",
+   "problem": "أصحاب الكلاب والقطط بيقولوا إن تطبيق العيادة (Otto) «Designed for vets, not for clients»، مبيفتحش، والرسايل مبتوصلش — وهما مجبرين عليه لأن الدكتور غيّر له.",
+   "who": "عيادات البيطري الصغيرة بتدفع شهري؛ صاحب الحيوان بيستخدمه كل زيارة وكل تذكير تطعيم",
+   "money": "30–60 دولار في الشهر للعيادة",
+   "mvp": "ويب من غير تطبيق: حجز موعد + رسايل + ملف تطعيمات + فورم موافقة يتمضي من الموبايل",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "48 تقييم سيئ لتطبيقات أصحاب الحيوانات في أمريكا، منهم 47 على Otto",
+    "«I was forced to download this app; after vet is no longer using Petpro Connect»",
+    "«My vet uses this app to send legal documents for me to fill out and sign» بس الميزة ناقصة",
+    "«Unlike PetDesk, which I preferred to this app that my vet recently changed to»"
+   ],
+   "links": [
+    {
+     "t": "بحث: pet owner app",
+     "u": "https://www.google.com/search?q=pet%20owner%20app"
+    }
+   ]
+  }
+ ],
+ "fmt": [
+  "حاسبة «payroll hours calculator» (ساعات + أوفر تايم + المرتب)",
+  "قالب «invoice hours template» (فاتورة بالساعات) جوه صانع الفواتير",
+  "قالب «content creator invoice template» (بحث أمريكي بالحرف)"
+ ],
+ "watch": [
+  "Sortly: لسه أقوى شكوى أسعار («$5,376»، «$468 → +$1,000») — موجودة كفكرة أولى في تقرير العالم",
+  "تطبيقات الأكل الصحي (MealPrepPro): «They charge the membership during the free trial» — نفس قصة الاشتراك الإجباري",
+  "Zillow: «PLEASE regulate AI photos» — صور الشقق المعمولة بالذكاء الاصطناعي ممكن تبقى مشكلة متكررة"
+ ],
+ "next": "السبت الجاي الساعة 11 الصبح"
+}

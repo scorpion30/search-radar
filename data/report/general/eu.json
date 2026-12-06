@@ -1,9 +1,9 @@
 {
- "at": "2026-12-06T12:44:17.375Z",
+ "at": "2026-12-06T13:31:17.155Z",
  "from": "2026-12-02",
- "to": "2026-12-03",
- "based": "مبني على بحث جوجل بريطانيا + شكاوى App Store بريطانيا + مشاريع فريلانس وأسئلة من كل العالم، 29 مجال — يومين بس (2 و3 ديسمبر)",
- "summary": "المميز في بريطانيا: مستخدمين QuickBooks Self-Employed اتجبروا ينقلوا لنسخة أغلى وأصعب («I’ve been forced to move over to quickbooks online»)، وبيدوّروا على «best accounting software for sole trader». وكمان شكاوى من Rover (جليسة الحيوانات) وتطبيقات التمارين والسفر اللي بتخصم فلوس بعد التجربة. ابدأ ببرنامج حسابات بسيط للـ sole trader.",
+ "to": "2026-12-06",
+ "based": "مبني على بحث جوجل بريطانيا + شكاوى App Store بريطانيا + مشاريع فريلانس وأسئلة من كل العالم، 29 مجال — 3 أيام (2 و3 و6 ديسمبر)، بعد تنضيف الضوضاء",
+ "summary": "المميز في بريطانيا: مستخدمين QuickBooks Self-Employed اتجبروا ينقلوا لنسخة أغلى وأصعب («I’ve been forced to move over to quickbooks online»)، وبيدوّروا على «best accounting software for sole trader». وكمان شكاوى من Rover (جليسة الحيوانات) وتطبيقات التمارين والسفر اللي بتخصم فلوس بعد التجربة. وظهر كمان إن Sage عليه شكاوى أكتر من QuickBooks. ابدأ ببرنامج حسابات بسيط للـ sole trader.",
  "ideas": [
   {
    "field": "الحسابات",
@@ -15,8 +15,9 @@
    "effort": "متوسط",
    "fmt": "",
    "evidence": [
-    "161 تقييم سيئ للمحاسبة في بريطانيا (أكتر من أمريكا 85)",
+    "163 تقييم سيئ للمحاسبة في بريطانيا (Sage 76، QuickBooks 68، FreeAgent 19) مقابل 92 في أمريكا",
     "«I’ve been forced to move over to quickbooks online. Self employed worked well»",
+    "Sage: «Keeps freezing… we need to tend to invoices and other bits on the road»",
     "«Hard to use, Incredibly expensive… I will be switching to another provider after this tax year»",
     "بحث بريطاني: «best accounting software for sole trader»، «best accounting software for small business uk»، «sage one accounting not working»",
     "مشروع «Xero Account Reconciliation Specialist» بـ 10–15 جنيه و63 عرض"
@@ -25,6 +26,28 @@
     {
      "t": "بحث: best accounting software for sole trader",
      "u": "https://www.google.com/search?q=best%20accounting%20software%20for%20sole%20trader"
+    }
+   ]
+  },
+  {
+   "field": "إيجار الشقق",
+   "title": "دفتر إيجار بسيط لصاحب الشقق الصغير",
+   "problem": "الملاك الصغيرين في بريطانيا بيقولوا إن Landlord Studio «got greedy»: كان £5.99 في السنة وبقى £11.99 لشقتين، وفيه اللي «everything disappeared» قبل الضرايب. ونفس الشكوى في أمريكا على RentRedi وTurboTenant.",
+   "who": "المالك الصغير (1–10 شقق) — كل شهر وقت الإيجار، وكل سنة وقت الضرايب",
+   "money": "سعر ثابت صغير للشقة (مثلًا £3 في الشهر) من غير بيع خدمات زيادة؛ وقالب Excel مجاني يجيب زيارات",
+   "mvp": "الشقق والمستأجرين + الإيجار اتدفع ولا لأ + إيصال PDF + تذكير قبل الميعاد + المصاريف + تقرير سنوي للضرايب",
+   "effort": "متوسط",
+   "fmt": "قالب «landlord rent ledger / receipt» Excel",
+   "evidence": [
+    "11 تقييم سيئ لـ Landlord Studio في بريطانيا: «I was originally paying £5.99 for a yearly subscription which became £11.99 for 2 units»",
+    "«Worked great for a year then everything disappeared including my account»",
+    "بحث بريطاني/عالمي: «landlord rent statement template excel uk»، «landlord rent ledger template»، «landlord rent receipt template»",
+    "في أمريكا 163 تقييم سيئ لتطبيقات الملاك (RentRedi 69، TurboTenant 50، Zillow Rental Manager 44)"
+   ],
+   "links": [
+    {
+     "t": "بحث: landlord rent tracker",
+     "u": "https://www.google.com/search?q=landlord%20rent%20statement%20template%20excel%20uk"
     }
    ]
   },
@@ -41,7 +64,7 @@
     "47 تقييم سيئ لتطبيقات الحيوانات في بريطانيا، أغلبها Rover",
     "«Appalling customer service. Been trying to sort out some payment errors with Rover for over a month»",
     "«I tried to find a sitter during the holiday season, which was extremely difficult»",
-    "112 تقييم سيئ لتطبيقات الحجز في بريطانيا: Acuity «App keeps logging me out»، «feels like it’s from the 90s»",
+    "112 تقييم سيئ لتطبيقات الحجز في بريطانيا (Treatwell 32، Acuity 26، Goldie 25): Setmore «Deleted all my appointments»",
     "بحث بريطاني: «make a free booking website»، «appointment booking website template free»"
    ],
    "links": [
@@ -83,7 +106,7 @@
    "effort": "متوسط",
    "fmt": "قالب ميزانية رحلة Excel",
    "evidence": [
-    "116 تقييم سيئ لتطبيقات تخطيط السفر في بريطانيا",
+    "134 تقييم سيئ لتطبيقات تخطيط السفر في بريطانيا (Tripomatic 39، Rhyme 24، Wanderlog 20)",
     "«Opted for a free trial gor charged for the year £25»",
     "«Didn’t get to try the app because it forces the subscription on you»",
     "بحث بريطاني: «cheap trip planning»، «trip without planning»"
