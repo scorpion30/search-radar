@@ -1,13 +1,94 @@
 {
- "at": "2026-12-03T09:00:00Z", "from": "2026-12-02", "to": "2026-12-02",
- "based": "مبني على بحث جوجل في أمريكا عن Revit و Navisworks و AutoCAD (أول تقرير — يوم واحد، البيانات قليلة)",
- "summary": "في أمريكا البحث أكتر عن تفاصيل الشغل اليومي: View Templates، قايمة الشيتات لـ Excel، إعدادات التصدير لـ CAD، و Navisworks exporter لكل إصدار. ReviX يقدر يغطي أغلبها بأوامر صغيرة.",
+ "at": "2026-12-11T18:00:00Z",
+ "from": "2026-12-06",
+ "to": "2026-12-11",
+ "next": "الاتنين 14 ديسمبر الساعة 11 الصبح",
+ "based": "مبني على بحث جوجل أمريكا + شكاوى App Store أمريكا لـ 10 مجالات Revit/BIM (6 → 11 ديسمبر)",
+ "summary": "أمريكا زي العالم تقريبًا: plugin AI لـ Revit (Claude/ChatGPT)، وتصدير الجداول، وNavisworks exporter لكل إصدار. شكاوى Autodesk Forma كتيرة (76 تقييم سيئ: «بطيء ومليان glitches») — فرصة نقول إن الـ Layout Generator جوا Revit نفسه.",
  "ideas": [
-  {"field": "View Templates", "title": "نقل View Templates بين المشاريع", "problem": "Transfer Project Standards بينقل كل حاجة مرة واحدة، والأمريكان بيسألوا إزاي ياخدوا template معيّن بس.", "who": "BIM managers — كل مشروع جديد", "money": "ميزة في ReviX", "mvp": "اختار templates من مشروع مفتوح → انقلها مع الـ filters", "effort": "سهل", "fmt": "", "evidence": ["بحث أمريكي: «revit export view template to another project»، «revit import view template from another project»، «revit create view template from view»، «revit view templates»"], "links": [{"t": "بحث: revit export view template to another project", "u": "https://www.google.com/search?q=revit+export+view+template+to+another+project"}]},
-  {"field": "الشيتات", "title": "قايمة الشيتات لـ Excel والعكس", "problem": "المهندسين محتاجين يطلعوا sheet list لـ Excel للـ transmittal، ويعملوا شيتات كتير من Excel مرة واحدة.", "who": "المعماريين و document controllers — كل تسليم", "money": "ميزة في ReviX (ReviX عنده Create Sheets أصلًا — نضيف export/import)", "mvp": "Export sheet list → Excel (رقم، اسم، revision، issue date) + Import يعدّل الأسماء ويعمل شيتات جديدة", "effort": "سهل", "fmt": "", "evidence": ["بحث أمريكي: «revit export sheet list»، «revit export selected elements»", "بحث عالمي: «revit export sheet list to excel»، «revit sheet manager»، «revit sheet set manager»"], "links": [{"t": "بحث: revit export sheet list to excel", "u": "https://www.google.com/search?q=revit+export+sheet+list+to+excel"}]},
-  {"field": "التصدير", "title": "تصدير NWC لكل إصدار من غير تنزيل exporters", "problem": "كل سنة Revit جديد = Navisworks exporter جديد لازم يتنزل، والناس بتدوّر عليه لكل إصدار.", "who": "منسقين BIM — كل أسبوع", "money": "جزء من Distributed Export في ReviX", "mvp": "تصدير NWC بالجملة لكل الـ 3D views المختارة مع إعدادات محفوظة", "effort": "متوسط", "fmt": "", "evidence": ["بحث أمريكي: «navisworks exporter for revit 2024 / 2025 / 2026 / 2027»، «navisworks export utility»، «revit nwc exporter»", "بحث: «revit export to cad settings»، «revit export to 3d cad»"], "links": [{"t": "بحث: navisworks exporter for revit 2026", "u": "https://www.google.com/search?q=navisworks+exporter+for+revit+2026"}]}
- ],
- "fmt": [],
- "watch": ["«revit not responding how to save» — ممكن ميزة autosave/حفظ طوارئ", "«revit query tool» و«query hide in view not working» — اختيار عناصر بشروط (ReviX AI Chat بيعمل كده بالكلام)", "«autocad batch plot» و«autocad keeps freezing» — مش Revit بس نفس الألم"],
- "next": "الاتنين 7 ديسمبر الساعة 11 الصبح"
+  {
+   "field": "AI جوا Revit",
+   "title": "«Revit plugin Claude / ChatGPT» — الناس بدأت تدور على AI جوا Revit",
+   "problem": "المهندسين بيدوروا بالاسم على plugin يربط Revit بـ Claude أو ChatGPT، ومعظم اللي موجود تجارب أو render بس، مش أوامر حقيقية على الموديل.",
+   "who": "معماريين ومنسقين BIM عايزين يوفّروا وقت الأوامر المتكررة",
+   "money": "ReviX AI Connect + Chat موجود فعلًا (≈40 أداة) — المطلوب إنه يبان في البحث",
+   "mvp": "صفحة على موقع ReviX عنوانها «Revit plugin for Claude and ChatGPT» + فيديو 60 ثانية: «اعمل schedule وصدّره Excel» بجملة واحدة",
+   "effort": "صغير",
+   "fmt": "",
+   "evidence": [
+    "بحث جديد الأسبوع ده: «revit plugin claude»، «revit chatgpt plugin»، «revit ai plugin»، «revit plugin ai render»",
+    "«revit ai plugins» و«revit addin» من أعلى اقتراحات Revit عالميًا"
+   ],
+   "links": [
+    {
+     "t": "بحث: revit plugin claude",
+     "u": "https://www.google.com/search?q=revit+plugin+claude"
+    },
+    {
+     "t": "بحث: revit chatgpt plugin",
+     "u": "https://www.google.com/search?q=revit+chatgpt+plugin"
+    }
+   ]
+  },
+  {
+   "field": "Navisworks",
+   "title": "تصدير NWC من كل إصدارات Revit من غير ما تدور على الـ exporter",
+   "problem": "كل إصدار Revit محتاج «Navisworks exporter» بتاعه (2024، 2025، 2026، 2027) والناس بتدور عليه كل مرة وتسطّبه بإيدها.",
+   "who": "منسقين BIM — كل اجتماع clash",
+   "money": "ميزة في ReviX المدفوع (جنب Distributed Export)",
+   "mvp": "Batch NWC في ReviX: يكتشف لو الـ exporter مش متسطب ويقول لينك التحميل الصح لإصدارك، وبعدها يصدّر كل الـ 3D views المختارة",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "بحث: «navisworks exporter for revit 2025/2026/2027/2024»، «navisworks exporter download»، «revit nwc exporter download»",
+    "بحث: «revit export to navisworks plugin»، «navisworks batch utility»"
+   ],
+   "links": [
+    {
+     "t": "بحث: navisworks exporter for revit 2026",
+     "u": "https://www.google.com/search?q=navisworks+exporter+for+revit+2026"
+    }
+   ]
+  },
+  {
+   "field": "الجداول",
+   "title": "تصدير الجداول لـ Excel ورجوعها — لسه أكبر طلب",
+   "problem": "«export schedule to excel» لسه رقم واحد، وظهر جديد: «schedule export and import» و«filter by sheet not working» و«group columns».",
+   "who": "المعماريين ومهندسين الكميات",
+   "money": "ميزة في ReviX المدفوع — export_schedule موجود في AI Chat",
+   "mvp": "زرار واحد: Excel بالتنسيق + Import يحدّث القيم، وفيديو قصير بعنوان البحث نفسه",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "بحث: «revit export schedule to excel» ظهر في Revit وRevit Export وDynamo",
+    "بحث: «revit schedule export and import»، «revit schedule filter by sheet not working»، «revit schedule how to group columns»",
+    "119 شغلانة مدفوعة على Revit schedule في أسبوع"
+   ],
+   "links": [
+    {
+     "t": "بحث: revit schedule export and import",
+     "u": "https://www.google.com/search?q=revit+schedule+export+and+import"
+    }
+   ]
+  },
+  {
+   "field": "تصميم مبدئي",
+   "title": "بديل Forma جوا Revit",
+   "problem": "تقييمات Autodesk Forma السيئة كتير: بيعلّق، بطيء، والنتيجة مش بتتنقل كويس لـ Revit.",
+   "who": "معماريين بيعملوا دراسات massing ووحدات",
+   "money": "ReviX Layout Generator (موجود في master)",
+   "mvp": "فيديو مقارنة: نفس دراسة الوحدات في Forma vs جوا Revit بـ ReviX في دقيقة",
+   "effort": "صغير",
+   "fmt": "",
+   "evidence": [
+    "76 تقييم سيئ لـ Autodesk Forma على App Store أمريكا الأسبوع ده («Atrocious to work with»)"
+   ],
+   "links": [
+    {
+     "t": "بحث: autodesk forma alternative",
+     "u": "https://www.google.com/search?q=autodesk+forma+alternative"
+    }
+   ]
+  }
+ ]
 }

@@ -1,15 +1,115 @@
 {
- "at": "2026-12-03T09:00:00Z", "from": "2026-12-02", "to": "2026-12-02",
- "based": "مبني على بحث جوجل العالمي عن Revit و BIM و AutoCAD و Navisworks + شكاوى التطبيقات، 10 مجالات إنجليزي و4 عربي (أول تقرير — يوم واحد)",
- "summary": "أكتر حاجة مهندسين Revit بيدوروا عليها هي التصدير: الجداول لـ Excel بالتنسيق، الشيتات لـ DWG بالجملة، والـ NWC لـ Navisworks، و«background export stuck». ده قلب ReviX فعلًا (Distributed Export). أسرع خطوة: نخلّي تصدير الجداول لـ Excel يحافظ على التنسيق ويرجع تاني لـ Revit.",
+ "at": "2026-12-11T18:00:00Z",
+ "from": "2026-12-06",
+ "to": "2026-12-11",
+ "next": "الاتنين 14 ديسمبر الساعة 11 الصبح",
+ "based": "مبني على بحث جوجل العالمي عن Revit وBIM وAutoCAD وNavisworks و472 شغلانة مدفوعة + شكاوى التطبيقات، 10 مجالات إنجليزي (6 → 11 ديسمبر)",
+ "summary": "جديد الأسبوع ده: الناس بقت تدور بالاسم على «Revit plugin Claude / ChatGPT» — ده بالظبط ReviX AI Connect، بس محدش هيلاقيه لو مافيش صفحة بالعنوان ده. التصدير لسه أكبر وجع (Excel، NWC لكل إصدار، شيتات لمشروع تاني). أسرع خطوة: صفحة + فيديو «Revit plugin for Claude».",
  "ideas": [
-  {"field": "الجداول", "title": "تصدير الجداول لـ Excel بالتنسيق ورجوعها لـ Revit", "problem": "Revit بيصدّر الجدول كنص سادة من غير التنسيق، ومافيش طريقة رسمية تعدّل في Excel وترجّع التعديل للموديل.", "who": "المعماريين ومهندسين الكميات — كل أسبوع", "money": "ميزة في ReviX المدفوع", "mvp": "أمر ReviX: اختار جداول → Excel بنفس العناوين والتجميع والألوان، وتعدّل قيم البارامترات في Excel → زرار Import يحدّث الموديل", "effort": "متوسط", "fmt": "", "evidence": ["بحث: «revit export schedule to excel with formatting»، «revit schedule import from excel»، «revit schedule export and import»", "بحث: «dynamo revit export schedule to excel»، «how to import revit schedule into excel» — الناس بتحاول بـ Dynamo", "في أوروبا كمان: «revit how to export schedule to excel»"], "links": [{"t": "بحث: revit export schedule to excel with formatting", "u": "https://www.google.com/search?q=revit+export+schedule+to+excel+with+formatting"}]},
-  {"field": "التصدير", "title": "تصدير الشيتات بالجملة (DWG/PDF/NWC/IFC) من غير ما Revit يعلّق", "problem": "المهندسين بيصدّروا شيتات كتير لـ DWG أو NWC، و«background export» بيعلّق، وكل إصدار Revit محتاج Navisworks exporter مختلف.", "who": "منسقين BIM والمكاتب الكبيرة — كل أسبوع قبل كل تسليم", "money": "ReviX Distributed Export موجود — نسوّقه + نضيف NWC و IFC", "mvp": "قايمة تسليم: اختار الشيتات والصيغ (PDF + DWG + NWC + IFC) → يتوزع على أجهزة الفريق، ومع تقرير باللي فشل", "effort": "متوسط", "fmt": "", "evidence": ["بحث: «revit batch export dwg»، «revit export multiple sheets to dwg»، «revit background export initiating stuck»", "بحث: «navisworks exporter for revit 2026/2025/2027»، «navisworks batch utility»، «revit nwc exporter download»", "بحث: «revit export ifc section box»، «revit export to cad settings»"], "links": [{"t": "بحث: revit background export initiating stuck", "u": "https://www.google.com/search?q=revit+background+export+initiating+stuck"}]},
-  {"field": "View Templates", "title": "نقل View Templates بين المشاريع", "problem": "عايز تاخد view templates من مشروع قديم لمشروع جديد؟ Revit بيخلّيك تعمل Transfer Project Standards وده بينقل كله مرة واحدة ومن غير تحكم.", "who": "BIM managers والمعماريين — كل مشروع جديد", "money": "ميزة في ReviX", "mvp": "أمر ReviX: افتح مشروع مصدر → اختار templates معيّنة → انقلها مع filters بتاعتها، واعمل template من view موجود", "effort": "سهل", "fmt": "", "evidence": ["بحث: «revit export view template to another project»، «revit import view template from another project»، «revit create view template from view»", "بحث: «revit view templates»، «revit sheet view template»، «dynamo revit view template»"], "links": [{"t": "بحث: revit import view template from another project", "u": "https://www.google.com/search?q=revit+import+view+template+from+another+project"}]},
-  {"field": "العائلات", "title": "مدير مكتبة العائلات + تحويل الإصدار", "problem": "المهندسين بيدوروا على مكتبة عائلات منظمة، وبيتخنقوا من أخطاء type catalog، ومن عائلة معمولة على إصدار أحدث مش بتفتح.", "who": "كل مستخدمي Revit — كل يوم", "money": "ميزة في ReviX أو add-in لوحده", "mvp": "لوحة جوه Revit: تصفّح فولدر العائلات بصور مصغرة + بحث + Load بضغطة، وتقرير بالعائلات اللي فيها مشاكل", "effort": "متوسط", "fmt": "", "evidence": ["بحث: «revit family manager»، «revit family plugin»، «revit family version converter»، «revit family error load type catalog»", "بحث: «revit family library free download»، «how to find revit family library»"], "links": [{"t": "بحث: revit family manager", "u": "https://www.google.com/search?q=revit+family+manager"}]},
-  {"field": "التنسيق", "title": "مشاكل التنسيق (clashes) جوه Revit بـ BCF", "problem": "المنسقين بيدوروا على add-in يجيب مشاكل Navisworks جوه Revit ويرجعها، علشان مايفضلوش يتنقلوا بين البرنامجين.", "who": "منسقين BIM — كل أسبوع", "money": "ميزة في ReviX", "mvp": "استيراد BCF/تقرير Navisworks → قايمة جوه Revit، ضغطة تروح للعنصر، وتعليم «اتحلت» وتصدير BCF", "effort": "صعب", "fmt": "", "evidence": ["بحث: «navisworks coordination issues add-in»، «navisworks issues plugin»، «revit bcf plugin»، «navisworks bcf export»", "بحث: «bim coordination meeting template»، «bim 360 coordination navisworks plugin»"], "links": [{"t": "بحث: navisworks coordination issues add-in", "u": "https://www.google.com/search?q=navisworks+coordination+issues+add-in"}]}
- ],
- "fmt": [],
- "watch": ["«revit plugin claude» و«revit ai plugins» بتتبحث — ReviX AI Chat في الاتجاه الصح، لازم نكون في النتايج", "«revit plugin auto dimension» — ميزة صغيرة مطلوبة", "AutoCAD/DWG على الموبايل: viewers مليانة إعلانات ومش بتفتح الملفات"],
- "next": "الاتنين 7 ديسمبر الساعة 11 الصبح"
+  {
+   "field": "AI جوا Revit",
+   "title": "«Revit plugin Claude / ChatGPT» — الناس بدأت تدور على AI جوا Revit",
+   "problem": "المهندسين بيدوروا بالاسم على plugin يربط Revit بـ Claude أو ChatGPT، ومعظم اللي موجود تجارب أو render بس، مش أوامر حقيقية على الموديل.",
+   "who": "معماريين ومنسقين BIM عايزين يوفّروا وقت الأوامر المتكررة",
+   "money": "ReviX AI Connect + Chat موجود فعلًا (≈40 أداة) — المطلوب إنه يبان في البحث",
+   "mvp": "صفحة على موقع ReviX عنوانها «Revit plugin for Claude and ChatGPT» + فيديو 60 ثانية: «اعمل schedule وصدّره Excel» بجملة واحدة",
+   "effort": "صغير",
+   "fmt": "",
+   "evidence": [
+    "بحث جديد الأسبوع ده: «revit plugin claude»، «revit chatgpt plugin»، «revit ai plugin»، «revit plugin ai render»",
+    "«revit ai plugins» و«revit addin» من أعلى اقتراحات Revit عالميًا"
+   ],
+   "links": [
+    {
+     "t": "بحث: revit plugin claude",
+     "u": "https://www.google.com/search?q=revit+plugin+claude"
+    },
+    {
+     "t": "بحث: revit chatgpt plugin",
+     "u": "https://www.google.com/search?q=revit+chatgpt+plugin"
+    }
+   ]
+  },
+  {
+   "field": "الجداول",
+   "title": "تصدير الجداول لـ Excel ورجوعها — لسه أكبر طلب",
+   "problem": "«export schedule to excel» لسه رقم واحد، وظهر جديد: «schedule export and import» و«filter by sheet not working» و«group columns».",
+   "who": "المعماريين ومهندسين الكميات",
+   "money": "ميزة في ReviX المدفوع — export_schedule موجود في AI Chat",
+   "mvp": "زرار واحد: Excel بالتنسيق + Import يحدّث القيم، وفيديو قصير بعنوان البحث نفسه",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "بحث: «revit export schedule to excel» ظهر في Revit وRevit Export وDynamo",
+    "بحث: «revit schedule export and import»، «revit schedule filter by sheet not working»، «revit schedule how to group columns»",
+    "119 شغلانة مدفوعة على Revit schedule في أسبوع"
+   ],
+   "links": [
+    {
+     "t": "بحث: revit schedule export and import",
+     "u": "https://www.google.com/search?q=revit+schedule+export+and+import"
+    }
+   ]
+  },
+  {
+   "field": "Navisworks",
+   "title": "تصدير NWC من كل إصدارات Revit من غير ما تدور على الـ exporter",
+   "problem": "كل إصدار Revit محتاج «Navisworks exporter» بتاعه (2024، 2025، 2026، 2027) والناس بتدور عليه كل مرة وتسطّبه بإيدها.",
+   "who": "منسقين BIM — كل اجتماع clash",
+   "money": "ميزة في ReviX المدفوع (جنب Distributed Export)",
+   "mvp": "Batch NWC في ReviX: يكتشف لو الـ exporter مش متسطب ويقول لينك التحميل الصح لإصدارك، وبعدها يصدّر كل الـ 3D views المختارة",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "بحث: «navisworks exporter for revit 2025/2026/2027/2024»، «navisworks exporter download»، «revit nwc exporter download»",
+    "بحث: «revit export to navisworks plugin»، «navisworks batch utility»"
+   ],
+   "links": [
+    {
+     "t": "بحث: navisworks exporter for revit 2026",
+     "u": "https://www.google.com/search?q=navisworks+exporter+for+revit+2026"
+    }
+   ]
+  },
+  {
+   "field": "الشيتات",
+   "title": "قايمة الشيتات لـ Excel + نقل الشيتات والـ view templates بين المشاريع",
+   "problem": "الناس بتدور إزاي تصدّر sheet list لـ Excel، تنقل شيتات أو view template لمشروع تاني، و«sheet browser disappeared».",
+   "who": "المعماريين اللي بيبدأوا مشروع جديد من مشروع قديم",
+   "money": "Views tab الجديد في ReviX (اتبنى ومستني commit) يغطي جزء منها",
+   "mvp": "أمر «Transfer from project»: اختار شيتات/view templates من ملف مفتوح وانقلها؛ و«Sheet list → Excel» في نفس التاب",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "بحث: «revit export sheet list to excel»، «revit export sheet to another project»، «revit export view template to another project»",
+    "بحث: «revit sheet browser disappeared»، «revit sheets disappeared»"
+   ],
+   "links": [
+    {
+     "t": "بحث: revit export view template to another project",
+     "u": "https://www.google.com/search?q=revit+export+view+template+to+another+project"
+    }
+   ]
+  },
+  {
+   "field": "الكميات",
+   "title": "حصر كميات الفيلا من Revit لـ BOQ",
+   "problem": "شغلانات كتير «Complete Villa Quantity Takeoff» و«CAD, Renders, BOQ» لفلل في الإمارات — الحصر لسه بيتعمل بإيد مهندس كميات.",
+   "who": "مكاتب ومقاولين الفلل في الخليج",
+   "money": "quantity_takeoff موجود في ReviX AI — نطلّعه كتقرير BOQ جاهز",
+   "mvp": "قالب BOQ (حوائط، أرضيات، أبواب، شبابيك) يطلع Excel من الموديل بضغطة، مع أعمدة السعر فاضية",
+   "effort": "صغير",
+   "fmt": "",
+   "evidence": [
+    "شغلانة: «Complete Villa Quantity Takeoff» (اتكررت)",
+    "شغلانة: «UAE Villas: CAD, Renders, BOQ» — 110 عرض"
+   ],
+   "links": [
+    {
+     "t": "بحث: revit quantity takeoff to excel",
+     "u": "https://www.google.com/search?q=revit+quantity+takeoff+to+excel"
+    }
+   ]
+  }
+ ]
 }

@@ -1,74 +1,70 @@
 {
- "at": "2026-12-06T13:03:46Z",
- "from": "2026-12-02",
- "to": "2026-12-03",
- "based": "مبني على يومين بس (2 و3 ديسمبر): بحث جوجل في بريطانيا، تقييمات نجمة ونجمتين من App Store بريطانيا، والشغلانات والأسئلة من كل العالم.",
- "summary": "اللي مميّز بريطانيا: آلات حاسبة بتسحب 6 و7.99 جنيه في الأسبوع، ومحوّلات وحدات مش بتعرف الـ stone ولا الـ cups الأمريكي. ابدأ بتحسين محوّل الوحدات الموجود (أسرع حاجة)، وبعده Word → PDF اللي عليه 68 شكوى هنا.",
+ "at": "2026-12-11T18:00:00Z",
+ "from": "2026-12-06",
+ "to": "2026-12-11",
+ "next": "الحد 13 ديسمبر الساعة 11 الصبح",
+ "based": "مبني على بحث جوجل UK + App Store UK لـ 12 مجال FMT (6 → 11 ديسمبر)",
+ "summary": "UK بيدوروا على الحدود: «more than 100mb»، «500 pages»، «no limit»، «cancel subscription». الميزة إن أدواتنا على الجهاز ومالهاش حد — لازم نقولها بالأرقام.",
  "ideas": [
   {
-   "field": "تحويل وحدات",
-   "title": "تحسين: محوّل الوحدات بالـ stone والـ cups",
-   "problem": "البريطانيين محتاجين stones ↔ kg وأكواب الطبخ الأمريكي ↔ جرام، والتطبيقات قافلاها ورا اشتراك أو بتغلط: «It gives 1 stone as 13.9 pounds instead of 14».",
-   "who": "ناس بتوزن نفسها أو بتطبخ من وصفات أمريكية، كل أسبوع.",
-   "money": "زيارات AdSense. صفحات فرعية زي «stone to kg» و«cups to grams».",
-   "mvp": "زوّد في unit-converter: stone/pounds، وcups → grams لمكونات مشهورة (دقيق، سكر، زبدة). وصفحتين صغيرين بنفس شكل kg-to-lbs.",
-   "effort": "سهل",
-   "fmt": "تحسين أداة موجودة",
+   "field": "دمج PDF",
+   "title": "«merge pdf no sign up / no limit / cancel subscription»",
+   "problem": "الناس زهقت من حدود iLovePDF والاشتراك: بتدور على «no sign up»، «no limit»، «more than 100mb»، وحتى «merge pdf cancel subscription».",
+   "who": "أي حد بيدمج ملفات — طلبة وموظفين",
+   "money": "إعلانات AdSense حوالين الأداة (مش جواها)",
+   "mvp": "نحط في عنوان ووصف صفحة Merge: «No sign-up · No file limit · Files never leave your device» — ونجرّب ملف 150MB ونقول الرقم",
+   "effort": "صغير",
+   "fmt": "نحسّن أداة موجودة — مافيش صفحات جديدة لحد 150 صفحة مفهرسة",
    "evidence": [
-    "128 تقييم سيئ لتطبيقات تحويل الوحدات في App Store بريطانيا",
-    "«Downloaded as needed a weight stones to kg converter and American cup measures to grams. Not unlocked!»",
-    "«Useless in UK. It gives 1 stone as 13.9 pounds instead of 14»",
-    "«They have suddenly introduced unskippable and long video adverts, making it much slower than just googling a conversion»"
+    "بحث: «merge pdf no sign up free»، «merge pdf free no account»، «merge pdf free no login»",
+    "بحث UK: «merge pdf more than 100mb free»، «merge pdf files online free no limit»، «merge pdf cancel subscription»"
    ],
    "links": [
-    {"t": "صفحتنا الحالية", "u": "https://filemanagertoolkit.com/unit-converter.html"},
-    {"t": "بحث: stone to kg", "u": "https://www.google.com/search?q=stone+to+kg"}
+    {
+     "t": "بحث: merge pdf free no limit",
+     "u": "https://www.google.com/search?q=merge+pdf+free+no+limit"
+    }
    ]
   },
   {
-   "field": "PDF",
-   "title": "Word → PDF مجاني من غير اشتراك",
-   "problem": "في بريطانيا التطبيقات مش بتسيب ولا تحويل واحد ببلاش، وبعضها مجرد إعلان لتطبيق تاني: «Con trick».",
-   "who": "طلبة وموظفين، كل أسبوع.",
-   "money": "زيارات AdSense.",
-   "mvp": "docx → PDF في المتصفح، من غير رفع، العنوان: Free, no sign up.",
+   "field": "Word → PDF",
+   "title": "Word → PDF «as it is» من غير ما الخط يبوظ",
+   "problem": "بحث كتير عن «convert word to pdf as it is»، «without changing hindi font»، «in one page»، «landscape»، «in bulk».",
+   "who": "موظفين وطلبة بيسلّموا ملفات",
+   "money": "زيارات كتير يومية",
+   "mvp": "نضيف للأداة الموجودة: اختيار landscape + «ملفات كتير مرة واحدة» + جملة «الخط العربي والهندي يفضل زي ما هو»",
+   "effort": "صغير",
+   "fmt": "نحسّن أداة موجودة — مافيش صفحات جديدة لحد 150 صفحة مفهرسة",
+   "evidence": [
+    "بحث: «convert word to pdf as it is»، «convert word to pdf without changing hindi font»، «convert word to pdf in bulk»",
+    "بحث UK: «convert word to pdf in one page»، «convert word to pdf landscape»"
+   ],
+   "links": [
+    {
+     "t": "بحث: convert word to pdf as it is",
+     "u": "https://www.google.com/search?q=convert+word+to+pdf+as+it+is"
+    }
+   ]
+  },
+  {
+   "field": "PDF → Excel",
+   "title": "كشف حساب البنك PDF → Excel",
+   "problem": "«pdf to excel bank statement converter» بقى من أعلى الاقتراحات، و«without changing format» و«500 pages».",
+   "who": "محاسبين وأصحاب شركات صغيرة",
+   "money": "أعلى CPC في المجموعة (بنوك/محاسبة)",
+   "mvp": "وضع «Bank statement» في أداة PDF→Excel: يتعرّف على أعمدة التاريخ/الوصف/مدين/دائن ويطلّع جدول نضيف — (نتكلم قبل ما نبني)",
    "effort": "متوسط",
-   "fmt": "PDF",
+   "fmt": "نحسّن أداة موجودة — مافيش صفحات جديدة لحد 150 صفحة مفهرسة",
    "evidence": [
-    "68 تقييم سيئ في App Store بريطانيا (PDF Converter - Word to PDF لوحده 61)",
-    "«Doesn’t even allow one free scan»",
-    "«No emails regarding subscription. Robbed me of money»",
-    "بحث في بريطانيا: «how to convert word to pdf in microsoft word»، «how to convert word to pdf mac»"
+    "بحث: «pdf to excel bank statement converter free»، «…online free»",
+    "بحث UK: «pdf to excel converter online free without changing format»، «free converter online 500 pages»"
    ],
    "links": [
-    {"t": "بحث: convert word to pdf free", "u": "https://www.google.com/search?q=convert+word+to+pdf+free"}
-   ]
-  },
-  {
-   "field": "حاسبات",
-   "title": "آلة حاسبة أونلاين بسيطة بالشاشة كاملة",
-   "problem": "في بريطانيا تطبيقات الآلة الحاسبة بتسحب فلوس بالأسبوع من غير ما تاخد بالك: «Sneakily priced at £6 a week!!».",
-   "who": "أي حد على الكمبيوتر أو الموبايل، يوميًا.",
-   "money": "زيارات AdSense حوالين الحاسبة (مش جواها).",
-   "mvp": "آلة حاسبة عادية + علمية في صفحة واحدة، بالكيبورد، فيها backspace وسجل العمليات، full screen.",
-   "effort": "سهل",
-   "fmt": "حاسبات",
-   "evidence": [
-    "119 تقييم سيئ لتطبيقات الآلة الحاسبة في App Store بريطانيا",
-    "«£7.99 per week SCAM. Be careful. They make it too easy to accidentally click»",
-    "بحث: «online calculator uk free»، «best online calculator uk»، «online calculator free full screen»",
-    "«There’s no backspace, and the clear display clears everything out» (أمريكا)"
-   ],
-   "links": [
-    {"t": "بحث: online calculator uk free", "u": "https://www.google.com/search?q=online+calculator+uk+free"}
+    {
+     "t": "بحث: pdf to excel bank statement converter free",
+     "u": "https://www.google.com/search?q=pdf+to+excel+bank+statement+converter+free"
+    }
    ]
   }
- ],
- "fmt": [],
- "watch": [
-  "iLovePDF في بريطانيا: «requires internet connection to split PDFs» و«£50 a year» — أدواتنا بتشتغل على الجهاز، نقولها صريحة في صفحات Merge وSplit.",
-  "Merge PDF موجود: بحث «how to merge pdf offline» و«merge pdf free unlimited» في بريطانيا — نحطهم في العنوان.",
-  "تحويل صورة لنص (OCR موجود): 29 شكوى في بريطانيا «Can’t even copy the text without premium» — نتأكد إن النسخ عندنا من غير حدود ونقول كده."
- ],
- "next": "الحد الجاي الساعة 11 الصبح"
+ ]
 }

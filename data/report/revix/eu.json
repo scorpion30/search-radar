@@ -1,13 +1,70 @@
 {
- "at": "2026-12-03T09:00:00Z", "from": "2026-12-02", "to": "2026-12-02",
- "based": "مبني على بحث جوجل في بريطانيا عن Revit و AutoCAD (أول تقرير — يوم واحد، البيانات قليلة)",
- "summary": "البيانات البريطانية لسه قليلة، بس اللي باين: تصدير الجداول لـ Excel، Scope Boxes ومستويات العناصر، و IFC بـ section box (مهم في بريطانيا علشان ISO 19650). نستنى أسبوع بيانات كامل قبل ما نحكم.",
+ "at": "2026-12-11T18:00:00Z",
+ "from": "2026-12-06",
+ "to": "2026-12-11",
+ "next": "الاتنين 14 ديسمبر الساعة 11 الصبح",
+ "based": "مبني على بحث جوجل UK + شكاوى App Store UK لـ 10 مجالات Revit/BIM (6 → 11 ديسمبر)",
+ "summary": "في أوروبا/UK البحث أهدى وأكتر عن التعلّم والتثبيت: «how to install navisworks exporter»، «NWC export utility for revit 2024»، و«export revit to rhino/sketchup». شكاوى AutoCAD (73) عن الاشتراك والتسجيل كل مرة.",
  "ideas": [
-  {"field": "الجداول", "title": "تصدير الجداول لـ Excel بضغطة", "problem": "حتى أبسط سؤال «إزاي أصدّر الجدول لـ Excel» من أكتر البحث في بريطانيا.", "who": "المعماريين ومهندسين الكميات — كل أسبوع", "money": "ميزة في ReviX", "mvp": "اختار جداول → ملف Excel واحد، كل جدول في شيت، بالتنسيق", "effort": "سهل", "fmt": "", "evidence": ["بحث بريطاني: «revit how to export schedule to excel»", "بحث عالمي: «revit export schedule to excel with formatting»"], "links": [{"t": "بحث: revit how to export schedule to excel", "u": "https://www.google.com/search?q=revit+how+to+export+schedule+to+excel"}]},
-  {"field": "IFC", "title": "تصدير IFC بالجملة بإعدادات ISO 19650", "problem": "الشركات البريطانية بتسلّم IFC بشكل مستمر، ومحتاجة تصدّر جزء من الموديل (section box) بإعدادات ثابتة.", "who": "منسقين BIM في بريطانيا — كل تسليم", "money": "ميزة في ReviX (ومعاها أداة MIDP اللي في FMT)", "mvp": "قوالب إعدادات IFC محفوظة + تصدير بالجملة + اسم ملف حسب naming convention", "effort": "متوسط", "fmt": "", "evidence": ["بحث بريطاني: «revit export ifc section box»", "FMT عنده صفحة «check submission against MIDP ISO 19650» — نفس الجمهور"], "links": [{"t": "بحث: revit export ifc section box", "u": "https://www.google.com/search?q=revit+export+ifc+section+box"}]},
-  {"field": "الأدوات", "title": "تعديل Scope Box و Level لعناصر كتير مرة واحدة", "problem": "تغيير المستوى المرتبط بعنصر أو تعديل scope box حاجات بتتعمل واحدة واحدة.", "who": "المعماريين — كل يوم", "money": "ميزة في ReviX", "mvp": "اختار عناصر → غيّر الـ level من غير ما تتحرك، وطبّق scope box على views كتير", "effort": "سهل", "fmt": "", "evidence": ["بحث بريطاني: «revit how to change associated level»، «revit how to edit scope box»، «revit glue add in»"], "links": [{"t": "بحث: revit change associated level", "u": "https://www.google.com/search?q=revit+how+to+change+associated+level"}]}
- ],
- "fmt": [],
- "watch": ["«revit templates free download» و«revit library free download» — محتوى مجاني ممكن يجيب زيارات لـ ReviX", "AutoCAD للموبايل: «Can’t even get coordinates of points» — مهندسين الموقع محتاجين viewer بيقيس"],
- "next": "الاتنين 7 ديسمبر الساعة 11 الصبح"
+  {
+   "field": "Navisworks",
+   "title": "تصدير NWC من كل إصدارات Revit من غير ما تدور على الـ exporter",
+   "problem": "كل إصدار Revit محتاج «Navisworks exporter» بتاعه (2024، 2025، 2026، 2027) والناس بتدور عليه كل مرة وتسطّبه بإيدها.",
+   "who": "منسقين BIM — كل اجتماع clash",
+   "money": "ميزة في ReviX المدفوع (جنب Distributed Export)",
+   "mvp": "Batch NWC في ReviX: يكتشف لو الـ exporter مش متسطب ويقول لينك التحميل الصح لإصدارك، وبعدها يصدّر كل الـ 3D views المختارة",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "بحث: «navisworks exporter for revit 2025/2026/2027/2024»، «navisworks exporter download»، «revit nwc exporter download»",
+    "بحث: «revit export to navisworks plugin»، «navisworks batch utility»"
+   ],
+   "links": [
+    {
+     "t": "بحث: navisworks exporter for revit 2026",
+     "u": "https://www.google.com/search?q=navisworks+exporter+for+revit+2026"
+    }
+   ]
+  },
+  {
+   "field": "التصدير",
+   "title": "Revit → Rhino / SketchUp بأحسن جودة",
+   "problem": "«best way to export revit model to rhino / sketchup» — الناس مش عارفة أنهي صيغة وأنهي إعدادات.",
+   "who": "معماريين بيكمّلوا التصميم أو الريندر برّه Revit",
+   "money": "preset تصدير في ReviX",
+   "mvp": "Preset «For Rhino» و«For SketchUp» في التصدير بالإعدادات الصح (layers، units) + مقال قصير",
+   "effort": "صغير",
+   "fmt": "",
+   "evidence": [
+    "بحث UK: «best way to export revit model to sketchup»، «best way to export revit model to rhino»، «revit export to stl»"
+   ],
+   "links": [
+    {
+     "t": "بحث: best way to export revit model to rhino",
+     "u": "https://www.google.com/search?q=best+way+to+export+revit+model+to+rhino"
+    }
+   ]
+  },
+  {
+   "field": "الجداول",
+   "title": "تصدير الجداول لـ Excel ورجوعها — لسه أكبر طلب",
+   "problem": "«export schedule to excel» لسه رقم واحد، وظهر جديد: «schedule export and import» و«filter by sheet not working» و«group columns».",
+   "who": "المعماريين ومهندسين الكميات",
+   "money": "ميزة في ReviX المدفوع — export_schedule موجود في AI Chat",
+   "mvp": "زرار واحد: Excel بالتنسيق + Import يحدّث القيم، وفيديو قصير بعنوان البحث نفسه",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "بحث: «revit export schedule to excel» ظهر في Revit وRevit Export وDynamo",
+    "بحث: «revit schedule export and import»، «revit schedule filter by sheet not working»، «revit schedule how to group columns»",
+    "119 شغلانة مدفوعة على Revit schedule في أسبوع"
+   ],
+   "links": [
+    {
+     "t": "بحث: revit schedule export and import",
+     "u": "https://www.google.com/search?q=revit+schedule+export+and+import"
+    }
+   ]
+  }
+ ]
 }
