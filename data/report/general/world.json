@@ -1,141 +1,117 @@
 {
- "at": "2026-12-06T13:31:17.155Z",
- "from": "2026-12-02",
- "to": "2026-12-06",
- "based": "مبني على بحث جوجل (العالم + أمريكا + بريطانيا + الدول العربية) + شكاوى App Store + مشاريع فريلانس وأسئلة، 29 مجال إنجليزي و18 عربي — 3 أيام (2 و3 و6 ديسمبر؛ الجهاز كان مقفول 4 و5)، بعد تنضيف الضوضاء",
- "summary": "أقوى غضب الأسبوع ده من برامج صغيرة كانت رخيصة وفجأة سعرها اتضاعف: برنامج مخزون (Sortly) ناس بتدفع فيه آلاف الدولارات، وتطبيق فواتير بقى يدي 3 فواتير بس في الشهر. وبعد ما نضّفنا البيانات من الألعاب ظهر مجال جديد قوي: الملاك الصغيرين غضبانين من تطبيقات الإيجار (163 شكوى). وبرّه البيزنس، تطبيقات التمارين والسفر قفلت كل حاجة ورا اشتراك. ابدأ ببرنامج مخزون بسيط بسعر ثابت — الدليل على الفلوس فيه هو الأوضح.",
+ "at": "2026-12-12T05:00:00Z",
+ "from": "2026-12-06",
+ "to": "2026-12-11",
+ "next": "السبت 19 ديسمبر الساعة 11 الصبح",
+ "based": "مبني على بحث جوجل العالمي + شكاوى App Store + أسئلة HN + شغلانات مدفوعة، 28 مجال إنجليزي — 6 أيام (6 → 11 ديسمبر)، بعد تنضيف الضوضاء",
+ "summary": "نفس القصة في كل مجال: الناس زهقانة من الاشتراكات والتطبيقات اللي «مش مجانية» وبتدور على قالب Excel أو Google Sheets بدلها — فواتير، ميزانية، إيجار، مشاريع بناء، سفر، حفلات. أكبر غضب: برامج المرتبات (388 شكوى) وأدوات الأهل للأطفال (291).",
  "ideas": [
   {
-   "field": "المخزون",
-   "title": "برنامج مخزون بسيط بسعر ثابت (بديل Sortly)",
-   "problem": "أصحاب المحلات والورش والجمعيات بيقولوا إن Sortly «More Than Doubled My Subscription» و«900% price increase in two years»، ومش لاقيين بديل سهل بنفس البساطة.",
-   "who": "محلات صغيرة، ورش، مخازن جمعيات، وناس بتجرد حاجات البيت — بيستخدموه كل يوم",
-   "money": "سعر ثابت مدى الحياة أو 5–9 دولار في الشهر من غير حد للأصناف",
-   "mvp": "ويب يشتغل على الموبايل: أصناف + صورة + كمية + باركود بالكاميرا + تنبيه لما الكمية تقل + تصدير Excel",
-   "effort": "متوسط",
-   "fmt": "",
+   "field": "فواتير",
+   "title": "صانع فواتير مجاني بجد (من غير اشتراك مخفي)",
+   "problem": "تطبيقات الفواتير عليها 215 شكوى: «مش مجاني»، «خصموا 29$ بدل 19.99$»، «مش قادر أسجل». والناس بتدور على «invoice template» بكل الصيغ (Excel، Word، Google Docs، UAE، UK).",
+   "who": "الفريلانسر وصاحب الشغل الواحد — كل أسبوع",
+   "money": "إعلانات + نسخة Pro بسيطة بسعر مرة واحدة",
+   "mvp": "صفحة: املا البيانات → فاتورة PDF وExcel، تتحفظ على جهازك، من غير تسجيل",
+   "effort": "سهل",
+   "fmt": "قالب فاتورة PDF/Excel — تحسين لأداة موجودة لو عندنا",
    "evidence": [
-    "63 تقييم سيئ لـ Sortly في أمريكا و20 في بريطانيا (من 97 شكوى على برامج المخزون)",
-    "«After paying $119 monthly I was suddenly charged $5,376 today for a new enterprise subscription»",
-    "«I’ve been a Sortly customer for 5–6 years, paying $1,180» ثم السعر اتضاعف",
-    "«Great until you hit 100 items then have to pay $300»، وفي بريطانيا «Costs £500 a year»",
-    "مشروع فريلانس: «Multi-Location Inventory Web App» بميزانية 25,000–100,000 روبية و144 عرض"
+    "215 تقييم سيئ: Invoice Simple 75، Invoice Maker 60، Invoice2go 44 — «Its not free»، «Overcharged me for the upgrade»",
+    "بحث: «invoice template excel/word/google docs»، «invoice template uae»، «can i invoice someone without a company»",
+    "112 سؤال عن الفواتير في أسبوع"
    ],
    "links": [
     {
-     "t": "بحث: inventory management app free",
-     "u": "https://www.google.com/search?q=inventory%20management%20app%20free"
+     "t": "بحث: invoice template free",
+     "u": "https://www.google.com/search?q=invoice+template+free"
     },
     {
-     "t": "بحث: inventory management excel with barcode scanner",
-     "u": "https://www.google.com/search?q=inventory%20management%20excel%20with%20barcode%20scanner"
+     "t": "بحث: invoice template uae",
+     "u": "https://www.google.com/search?q=invoice+template+uae"
     }
    ]
   },
   {
-   "field": "إيجار الشقق",
+   "field": "ميزانية",
+   "title": "ميزانية شهرية في Excel/Sheets بدل تطبيقات الاشتراك",
+   "problem": "Rocket Money وEveryDollar وGoodbudget عليهم 242 شكوى، والناس بتدور على «personal budget template excel free download» و«budget vs actual».",
+   "who": "أي حد عايز يظبط مصروفه",
+   "money": "قالب مجاني + إعلانات، أو قالب مدفوع 5$",
+   "mvp": "قالب ميزانية (دخل، مصروفات بالبنود، فعلي مقابل مخطط، رسم) يتحمّل Excel وGoogle Sheets",
+   "effort": "سهل",
+   "fmt": "قالب ميزانية يتحمّل من صفحة موجودة",
+   "evidence": [
+    "242 تقييم سيئ: Rocket Money 97، EveryDollar 61، Goodbudget 49",
+    "بحث: «personal budget template excel free download»، «personal budget dashboard excel template»، «monthly budget vs actual template»"
+   ],
+   "links": [
+    {
+     "t": "بحث: personal budget template excel free download",
+     "u": "https://www.google.com/search?q=personal+budget+template+excel+free+download"
+    }
+   ]
+  },
+  {
+   "field": "مرتبات وحضور",
+   "title": "ساعة حضور وحساب ساعات للمحل الصغير",
+   "problem": "برامج المرتبات (Paychex، ADP، Paycom…) عليها 388 شكوى: كود تحقق كل مرة، بيعلّق، «مش قادر أسجّل حضور 3 أيام». والبحث: «payroll hours calculator free».",
+   "who": "محلات وشركات صغيرة 2–15 موظف",
+   "money": "اشتراك شهري صغير",
+   "mvp": " صفحة حضور بالموبايل (QR في المحل) + حساب الساعات والمرتب آخر الشهر Excel",
+   "effort": "متوسط",
+   "fmt": "حاسبة ساعات العمل والمرتب — ممكن في FMT",
+   "evidence": [
+    "388 تقييم سيئ: Auris 91، Paychex 87، ADP 66، QuickBooks Workforce 63",
+    "بحث: «payroll hours calculator free»، «payroll excel template uae»"
+   ],
+   "links": [
+    {
+     "t": "بحث: payroll hours calculator free",
+     "u": "https://www.google.com/search?q=payroll+hours+calculator+free"
+    }
+   ]
+  },
+  {
+   "field": "إيجار",
    "title": "دفتر إيجار بسيط لصاحب الشقق الصغير",
-   "problem": "الملاك اللي عندهم شقة أو 10 شقق بيقولوا إن RentRedi «After being bought out they are way more expensive»، وTurboTenant «Aggressive Upselling»، والتطبيقات بتقفل وتطلّعهم بره كل شوية.",
-   "who": "المالك الصغير (1–10 شقق) — كل شهر وقت الإيجار، وكل سنة وقت الضرايب",
-   "money": "سعر ثابت صغير للشقة (مثلًا 5 دولار في الشهر) من غير بيع خدمات زيادة؛ وقالب Excel مجاني يجيب زيارات",
-   "mvp": "الشقق والمستأجرين + الإيجار اتدفع ولا لأ + إيصال PDF + تذكير قبل الميعاد + المصاريف + تقرير سنوي للضرايب",
-   "effort": "متوسط",
-   "fmt": "قالب «landlord rent ledger / receipt» Excel",
-   "evidence": [
-    "163 تقييم سيئ لتطبيقات الملاك في أمريكا: RentRedi 69، TurboTenant 50، Zillow Rental Manager 44",
-    "«After being bought out they are way more expensive and the service spends more time trying to get you to do all these other fancy services»",
-    "مشاريع فريلانس: «Automate Rent Collection Workflow»، و«Ongoing Property Documentation & Rent Tracking… about ten properties»",
-    "بحث: «landlord rent tracker»، «landlord rent ledger template»، «landlord rent receipt template»، «landlord rent payment tracker excel template free download»"
-   ],
-   "links": [
-    {
-     "t": "بحث: landlord rent tracker",
-     "u": "https://www.google.com/search?q=landlord%20rent%20tracker"
-    }
-   ]
-  },
-  {
-   "field": "الفواتير",
-   "title": "صانع فواتير من غير حد شهري + سحب بيانات الفواتير PDF لـ Excel",
-   "problem": "الحرفيين وأصحاب الشغل الصغير بيشتكوا إن Invoice Simple بقى يدي «THREE» فواتير بس في الشهر حتى للي دافع، والسعر بيزيد كل سنة. وفي نفس الوقت ناس بتدفع لحد ينقل بنود فواتير PDF لجدول Excel بإيده.",
-   "who": "الـ freelancers والحرفيين (كل أسبوع) + المحاسبين ومدخلي البيانات (كل شهر)",
-   "money": "الصانع مجاني، ونسخة بـ 3–5 دولار فيها حفظ العملاء والتقارير؛ وسحب الـ PDF لـ Excel بالصفحة أو باشتراك صغير",
-   "mvp": "صانع الفواتير اللي عندنا + حفظ العملاء على الجهاز + زرار «ارفع فواتير PDF وخد Excel» للفواتير اللي النص فيها قابل للتحديد",
-   "effort": "سهل",
-   "fmt": "invoice-generator موجود — نضيف PDF invoice → Excel",
-   "evidence": [
-    "220 تقييم سيئ لتطبيقات الفواتير في العالم (Invoice Simple لوحده 76) و170 في بريطانيا",
-    "«They recently reduced the number of invoices per month to THREE. That’s PAID»",
-    "مشروع «PDF Invoices to Excel Conversion» بـ 15–25 دولار و113 عرض، و«Extract Invoice Items to Excel» و30 عرض",
-    "مشروع «Build AI Document Extraction Review Platform» بـ 5,000–10,000 دولار و255 عرض",
-    "بحث: «invoice generator free online»، «invoice maker free»، «invoice tracker template excel»"
-   ],
-   "links": [
-    {
-     "t": "بحث: invoice generator free online",
-     "u": "https://www.google.com/search?q=invoice%20generator%20free%20online"
-    },
-    {
-     "t": "صانع الفواتير في FMT",
-     "u": "https://filemanagertoolkit.com/invoice-generator.html"
-    }
-   ]
-  },
-  {
-   "field": "الرياضة في البيت",
-   "title": "تطبيق تمارين سريع تجرّبه ببلاش وتدفع مرة واحدة",
-   "problem": "ناس كانت بتستخدم تطبيقات تمارين مجانية من سنين وفجأة بقت «WEEKLY fee» أو بتطلب فلوس قبل ما تشوف التطبيق، وواحدة كتبت «I just want a quick workout app».",
-   "who": "اللي بيتمرنوا في البيت أو الجيم — كل يوم أو 3 مرات في الأسبوع",
-   "money": "مجاني لأول برنامج، وفتح الكل بدفعة واحدة 5–10 دولار (من غير اشتراك)",
-   "mvp": "ويب/موبايل: 5 برامج جاهزة (10 و20 دقيقة) + تايمر + تسجيل اللي اتعمل، من غير حساب ومن غير ما تسأل عن الوزن",
+   "problem": "RentRedi وTurboTenant وZillow Rental Manager عليهم 160 شكوى، والبحث عن قوالب: «rent ledger»، «rent receipt»، «rent arrears letter»، «rent increase letter».",
+   "who": "صاحب شقة أو اتنين",
+   "money": "اشتراك صغير أو قوالب مدفوعة",
+   "mvp": "Google Sheet: الشقق، المستأجرين، الدفعات، المتأخرات + زرار يطلّع إيصال وجواب تذكير",
    "effort": "سهل",
    "fmt": "",
    "evidence": [
-    "106 تقييم سيئ في العالم و133 في بريطانيا لتطبيقات التمارين",
-    "«i have been using this FREE app since 2021. today i… have to subscribe and pay a WEEKLY fee»",
-    "«Used to be able to use basic features free. Now you only get 3 days»",
-    "بريطانيا: «it cost money and 40 quid» و«charged me the £25» من غير ما تقصد",
-    "بحث: «gym workout apps free»، «gym workout excel template»، «fitness workout plan template»"
+    "160 تقييم سيئ: RentRedi 69، TurboTenant 47، Zillow Rental Manager 44",
+    "بحث: «landlord rent payment tracker excel template»، «landlord rent receipt template»، «landlord rent arrears letter template»"
    ],
    "links": [
     {
-     "t": "بحث: gym workout apps free",
-     "u": "https://www.google.com/search?q=gym%20workout%20apps%20free"
+     "t": "بحث: landlord rent payment tracker excel template",
+     "u": "https://www.google.com/search?q=landlord+rent+payment+tracker+excel+template"
     }
    ]
   },
   {
-   "field": "السفر",
-   "title": "مخطط رحلة بسيط بسعر واضح + ميزانية الرحلة",
-   "problem": "اللي بيخططوا رحلات بيقولوا إن Wanderlog وTripsy بيجبروك تشترك قبل ما تجرب، وواحد اتخصم منه £25 بعد التجربة المجانية، وكل حاجة عليها علامة «pro».",
-   "who": "العائلات والأصحاب اللي مسافرين — قبل كل رحلة (كذا مرة في السنة)",
-   "money": "مجاني للرحلة الأولى، و5 دولار للرحلة أو 15 في السنة؛ وقالب Excel مجاني يجيب زيارات",
-   "mvp": "صفحة: أيام الرحلة + أماكن على الخريطة + ميزانية مقسومة على الأفراد + مشاركة بلينك، من غير تسجيل",
-   "effort": "متوسط",
-   "fmt": "قالب «travel planning budget template» Excel",
+   "field": "مشاريع البناء",
+   "title": "قوالب إدارة مشروع بناء (ميزانية، Gantt، تسليم)",
+   "problem": "Procore وForma عليهم شكاوى، والبحث كله عن قوالب: «construction project budget template excel»، «gantt chart template excel»، «handover checklist».",
+   "who": "مهندسين ومقاولين صغيرين — مجالك",
+   "money": "حزمة قوالب مدفوعة أو مجانية تجيب جمهور لـ ReviX",
+   "mvp": "حزمة: ميزانية + Gantt + محضر اجتماع + checklist تسليم، Excel وWord",
+   "effort": "سهل",
+   "fmt": "حزمة قوالب — قريبة من جمهور ReviX",
    "evidence": [
-    "149 تقييم سيئ لتطبيقات تخطيط السفر في العالم (Rhyme لوحده 75) و134 في بريطانيا",
-    "«Opted for a free trial gor charged for the year £25»",
-    "«Everything has the pro label on it, so it’s not very useful» (Tripsy)",
-    "بحث: «travel planning google sheets template»، «travel planning budget template»، «travel cost planner template»، «travel planning app for groups»"
+    "162 تقييم سيئ: Autodesk Forma 76، Procore 58",
+    "بحث: «construction project budget template excel»، «construction project gantt chart template excel»، «construction project handover checklist template excel»"
    ],
    "links": [
     {
-     "t": "بحث: travel planning budget template",
-     "u": "https://www.google.com/search?q=travel%20planning%20budget%20template"
+     "t": "بحث: construction project budget template excel",
+     "u": "https://www.google.com/search?q=construction+project+budget+template+excel"
     }
    ]
   }
  ],
- "fmt": [
-  "قالب «personal budget tracker» Excel/Google Sheets (بحث: personal budget template excel free download، personal budget tracker.xlsx) — مش موجود في الموقع",
-  "قالب «travel planning budget template» (ميزانية رحلة مقسومة على الأفراد)",
-  "أداة «PDF invoice to Excel» جنب صانع الفواتير"
- ],
- "watch": [
-  "شغل البيت (Taskrabbit + Urban Company + Ajeer): إلغاء في آخر لحظة و«support fees» عالية — لو الشكاوى زادت ممكن تبقى أداة للفني المستقل يحجز بيها عملاؤه مباشرة",
-  "تطبيقات الرقابة على الأطفال (Bark 84، Amazon Kids 82، Boop Kids 78): 289 تقييم سيئ في العالم، «Will not connect or monitor iPhone» — طلب كبير بس صعب تقنيًا",
-  "تطبيقات الميزانية (Rocket Money 82، EveryDollar 60، Goodbudget 49): «charged me after I cancelled» — وبحث كبير على قوالب الميزانية"
- ],
- "next": "السبت الجاي الساعة 11 الصبح"
+ "fmt": [],
+ "watch": []
 }
