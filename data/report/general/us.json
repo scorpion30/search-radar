@@ -1,97 +1,126 @@
 {
- "at": "2026-12-12T05:00:00Z",
+ "at": "2026-12-12T09:54:46.638Z",
  "from": "2026-12-06",
- "to": "2026-12-11",
- "next": "السبت 19 ديسمبر الساعة 11 الصبح",
- "based": "مبني على بحث جوجل أمريكا + App Store أمريكا، 28 مجال إنجليزي — 6 أيام (6 → 11 ديسمبر)",
- "summary": "أمريكا: الشكاوى الأكبر في المرتبات (Paychex، ADP، Paycom)، الفواتير (Invoice2go بيخصم أكتر من المتفق)، الميزانية (Rocket Money)، وإدارة الإيجار (RentRedi، TurboTenant). كلها «بسيطة» وبيدفعوا فيها شهري.",
+ "to": "2026-12-12",
+ "based": "مبني على بحث جوجل أمريكا + App Store أمريكا + شغلانات وأسئلة من كل العالم — 7 أيام (6 → 12 ديسمبر)، 28 مجال",
+ "summary": "أمريكا بتختلف عن بريطانيا في 3 حاجات: سواقين التوصيل (282 شكوى على تطبيقات أمريكية)، أصحاب الشقق (160 شكوى على RentRedi وTurboTenant وZillow مقابل 11 بس في بريطانيا)، وبرامج المرتبات (393). ابدأ بحاسبة مكسب سواق التوصيل: تتبني في أسبوع والناس محتاجاها كل يوم.",
  "ideas": [
   {
-   "field": "مرتبات وحضور",
-   "title": "ساعة حضور وحساب ساعات للمحل الصغير",
-   "problem": "برامج المرتبات (Paychex، ADP، Paycom…) عليها 388 شكوى: كود تحقق كل مرة، بيعلّق، «مش قادر أسجّل حضور 3 أيام». والبحث: «payroll hours calculator free».",
-   "who": "محلات وشركات صغيرة 2–15 موظف",
-   "money": "اشتراك شهري صغير",
-   "mvp": " صفحة حضور بالموبايل (QR في المحل) + حساب الساعات والمرتب آخر الشهر Excel",
-   "effort": "متوسط",
-   "fmt": "حاسبة ساعات العمل والمرتب — ممكن في FMT",
+   "field": "سواقين التوصيل",
+   "title": "حاسبة «الطلب ده يستاهل؟» ودفتر مكسب لسواق التوصيل",
+   "problem": "سواقين Gopuff وAmazon Flex وVeho بيقولوا إن الأجر مش بيغطي البنزين والمسافة: «مشاوير كتير على قد اللي بيدفعوه». ومحدش فيهم عارف صافي مكسبه في الساعة.",
+   "who": "سواقين التوصيل اللي شغالين على تطبيق أو أكتر — كل يوم",
+   "money": "مجاني بإعلانات + نسخة 3–5$ في الشهر (تقرير أسبوعي وملف مصاريف للضرايب)",
+   "mvp": "صفحة PWA: اكتب قيمة الطلب والمسافة وسعر البنزين → المكسب الصافي والمكسب في الساعة. وسجّل كل يوم وشوف أنهي تطبيق بيكسّبك أكتر.",
+   "effort": "سهل",
+   "fmt": "حاسبة مكسب التوصيل بعد البنزين والمسافة",
    "evidence": [
-    "388 تقييم سيئ: Auris 91، Paychex 87، ADP 66، QuickBooks Workforce 63",
-    "بحث: «payroll hours calculator free»، «payroll excel template uae»"
+    "282 تقييم سيئ في أمريكا: Grubhub for Drivers 68، Amazon Flex 64، Gopuff Driver 58، Shipt 54، Veho 38",
+    "Gopuff: مشوار 31 ميل والبنزين 3.99$ للجالون، و«I Never saw a delivery over $1.75»",
+    "Veho: «85 stops for 140»، وAmazon Flex: «Too many miles for what they pay»",
+    "سؤال: «Potential job offer where I would have to buy a car to use. How to calculate if it’s worth it?»",
+    "بحث: «delivery driver tracker»، «delivery driver apps to make money»، «map app for delivery drivers»"
+   ],
+   "links": [
+    {
+     "t": "بحث: delivery driver tracker",
+     "u": "https://www.google.com/search?q=delivery+driver+tracker"
+    },
+    {
+     "t": "بحث: best delivery driver apps to make money",
+     "u": "https://www.google.com/search?q=best+delivery+driver+apps+to+make+money"
+    }
+   ]
+  },
+  {
+   "field": "حضور ومرتبات",
+   "title": "ساعة حضور بالموبايل + حساب الساعات للمحل الصغير",
+   "problem": "الموظف مش عارف يسجّل حضوره: التطبيق «بيقف كام يوم ورا بعض» وبيطلب كود تحقق «كل مرة، كذا مرة في اليوم». وصاحب المحل بيسأل: «أنهي برنامج أتابع بيه ساعات الموظفين في شغل صغير؟»",
+   "who": "محلات وشركات صغيرة 2–20 موظف — حضور كل يوم، ومرتبات كل أسبوعين أو شهر",
+   "money": "اشتراك شهري صغير (حوالي 2–3$ للموظف) أو سعر ثابت للمحل",
+   "mvp": "صفحة موبايل: الموظف يمسح QR في المحل → يتسجل دخوله وخروجه. وآخر الشهر جدول Excel بالساعات والأوفر تايم. من غير كود تحقق كل مرة.",
+   "effort": "متوسط",
+   "fmt": "حاسبة ساعات العمل والأوفر تايم (timesheet)",
+   "evidence": [
+    "393 تقييم سيئ في أمريكا: Auris Payroll+ 91، Paychex Flex 87، ADP 66، QuickBooks Workforce 63، Paycom 47، Paylocity 39",
+    "Paychex: «Every time I sign in it has me do the text code verification. Every time. Multiple times a day»",
+    "جديد: Paylocity «as of 12/4/2026. I can no longer approve my timesheet»، وPaycom: «Even when I clock out, it does not often capture it»",
+    "أسئلة: «Which software to track employee hours for a small business?»، «Is there a payroll management software that integrates with employee schedules?»",
+    "بحث: «payroll hours calculator free»، «payroll hours calculator app»، «best payroll service for one employee»"
    ],
    "links": [
     {
      "t": "بحث: payroll hours calculator free",
      "u": "https://www.google.com/search?q=payroll+hours+calculator+free"
-    }
-   ]
-  },
-  {
-   "field": "فواتير",
-   "title": "صانع فواتير مجاني بجد (من غير اشتراك مخفي)",
-   "problem": "تطبيقات الفواتير عليها 215 شكوى: «مش مجاني»، «خصموا 29$ بدل 19.99$»، «مش قادر أسجل». والناس بتدور على «invoice template» بكل الصيغ (Excel، Word، Google Docs، UAE، UK).",
-   "who": "الفريلانسر وصاحب الشغل الواحد — كل أسبوع",
-   "money": "إعلانات + نسخة Pro بسيطة بسعر مرة واحدة",
-   "mvp": "صفحة: املا البيانات → فاتورة PDF وExcel، تتحفظ على جهازك، من غير تسجيل",
-   "effort": "سهل",
-   "fmt": "قالب فاتورة PDF/Excel — تحسين لأداة موجودة لو عندنا",
-   "evidence": [
-    "215 تقييم سيئ: Invoice Simple 75، Invoice Maker 60، Invoice2go 44 — «Its not free»، «Overcharged me for the upgrade»",
-    "بحث: «invoice template excel/word/google docs»، «invoice template uae»، «can i invoice someone without a company»",
-    "112 سؤال عن الفواتير في أسبوع"
-   ],
-   "links": [
-    {
-     "t": "بحث: invoice template free",
-     "u": "https://www.google.com/search?q=invoice+template+free"
     },
     {
-     "t": "بحث: invoice template uae",
-     "u": "https://www.google.com/search?q=invoice+template+uae"
+     "t": "بحث: best payroll service for one employee",
+     "u": "https://www.google.com/search?q=best+payroll+service+for+one+employee"
     }
    ]
   },
   {
    "field": "إيجار",
-   "title": "دفتر إيجار بسيط لصاحب الشقق الصغير",
-   "problem": "RentRedi وTurboTenant وZillow Rental Manager عليهم 160 شكوى، والبحث عن قوالب: «rent ledger»، «rent receipt»، «rent arrears letter»، «rent increase letter».",
-   "who": "صاحب شقة أو اتنين",
-   "money": "اشتراك صغير أو قوالب مدفوعة",
-   "mvp": "Google Sheet: الشقق، المستأجرين، الدفعات، المتأخرات + زرار يطلّع إيصال وجواب تذكير",
+   "title": "دفتر إيجار بسيط لصاحب شقة أو اتنين",
+   "problem": "أصحاب الشقق الصغيرين زهقوا: TurboTenant «بيقفل الحساب من غير سبب» و«بيزن عليك تشتري خدمات»، RentRedi خصم الإيجار مرتين، وZillow «بيطلعني بعد ساعة».",
+   "who": "مالك صغير عنده 1–10 وحدات — تحصيل ومتابعة متأخرات كل شهر",
+   "money": "اشتراك صغير (حوالي 5$ في الشهر) أو قالب مدفوع",
+   "mvp": "Google Sheet أو صفحة: الوحدات، المستأجرين، الدفعات، المتأخرات + زرار يطلّع إيصال PDF وجواب تذكير",
    "effort": "سهل",
    "fmt": "",
    "evidence": [
-    "160 تقييم سيئ: RentRedi 69، TurboTenant 47، Zillow Rental Manager 44",
-    "بحث: «landlord rent payment tracker excel template»، «landlord rent receipt template»، «landlord rent arrears letter template»"
+    "160 تقييم سيئ في أمريكا: RentRedi 69، TurboTenant 47، Zillow Rental Manager 44 — وفي بريطانيا 11 بس",
+    "TurboTenant: «Aggressive Upselling Over Customer Satisfaction»، وRentRedi: «rent was taken out of my account twice»",
+    "كانت في تقرير الصبح، والجديد شغلانات: «Automate Rent Collection Workflow» (108 عرض)، «Ongoing Property Documentation & Rent Tracking» لـ10 عقارات 250–750 جنيه إسترليني",
+    "بحث: «landlord rent payment tracker excel template»، «landlord rent ledger template»، «landlord rent receipt template»، «landlord rent arrears letter template»"
    ],
    "links": [
     {
      "t": "بحث: landlord rent payment tracker excel template",
      "u": "https://www.google.com/search?q=landlord+rent+payment+tracker+excel+template"
+    },
+    {
+     "t": "بحث: landlord rent receipt template",
+     "u": "https://www.google.com/search?q=landlord+rent+receipt+template"
     }
    ]
   },
   {
-   "field": "ميزانية",
-   "title": "ميزانية شهرية في Excel/Sheets بدل تطبيقات الاشتراك",
-   "problem": "Rocket Money وEveryDollar وGoodbudget عليهم 242 شكوى، والناس بتدور على «personal budget template excel free download» و«budget vs actual».",
-   "who": "أي حد عايز يظبط مصروفه",
-   "money": "قالب مجاني + إعلانات، أو قالب مدفوع 5$",
-   "mvp": "قالب ميزانية (دخل، مصروفات بالبنود، فعلي مقابل مخطط، رسم) يتحمّل Excel وGoogle Sheets",
-   "effort": "سهل",
-   "fmt": "قالب ميزانية يتحمّل من صفحة موجودة",
+   "field": "حجز مواعيد",
+   "title": "صفحة حجز مواعيد + تذكير واتساب بسعر ثابت",
+   "problem": "أصحاب الخدمات بيشتكوا: Booksy «سرق فلوس من شغلي»، Setmore قفل الخصايص ورا «premium»، وAcuity «دفعت أكتر من 300$ في السنة ومحدش بيرد».",
+   "who": "صالونات، مدربين، عيادات صغيرة، مصورين — حجز كل يوم",
+   "money": "اشتراك شهري ثابت 5–10$ من غير عمولة على الحجز",
+   "mvp": "رابط حجز للمحل: الخدمات والمواعيد الفاضية → العميل يحجز → تذكير واتساب أو SMS قبلها بيوم + لوحة بسيطة لصاحب المحل + إيصال PDF",
+   "effort": "متوسط",
+   "fmt": "",
    "evidence": [
-    "242 تقييم سيئ: Rocket Money 97، EveryDollar 61، Goodbudget 49",
-    "بحث: «personal budget template excel free download»، «personal budget dashboard excel template»، «monthly budget vs actual template»"
+    "143 تقييم سيئ: Acuity 61، Setmore 37، Square Appointments 30، Booksy Biz 15",
+    "Acuity: «I Paid their annual subscription more than $300… haven’t received any calls back»",
+    "Setmore: «Locked behind premium»، وBooksy: «Booksy has stolen money from my business»",
+    "شغلانات: «Service Booking Website With Stripe» 250–750 يورو و502 عرض، «Appointment Booking Website Development» و239 عرض",
+    "بحث: «appointment booking app free»، «appointment booking sheet template»، «best appointment booking software for small business»"
    ],
    "links": [
     {
-     "t": "بحث: personal budget template excel free download",
-     "u": "https://www.google.com/search?q=personal+budget+template+excel+free+download"
+     "t": "بحث: appointment booking app free",
+     "u": "https://www.google.com/search?q=appointment+booking+app+free"
+    },
+    {
+     "t": "بحث: best appointment booking software for small business",
+     "u": "https://www.google.com/search?q=best+appointment+booking+software+for+small+business"
     }
    ]
   }
  ],
- "fmt": [],
- "watch": []
+ "fmt": [
+  "حاسبة مكسب سواق التوصيل بعد البنزين والمسافة (بعد ما نوصل 150 صفحة متفهرسة)",
+  "حاسبة ساعات العمل والأوفر تايم (timesheet)"
+ ],
+ "watch": [
+  "فحص العربية بالـ VIN: Plate Lookup (43 شكوى) «Was free now it’s not» و«$25 a month… is robbery»",
+  "ClassDojo بيطلب «$9.99 a month… just to add an event to my calendar» — الأهل زهقانين من الدفع",
+  "سماسرة العقارات: ShowingTime عليه 55 شكوى «every time I open the app… I have to re-login»"
+ ],
+ "next": "السبت الجاي الساعة 11 الصبح"
 }

@@ -1,97 +1,127 @@
 {
- "at": "2026-12-12T05:00:00Z",
+ "at": "2026-12-12T09:54:46.638Z",
  "from": "2026-12-06",
- "to": "2026-12-11",
- "next": "السبت 19 ديسمبر الساعة 11 الصبح",
- "based": "مبني على بحث جوجل UK + App Store UK، 28 مجال إنجليزي — 6 أيام (6 → 11 ديسمبر)",
- "summary": "UK: حسابات صاحب الشغل الواحد عليها 166 شكوى (Sage 77، QuickBooks 69، FreeAgent 20)، وقسائم المرتبات (ePayslips 68، ADP 95)، والفواتير (Invoice Simple 72). الناس عايزة حاجة بسيطة بسعر ثابت.",
+ "to": "2026-12-12",
+ "based": "مبني على بحث جوجل بريطانيا + App Store بريطانيا + شغلانات وأسئلة من كل العالم — 7 أيام (6 → 12 ديسمبر)، 28 مجال",
+ "summary": "بريطانيا غير أمريكا: أكبر شكوى من برامج حسابات صاحب الشغل الواحد (Sage وQuickBooks وFreeAgent: 166 مقابل 63 في أمريكا)، ومن تطبيقات الرياضة اللي «مجانية» وبعدين بتخصم (133)، ومن حجز الصالونات. ابدأ بحسابات الـ sole trader مع تصوير الإيصالات: ناس بتدفع كل شهر وعايزة تسيب.",
  "ideas": [
   {
    "field": "حسابات",
-   "title": "حسابات بسيطة للـ sole trader البريطاني",
-   "problem": "Sage وQuickBooks وFreeAgent عليهم 166 شكوى في UK لوحدها — معقدة وغالية لشغل شخص واحد.",
-   "who": "الفريلانسر والـ sole traders في بريطانيا",
-   "money": "اشتراك بسيط ثابت",
-   "mvp": "دخل ومصروفات + فواتير + تقدير الضريبة (Self Assessment) في Sheet واحد",
+   "title": "حسابات الـ sole trader: صوّر الإيصال وخلاص",
+   "problem": "الفريلانسر في بريطانيا بيدفع لـ Sage وQuickBooks وFreeAgent ومش مرتاح: بيخصموا بعد الإلغاء، QuickBooks «أجبرني أنقل» من نسخة Self Employed، وتصوير الإيصالات في FreeAgent «بيفضل يحمّل» فبيكتب كل مصروف بإيده.",
+   "who": "الـ sole traders والفريلانسرز في بريطانيا — مصاريف كل يوم، وحساب ضريبة كل سنة",
+   "money": "اشتراك ثابت رخيص (حوالي 3–5 جنيه في الشهر) وإلغاء بزرار واحد",
+   "mvp": "صفحة: صوّر الإيصال → يطلع المبلغ والتاريخ → اختار البند. + دخل ومصروفات + تقدير ضريبة تقريبي + Excel",
    "effort": "متوسط",
-   "fmt": "",
+   "fmt": "إيصال → Excel (فيه OCR في الموقع أصلا)",
    "evidence": [
-    "166 تقييم سيئ UK: Sage Accounting 77، QuickBooks 69، FreeAgent 20",
-    "بحث: «landlord rent statement template excel uk»، «invoice template uk»"
+    "166 تقييم سيئ في بريطانيا: Sage Accounting 77، QuickBooks 69، FreeAgent 20 — وفي أمريكا 63 بس",
+    "Sage: «Unable to cancel… on hold for 20+ mins. Told it was cancelled. Carried on charging»",
+    "QuickBooks: «I’ve been forced to move over to quickbooks online. Self employed worked well»",
+    "FreeAgent: الإيصالات «get stuck buffering endlessly… I’m forced to log and categorise every expense manually»",
+    "بحث: «best accounting software for sole trader»، «best accounting software for small business uk»؛ وسؤال: «Which accounting software to chose for an independant worker?»"
    ],
    "links": [
     {
-     "t": "بحث: sole trader accounts template excel uk",
-     "u": "https://www.google.com/search?q=sole+trader+accounts+template+excel+uk"
-    }
-   ]
-  },
-  {
-   "field": "فواتير",
-   "title": "صانع فواتير مجاني بجد (من غير اشتراك مخفي)",
-   "problem": "تطبيقات الفواتير عليها 215 شكوى: «مش مجاني»، «خصموا 29$ بدل 19.99$»، «مش قادر أسجل». والناس بتدور على «invoice template» بكل الصيغ (Excel، Word، Google Docs، UAE، UK).",
-   "who": "الفريلانسر وصاحب الشغل الواحد — كل أسبوع",
-   "money": "إعلانات + نسخة Pro بسيطة بسعر مرة واحدة",
-   "mvp": "صفحة: املا البيانات → فاتورة PDF وExcel، تتحفظ على جهازك، من غير تسجيل",
-   "effort": "سهل",
-   "fmt": "قالب فاتورة PDF/Excel — تحسين لأداة موجودة لو عندنا",
-   "evidence": [
-    "215 تقييم سيئ: Invoice Simple 75، Invoice Maker 60، Invoice2go 44 — «Its not free»، «Overcharged me for the upgrade»",
-    "بحث: «invoice template excel/word/google docs»، «invoice template uae»، «can i invoice someone without a company»",
-    "112 سؤال عن الفواتير في أسبوع"
-   ],
-   "links": [
-    {
-     "t": "بحث: invoice template free",
-     "u": "https://www.google.com/search?q=invoice+template+free"
+     "t": "بحث: best accounting software for sole trader",
+     "u": "https://www.google.com/search?q=best+accounting+software+for+sole+trader"
     },
     {
-     "t": "بحث: invoice template uae",
-     "u": "https://www.google.com/search?q=invoice+template+uae"
+     "t": "بحث: sole trader expenses spreadsheet uk",
+     "u": "https://www.google.com/search?q=sole+trader+expenses+spreadsheet+uk"
     }
    ]
   },
   {
-   "field": "مرتبات وحضور",
-   "title": "ساعة حضور وحساب ساعات للمحل الصغير",
-   "problem": "برامج المرتبات (Paychex، ADP، Paycom…) عليها 388 شكوى: كود تحقق كل مرة، بيعلّق، «مش قادر أسجّل حضور 3 أيام». والبحث: «payroll hours calculator free».",
-   "who": "محلات وشركات صغيرة 2–15 موظف",
-   "money": "اشتراك شهري صغير",
-   "mvp": " صفحة حضور بالموبايل (QR في المحل) + حساب الساعات والمرتب آخر الشهر Excel",
+   "field": "حجز مواعيد",
+   "title": "حجز صالونات التجميل + تذكير، بسعر ثابت ولغة العميل",
+   "problem": "صالونات بريطانيا بتشتكي: Setmore «مسح كل المواعيد» وبعت للعملاء إنها اتلغت، Goldie «بيقفل على طول»، وTreatwell الإيصال فيه «بسيط قوي» ومش بيغيّر اللغة.",
+   "who": "صالونات، مدربين، عيادات صغيرة، مصورين — حجز كل يوم",
+   "money": "اشتراك شهري ثابت 5–10$ من غير عمولة على الحجز",
+   "mvp": "رابط حجز للمحل: الخدمات والمواعيد الفاضية → العميل يحجز → تذكير واتساب أو SMS قبلها بيوم + لوحة بسيطة لصاحب المحل + إيصال PDF",
    "effort": "متوسط",
-   "fmt": "حاسبة ساعات العمل والمرتب — ممكن في FMT",
+   "fmt": "",
    "evidence": [
-    "388 تقييم سيئ: Auris 91، Paychex 87، ADP 66، QuickBooks Workforce 63",
-    "بحث: «payroll hours calculator free»، «payroll excel template uae»"
+    "112 تقييم سيئ في بريطانيا: Treatwell 32، Acuity 26، Goldie 25، Setmore 19، Square 10",
+    "Setmore: «Deleted all my appointments… my clients were contacted informing them»",
+    "Acuity: «Big take over by square space now instead of signing into app, I now have to sign into square space»",
+    "Treatwell: «The invoice/receipt function is too basic»، و«Can’t change language»",
+    "شغلانة: «Service Booking Website With Stripe» 250–750 يورو و502 عرض"
    ],
    "links": [
     {
-     "t": "بحث: payroll hours calculator free",
-     "u": "https://www.google.com/search?q=payroll+hours+calculator+free"
+     "t": "بحث: appointment booking app free",
+     "u": "https://www.google.com/search?q=appointment+booking+app+free"
+    },
+    {
+     "t": "بحث: best appointment booking software for small business",
+     "u": "https://www.google.com/search?q=best+appointment+booking+software+for+small+business"
     }
    ]
   },
   {
-   "field": "إيجار",
-   "title": "دفتر إيجار بسيط لصاحب الشقق الصغير",
-   "problem": "RentRedi وTurboTenant وZillow Rental Manager عليهم 160 شكوى، والبحث عن قوالب: «rent ledger»، «rent receipt»، «rent arrears letter»، «rent increase letter».",
-   "who": "صاحب شقة أو اتنين",
-   "money": "اشتراك صغير أو قوالب مدفوعة",
-   "mvp": "Google Sheet: الشقق، المستأجرين، الدفعات، المتأخرات + زرار يطلّع إيصال وجواب تذكير",
+   "field": "رياضة",
+   "title": "خطة تمارين بالوقت اللي عندك — من غير اشتراك",
+   "problem": "الناس بتنزّل تطبيق «مجاني» وبعد ما تملا البيانات تلاقيه بفلوس: «تمرين واحد ببلاش وبعدين ادفع… زهقت من الاشتراك الشهري». وفيه اللي اتخصم منه 25 جنيه من غير ما يوافق، والتمارين «ساعة و20 دقيقة للمبتدئ» ومفيش اختيار.",
+   "who": "أي حد بيتمرن في البيت أو الجيم — كل يوم أو كل أسبوع",
+   "money": "مجاني بإعلانات + برامج جاهزة تتشتري مرة واحدة (حوالي 5–10 جنيه)",
+   "mvp": "صفحة: اختار الهدف والوقت (15/30/45 دقيقة) والأدوات → خطة أسبوعية + دفتر أوزان، تتحمّل PDF وExcel",
    "effort": "سهل",
    "fmt": "",
    "evidence": [
-    "160 تقييم سيئ: RentRedi 69، TurboTenant 47، Zillow Rental Manager 44",
-    "بحث: «landlord rent payment tracker excel template»، «landlord rent receipt template»، «landlord rent arrears letter template»"
+    "133 تقييم سيئ في بريطانيا: Be Fit 51، Workout for Women 37، 30 Day Fitness 23، Gym Workout App 15",
+    "30 Day Fitness: «1 free workout then pay… Sick of every app needing monthly payments»",
+    "Be Fit: «it charged me the £25 that I didn’t want to pay»",
+    "Gym Workout App: «Beginner: 1h 20min… There’s no option to choose»",
+    "بحث: «gym workout excel template»، «fitness workout plan template»، «gym workout apps free»"
    ],
    "links": [
     {
-     "t": "بحث: landlord rent payment tracker excel template",
-     "u": "https://www.google.com/search?q=landlord+rent+payment+tracker+excel+template"
+     "t": "بحث: fitness workout plan template",
+     "u": "https://www.google.com/search?q=fitness+workout+plan+template"
+    },
+    {
+     "t": "بحث: gym workout excel template",
+     "u": "https://www.google.com/search?q=gym+workout+excel+template"
+    }
+   ]
+  },
+  {
+   "field": "سواقين التوصيل",
+   "title": "حاسبة «الطلب ده يستاهل؟» ودفتر مكسب لسواق التوصيل",
+   "problem": "الكوريير في بريطانيا بيستنى فلوسه بالأسابيع، والمشاوير متلخبطة، والتأمين غالي. ومحدش عارف صافي مكسبه بعد المصاريف ومين لسه مدينله.",
+   "who": "سواقين التوصيل اللي شغالين على تطبيق أو أكتر — كل يوم",
+   "money": "مجاني بإعلانات + نسخة 3–5$ في الشهر (تقرير أسبوعي وملف مصاريف للضرايب)",
+   "mvp": "صفحة PWA: سجّل كل مشوار (التطبيق، الفلوس، المسافة، المصاريف) → صافي المكسب في الساعة + قايمة «فلوس لسه ما وصلتش» بتاريخها",
+   "effort": "سهل",
+   "fmt": "حاسبة مكسب التوصيل بعد البنزين والمسافة",
+   "evidence": [
+    "201 تقييم سيئ في بريطانيا: InPost Driver 66، Zego Delivery 61، Beelivery Driver 46، Gopuff Driver 28",
+    "Beelivery: «I had to use my own money to cover the costs of the order; nearly a month has passed, and I haven’t received anything»",
+    "InPost: «Go to 26 smith street, drive 3 min to jones lane, drive 3 mins back to 24 smith street»",
+    "Zego (تأمين الكوريير): «Wasting Money. Worest Insurance»",
+    "سؤال: «Potential job offer where I would have to buy a car to use. How to calculate if it’s worth it?»"
+   ],
+   "links": [
+    {
+     "t": "بحث: delivery driver tracker",
+     "u": "https://www.google.com/search?q=delivery+driver+tracker"
+    },
+    {
+     "t": "بحث: best delivery driver apps to make money",
+     "u": "https://www.google.com/search?q=best+delivery+driver+apps+to+make+money"
     }
    ]
   }
  ],
- "fmt": [],
- "watch": []
+ "fmt": [
+  "إيصال → Excel: صوّر الإيصال يطلع المبلغ والتاريخ في جدول (بعد ما نوصل 150 صفحة متفهرسة)",
+  "حاسبة ساعات العمل والأوفر تايم (timesheet)"
+ ],
+ "watch": [
+  "Rover لجليسات الحيوانات: 48 شكوى «no real identity check» و«Very expensive» — مشكلة ثقة، مش أداة بسيطة",
+  "اللغات في بريطانيا: 230 شكوى (HelloTalk 63، Pingo AI 52) «why do you have to pay»",
+  "الدايت: Eatr عليه 85 شكوى «got charged £50 without any confirmation»"
+ ],
+ "next": "السبت الجاي الساعة 11 الصبح"
 }
