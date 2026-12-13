@@ -1,70 +1,136 @@
 {
- "at": "2026-12-11T18:00:00Z",
+ "at": "2026-12-13T07:15:23.332Z",
  "from": "2026-12-06",
- "to": "2026-12-11",
- "next": "الحد 13 ديسمبر الساعة 11 الصبح",
- "based": "مبني على بحث جوجل أمريكا + App Store أمريكا لـ 12 مجال FMT (6 → 11 ديسمبر)",
- "summary": "أمريكا: نفس موضوع «actually free» في QR والـ PDF، وكشوف البنك لـ Excel، وExcel «formula not working». الصفحات الأمريكي عالية الـ CPC موجودة — نحسّن عناوينها بس.",
+ "to": "2026-12-13",
+ "based": "مبني على بحث جوجل أمريكا ومتجر App Store الأمريكي لـ 12 مجال + شغلانات وأسئلة عالمية، لمدة 8 أيام",
+ "summary": "اللي مميز أمريكا: أغلب الشكاوى بتيجي منها (date calculator 77، unit converter 149، QR 137) والكلام كله عن «actually free» و«no subscription». نبدأ بحاسبة الفرق بين تاريخين وأيام العمل، لأنها مش موجودة عندنا ومطلوبة.",
  "ideas": [
   {
+   "field": "حساب التواريخ",
+   "title": "حاسبة الفرق بين تاريخين + أيام العمل",
+   "problem": "تطبيقات حساب التواريخ بقت إعلانات بس: «Had app 30 seconds 5 ads»، «all the app does is show full-page advertisements». والناس عايزة تعرف عدد الأيام بين تاريخين، أو تضيف أيام، أو تشيل الويك إند.",
+   "who": "موظفين HR ومحاسبين ومديري مشاريع (مُدد عقود، مهلة دفع، إجازات) — كل أسبوع",
+   "money": "AdSense حوالين الحاسبة، وصفحات طويلة زي «business days between dates» و«days from date to today»",
+   "mvp": "صفحة واحدة: الفرق بين تاريخين (أيام/أسابيع/شهور)، إضافة أو طرح أيام، وزرار «أيام عمل بس» مع اختيار الويك إند (سبت-أحد أو جمعة-سبت). ممكن تبقى وضع جوه صفحة hijri-converter لو قاعدة «مافيش صفحات جديدة لحد 150 صفحة مفهرسة» لسه شغالة.",
+   "effort": "سهل",
+   "fmt": "حاسبات",
+   "evidence": [
+    "77 تقييم سيء في متجر أمريكا (Date and Time Calculator 41، Time & Date 19، Date Calculator PRO 16)",
+    "«Want to quickly calculate … how many days between two dates? Well, look elsewhere»",
+    "«They DO remove the ads. BUT then you are repeatedly asked to “support” the app»",
+    "بحث أمريكا: «calculate dates without weekends in excel»، «due date calculator without lmp»"
+   ],
+   "links": [
+    {
+     "t": "بحث: days between two dates calculator",
+     "u": "https://www.google.com/search?q=days+between+two+dates+calculator"
+    },
+    {
+     "t": "بحث: business days calculator excluding weekends",
+     "u": "https://www.google.com/search?q=business+days+calculator+excluding+weekends"
+    },
+    {
+     "t": "بحث: date calculator online free",
+     "u": "https://www.google.com/search?q=date+calculator+online+free"
+    }
+   ]
+  },
+  {
+   "field": "صورة → نص",
+   "title": "تحسين: OCR — «انسخ النص مجانًا، من غير حد، والصورة ما بتطلعش من جهازك»",
+   "problem": "التطبيقات بتعمل المسح ببلاش وبعدين تطلب فلوس عشان تنسخ النص: «it makes you pay before you can copy or edit the text». وفيه اللي بيرفض يرفع ورقه على النت.",
+   "who": "طلبة وموظفين بينقلوا ملاحظات وورق مطبوع — كل أسبوع",
+   "money": "AdSense حوالين الأداة؛ ومستقبلًا ميزة pro: تحويل كذا صورة مرة واحدة لملف Word",
+   "mvp": "في صفحة ocr: زرار «Copy» كبير وزرار «Download .docx»، رفع كذا صورة مرة واحدة (batch)، وسطر واضح: «Unlimited · no sign up · runs in your browser».",
+   "effort": "سهل",
+   "fmt": "صور / OCR — تحسين أداة موجودة",
+   "evidence": [
+    "88 تقييم سيء في متجر أمريكا (Text Capture 50، AI Scanner 27، Fast Image To Text 7)",
+    "«only allowing 4 free scans per day unless you watch ads… that’s not really free!»",
+    "«Why need online?… I don’t want to expose my info to public!!!»",
+    "بحث: «image to text ai free unlimited»، «image to text batch converter»، «image to text handwriting converter»"
+   ],
+   "links": [
+    {
+     "t": "بحث: image to text free unlimited",
+     "u": "https://www.google.com/search?q=image+to+text+free+unlimited"
+    },
+    {
+     "t": "بحث: image to text batch converter",
+     "u": "https://www.google.com/search?q=image+to+text+batch+converter"
+    },
+    {
+     "t": "صفحتنا: OCR",
+     "u": "https://filemanagertoolkit.com/ocr.html"
+    }
+   ]
+  },
+  {
    "field": "QR",
-   "title": "QR مجاني «بجد» — من غير انتهاء ولا اشتراك",
-   "problem": "الناس اتلسعت من مواقع QR اللي بتوقف الكود بعد شهر: «no expiration»، «actually free»، «lifetime free»، «without subscription».",
-   "who": "محلات ومطاعم وأصحاب بيزنس صغير",
-   "money": "179 شغلانة QR الأسبوع ده",
-   "mvp": "عنوان صفحة QR عندنا: «Free QR code generator — static, never expires, no sign-up» + خيار «من Excel كتير مرة واحدة»",
-   "effort": "صغير",
-   "fmt": "نحسّن أداة موجودة — مافيش صفحات جديدة لحد 150 صفحة مفهرسة",
+   "title": "تحسين: QR — «no subscription · never expires · transparent PNG/PDF»",
+   "problem": "الأمريكان بيدوروا على QR «actually free» و«no subscription»، والتطبيقات بتاخد $8.99 في الأسبوع أو بتقلب الكود المجاني لإعلانات بعد شوية.",
+   "who": "أصحاب محلات ومطاعم وفعاليات — كل ما يطبعوا منيو أو فلاير",
+   "money": "AdSense حوالين الأداة؛ زيارات من «qr code generator no sign up free»",
+   "mvp": "في صفحة qr-code: تنزيل PNG بخلفية شفافة وPDF وSVG، وسطر في العنوان: «Static QR — never expires, no subscription, no sign up».",
+   "effort": "سهل",
+   "fmt": "أدوات — تحسين أداة موجودة",
    "evidence": [
-    "بحث: «qr code generator free no expiration»، «qr code generator that is actually free»، «qr code generator without subscription»",
-    "بحث: «qr code generator bulk free»، «qr code generator excel template free download»"
+    "137 تقييم سيء (QRHyper 79، MQRG 35، QR Pro 20)",
+    "«$8.99 a WEEK? to have a qrcode?»",
+    "الجديد عن الأسبوع اللي فات — بحث: «qr code generator transparent background free»، «qr code generator pdf free»، «qr code generator multiple links free»",
+    "بحث: «qr code generator that is actually free»، «qr code generator without subscription»"
    ],
    "links": [
     {
-     "t": "بحث: qr code generator free no expiration",
-     "u": "https://www.google.com/search?q=qr+code+generator+free+no+expiration"
+     "t": "بحث: qr code generator actually free",
+     "u": "https://www.google.com/search?q=qr+code+generator+actually+free"
+    },
+    {
+     "t": "بحث: qr code generator transparent background free",
+     "u": "https://www.google.com/search?q=qr+code+generator+transparent+background+free"
+    },
+    {
+     "t": "صفحتنا: QR",
+     "u": "https://filemanagertoolkit.com/qr-code.html"
     }
    ]
   },
   {
-   "field": "PDF → Excel",
-   "title": "كشف حساب البنك PDF → Excel",
-   "problem": "«pdf to excel bank statement converter» بقى من أعلى الاقتراحات، و«without changing format» و«500 pages».",
-   "who": "محاسبين وأصحاب شركات صغيرة",
-   "money": "أعلى CPC في المجموعة (بنوك/محاسبة)",
-   "mvp": "وضع «Bank statement» في أداة PDF→Excel: يتعرّف على أعمدة التاريخ/الوصف/مدين/دائن ويطلّع جدول نضيف — (نتكلم قبل ما نبني)",
-   "effort": "متوسط",
-   "fmt": "نحسّن أداة موجودة — مافيش صفحات جديدة لحد 150 صفحة مفهرسة",
+   "field": "تحويل الوحدات",
+   "title": "تحسين: محوّل الوحدات — «كل الوحدات مجانًا، من غير إعلانات»",
+   "problem": "تطبيقات تحويل الوحدات قفلت نص الأقسام ورا اشتراك. واحد كتب: «half the categories are behind a paywall»، وتاني دفع 39.95 واتخصم منه 67.95.",
+   "who": "طبخ، رياضة، بناء، طلبة — حاجة بتتعمل كل يوم تقريبًا",
+   "money": "زيارات كتير من بحث «unit converter …» → إعلانات AdSense حوالين الأداة (مش جواها)",
+   "mvp": "نضيف لصفحة unit-converter: pace (min/mile ↔ min/km) للعدّائين، torque، وmm ↔ inches كسور (1/16). ونكتب في العنوان «All units free · no ads inside».",
+   "effort": "سهل",
+   "fmt": "حاسبات — تحسين أداة موجودة",
    "evidence": [
-    "بحث: «pdf to excel bank statement converter free»، «…online free»",
-    "بحث UK: «pdf to excel converter online free without changing format»، «free converter online 500 pages»"
+    "149 تقييم سيء في متجر أمريكا (Pro Units 54، Best Unit 52، Convert all 43)",
+    "«This app lacks pace (minute per mile/km) conversions that runners use. Also, 90% of the app doesn’t work without upgrading»",
+    "«Forcing ads now… no ads for $4 a month, or $25 a year»",
+    "بحث أمريكا: «unit converter mm to inches»، «unit converter for torque»، «unit converter for windows»"
    ],
    "links": [
     {
-     "t": "بحث: pdf to excel bank statement converter free",
-     "u": "https://www.google.com/search?q=pdf+to+excel+bank+statement+converter+free"
-    }
-   ]
-  },
-  {
-   "field": "Excel",
-   "title": "«Excel formula not working» + المبلغ بالكلام",
-   "problem": "«excel formula not working returns 0 / just showing formula / unless I double click» — مشكلة الأرقام المخزنة كنص. و«number to words» لسه مطلوب.",
-   "who": "موظفين حسابات",
-   "money": "—",
-   "mvp": "في أداة Excel عندنا: الصق العمود → نقولك «دي أرقام مخزنة كنص» ونطلّع المعادلة الصح؛ وتفقيط بالعربي والإنجليزي",
-   "effort": "متوسط",
-   "fmt": "نحسّن أداة موجودة — مافيش صفحات جديدة لحد 150 صفحة مفهرسة",
-   "evidence": [
-    "بحث: «excel formula not working returns 0»، «excel formula not working just showing formula»، «…unless i double click in each box»",
-    "بحث: «excel formula to convert number to words»، «how to excel formula amount in words»"
-   ],
-   "links": [
+     "t": "بحث: unit converter free no ads",
+     "u": "https://www.google.com/search?q=unit+converter+free+no+ads"
+    },
     {
-     "t": "بحث: excel formula not working returns 0",
-     "u": "https://www.google.com/search?q=excel+formula+not+working+returns+0"
+     "t": "بحث: pace converter min per mile to min per km",
+     "u": "https://www.google.com/search?q=pace+converter+min+per+mile+to+min+per+km"
+    },
+    {
+     "t": "صفحتنا: unit converter",
+     "u": "https://filemanagertoolkit.com/unit-converter.html"
     }
    ]
   }
- ]
+ ],
+ "fmt": [],
+ "watch": [
+  "Calculate84: «pay to zoom out of my graph» + بحث «is there a free online graphing calculator» و«ti 84 calculator online» — لو زاد نفكر في آلة رسم بياني",
+  "merge pdf في أمريكا: «merge pdf subscription cancel»، «can i merge pdfs without adobe» — عنوان صفحة merge يقول «without Adobe»",
+  "pdf to excel: «pdf to excel converter free no sign up»، «without email» — لسه محتاج موافقة أشرف قبل أي بناء"
+ ],
+ "next": "الحد الجاي الساعة 11 الصبح"
 }

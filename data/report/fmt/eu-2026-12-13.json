@@ -1,0 +1,131 @@
+{
+ "at": "2026-12-13T07:15:23.332Z",
+ "from": "2026-12-06",
+ "to": "2026-12-13",
+ "based": "مبني على بحث جوجل UK ومتجر App Store البريطاني لـ 12 مجال + شغلانات وأسئلة عالمية، لمدة 8 أيام",
+ "summary": "اللي مميز UK: وحدات بريطانية (stones، cups → grams) مقفولة أو غلط في التطبيقات، و70 شكوى على Word → PDF، واشتراكات «£6–£7.99 في الأسبوع» حتى على الآلة الحاسبة. نبدأ بمحوّل الوحدات: سهل وبيحل شكوى واضحة.",
+ "ideas": [
+  {
+   "field": "تحويل الوحدات",
+   "title": "تحسين: محوّل الوحدات — «كل الوحدات مجانًا، من غير إعلانات»",
+   "problem": "في UK الناس عايزة stones ↔ kg وcups ↔ grams، والتطبيقات قافلاها ورا الاشتراك. وواحد اشتكى إن التطبيق بيقول 1 stone = 13.9 pounds بدل 14.",
+   "who": "طبخ، رياضة، بناء، طلبة — حاجة بتتعمل كل يوم تقريبًا",
+   "money": "زيارات كتير من بحث «unit converter …» → إعلانات AdSense حوالين الأداة (مش جواها)",
+   "mvp": "نضيف لصفحة unit-converter: stones/pounds، cups → grams (حسب المادة: دقيق، سكر، رز)، ونكتب في العنوان «All units free · no ads inside · works offline». أسبوع واحد.",
+   "effort": "سهل",
+   "fmt": "حاسبات — تحسين أداة موجودة",
+   "evidence": [
+    "128 تقييم سيء في متجر UK (Pro Units App 42، Units - Pro 39، Unit Converter & Calculator 26، Best Unit 21)",
+    "«weight stones to kg converter and American cup measures to grams. Not unlocked!»",
+    "«Useless in UK. It gives 1 stone as 13.9 pounds instead of 14»",
+    "بحث UK: «unit converter horsepower to kw»، «best unit converter app reddit»"
+   ],
+   "links": [
+    {
+     "t": "بحث: stones to kg converter",
+     "u": "https://www.google.com/search?q=stones+to+kg+converter"
+    },
+    {
+     "t": "بحث: cups to grams converter",
+     "u": "https://www.google.com/search?q=cups+to+grams+converter"
+    },
+    {
+     "t": "صفحتنا: unit converter",
+     "u": "https://filemanagertoolkit.com/unit-converter.html"
+    }
+   ]
+  },
+  {
+   "field": "Word → PDF",
+   "title": "Word → PDF في المتصفح، من غير ما الشكل يتغير",
+   "problem": "تطبيقات «Word to PDF» بتقول free وبعدين تطلب اشتراك قبل أول تحويل: «Subscription says try it for 3 days THEN pay 9.99/weekly». والناس بتدور على «without changing anything» و«without watermark».",
+   "who": "طلبة وموظفين بيبعتوا CV وتقارير — كل أسبوع",
+   "money": "زيارات ضخمة من «convert word to pdf free» → AdSense حوالين الأداة",
+   "mvp": "صفحة word-to-pdf: ترفع .docx وتنزل PDF من جوه المتصفح (من غير رفع)، مع اختيار «أصغر من 200KB». النسخة الأولى للنصوص والجداول والصور البسيطة، ونقول بصراحة إن الملفات المعقدة ممكن تختلف.",
+   "effort": "صعب",
+   "fmt": "PDF",
+   "evidence": [
+    "70 تقييم سيء في متجر UK (PDF Converter - Word to PDF 61 لوحده)",
+    "«Doesn’t even allow one free scan»",
+    "«All this alleged app does is show an advert for another app»",
+    "بحث UK: «convert word to pdf in one page»، «convert word to pdf large file online free»، «convert word to pdf landscape»"
+   ],
+   "links": [
+    {
+     "t": "بحث: convert word to pdf free no sign up",
+     "u": "https://www.google.com/search?q=convert+word+to+pdf+free+no+sign+up"
+    },
+    {
+     "t": "بحث: convert word to pdf without changing anything",
+     "u": "https://www.google.com/search?q=convert+word+to+pdf+without+changing+anything"
+    },
+    {
+     "t": "بحث: convert word to pdf below 200kb",
+     "u": "https://www.google.com/search?q=convert+word+to+pdf+below+200kb"
+    }
+   ]
+  },
+  {
+   "field": "أدوات PDF",
+   "title": "تحسين: Merge/Compress — «من غير حد ملفات، من غير اشتراك»",
+   "problem": "في UK الناس اتفاجئت إن iLovePDF بقى بفلوس بعد كام استخدام: «used it 3 times only»، «I could merge PDF’s together without spending £50 a year!».",
+   "who": "طلبة وموظفين بيدمجوا ويضغطوا PDF كل أسبوع",
+   "money": "AdSense حوالين الأدوات؛ زيارات من «merge pdf free unlimited»",
+   "mvp": "نجرّب دمج ملف أكبر من 100MB ونكتب الرقم الحقيقي في عنوان صفحتي merge وcompress: «No limits · no account · files stay on your device».",
+   "effort": "سهل",
+   "fmt": "PDF — تحسين أداة موجودة",
+   "evidence": [
+    "22 تقييم سيء لـ iLovePDF في UK: «Unspecified limits… It says FREE on the app which it is not»",
+    "«2 free imported pdf compressions, then paid upgrade required»",
+    "بحث UK: «merge pdf more than 100mb free»، «merge pdf files online free no limit»، «merge pdf cancel subscription»",
+    "الجديد: «best pdf merge website»، «pdf editor tool offline»"
+   ],
+   "links": [
+    {
+     "t": "بحث: merge pdf more than 100mb free",
+     "u": "https://www.google.com/search?q=merge+pdf+more+than+100mb+free"
+    },
+    {
+     "t": "صفحتنا: merge",
+     "u": "https://filemanagertoolkit.com/merge.html"
+    },
+    {
+     "t": "صفحتنا: compress",
+     "u": "https://filemanagertoolkit.com/compress.html"
+    }
+   ]
+  },
+  {
+   "field": "PDF → Excel",
+   "title": "PDF → Excel «من غير ما التنسيق يبوظ» (محتاج موافقة)",
+   "problem": "في UK بيدوروا على «without changing format» و«500 pages» و«free unlimited»، والتطبيقات بتقفل بعد صفحة أو اتنين: «it won’t do anything without upgrading, and then doesn’t work».",
+   "who": "محاسبين وموظفين بيطلّعوا جداول من تقارير PDF — كل أسبوع",
+   "money": "كلمات محاسبة عالية السعر في AdSense؛ ممكن ميزة pro للملفات الكبيرة",
+   "mvp": "أداة PDF → Excel للجداول النصية (مش الممسوحة) جوه المتصفح، صفحة أو أكتر في شيت واحد. لازم موافقة أشرف قبل ما نبني.",
+   "effort": "متوسط",
+   "fmt": "PDF / Excel",
+   "evidence": [
+    "بحث UK: «pdf to excel converter online free without changing format»، «pdf to excel free converter online 500 pages»، «pdf to excel free unlimited»",
+    "تقييم UK: «I paid to upgrade and it doesn’t work»",
+    "أسئلة: «Show HN: Bank statement PDF to Excel, checked against its own balances»"
+   ],
+   "links": [
+    {
+     "t": "بحث: pdf to excel converter online free without changing format",
+     "u": "https://www.google.com/search?q=pdf+to+excel+converter+online+free+without+changing+format"
+    },
+    {
+     "t": "بحث: pdf to excel free unlimited",
+     "u": "https://www.google.com/search?q=pdf+to+excel+free+unlimited"
+    }
+   ]
+  }
+ ],
+ "fmt": [],
+ "watch": [
+  "الآلة الحاسبة: 119 شكوى UK (Calculator Air 46) عن «£7.99 per week» — نشوف لو بحث «online calculator uk free» بيكبر",
+  "Adobe Express: 38 شكوى UK — «free template» UK عايزين «free templates for ppt» و«free template job vacancy»",
+  "ocr في UK أقل (28 شكوى) بس نفس الكلام: «Can’t even copy the text without premium»"
+ ],
+ "next": "الحد الجاي الساعة 11 الصبح"
+}
