@@ -1,0 +1,138 @@
+{
+ "at": "2026-12-20T14:49:31.035Z",
+ "from": "2026-12-13",
+ "to": "2026-12-18",
+ "based": "مبني على بحث جوجل (عالمي + أمريكا + UK + عربي) لـ 12 مجال إنجليزي و8 عربي، وشغلانات Freelancer/مستقل، وتقييمات 1–2 نجمة في App Store — 5 أيام بيانات (13 → 18 ديسمبر، يوم 15 ناقص)",
+ "summary": "الجديد الأسبوع ده هو «بالجملة»: ضغط صور كتير مرة واحدة، وصور كتير لنص. وكمان لقينا إن صفحة OCR عندنا بتقبل PDF بس، يعني اللي بيدور على «image to text» مش هيعرف يستخدمها. نبدأ بيها: تعديل صغير على صفحة موجودة.",
+ "ideas": [
+  {
+   "field": "صورة → نص",
+   "title": "تحسين: OCR يقبل صور (JPG/PNG)، مش PDF بس",
+   "problem": "الناس بتدور على «image to text»، وصفحة OCR عندنا بتقبل PDF بس. والتطبيقات بتصوّر ببلاش وبعدين تطلب فلوس عشان تنسخ النص.",
+   "who": "طلبة وموظفين بينقلوا ورق مطبوع — كل أسبوع",
+   "money": "AdSense حوالين الأداة؛ ومستقبلًا ممكن ميزة pro للكميات الكبيرة",
+   "mvp": "في نفس صفحة ocr: نقبل JPG/PNG وكذا صورة مرة واحدة، ونعرض النص مع زرار «Copy» و«Download Word». ونضيف «Image to Text» للعنوان. خط اليد: نقول بصراحة إنه ضعيف.",
+   "effort": "سهل",
+   "fmt": "OCR — تحسين أداة موجودة",
+   "evidence": [
+    "88 تقييم سيء في متجر أمريكا + 29 في UK على تطبيقات صورة → نص",
+    "«it makes you pay before you can copy or edit the text»",
+    "«Constant video ads interrupting your scanning»",
+    "بحث: «image to text no limit free»، «image to text bulk free»، «image to text without login»",
+    "الجديد: راجعنا صفحة ocr عندنا — بتقبل PDF بس"
+   ],
+   "links": [
+    {
+     "t": "بحث: image to text free no limit",
+     "u": "https://www.google.com/search?q=image+to+text+no+limit+free"
+    },
+    {
+     "t": "بحث: image to text batch converter",
+     "u": "https://www.google.com/search?q=image+to+text+batch+converter"
+    },
+    {
+     "t": "صفحتنا: OCR",
+     "u": "https://filemanagertoolkit.com/ocr.html"
+    }
+   ]
+  },
+  {
+   "field": "ضغط الصور",
+   "title": "ضغط صور كتير مرة واحدة لحجم معيّن (100KB مثلًا)",
+   "problem": "ناس عندها عشرات أو مئات الصور ومحتاجة كل صورة تحت حجم معيّن. التطبيقات بتشتغل صورة صورة، أو بتطلّع أحجام مختلفة.",
+   "who": "أصحاب مواقع ومتاجر وموظفين بيرفعوا صور على استمارات — كل أسبوع",
+   "money": "زيارات من «compress image …» → إعلانات AdSense حوالين الأداة (مش جواها)",
+   "mvp": "صفحة compress-image: ترمي فولدر صور، تكتب الحجم المطلوب (50/100/200/500KB)، والأداة تظبط كل صورة لوحدها وتنزلهم ZIP. JPG يفضل JPG. كله في المتصفح. لو قاعدة «مافيش صفحات جديدة لحد 150 صفحة مفهرسة» لسه شغالة، تستنى دورها.",
+   "effort": "سهل",
+   "fmt": "صور",
+   "evidence": [
+    "الجديد: شغلانة مدفوعة «Batch Image Resizing Python Script» بـ 30–35 دولار، عليها 250 عرض",
+    "الجديد — تقييم UK: واحد اشترى التطبيق عشان 200 صورة لـ 100KB ولقى إنه لازم يعملهم واحدة واحدة",
+    "تقييم: «Compress a jpeg and end up with an HEIC file»",
+    "بحث: «compress image below 200kb»، «compress image no limit»، «compress image size without losing quality»",
+    "عربي: «ضغط الصور إلى 100 كيلو بايت مجانًا»"
+   ],
+   "links": [
+    {
+     "t": "الشغلانة على Freelancer",
+     "u": "https://www.freelancer.com/projects/image-processing/Batch-Image-Resizing-Python-Script"
+    },
+    {
+     "t": "التطبيق اللي عليه الشكوى (UK)",
+     "u": "https://apps.apple.com/gb/app/compress-photos-mb-to-kb/id6756703738?uo=4"
+    },
+    {
+     "t": "منافس: SwiftShrink",
+     "u": "https://news.ycombinator.com/item?id=48760161"
+    }
+   ]
+  },
+  {
+   "field": "أرقام → كلام",
+   "title": "المبلغ بالحروف (رقم → كلمات) عربي وإنجليزي",
+   "problem": "ناس بتدور إزاي تكتب المبلغ بالحروف في Excel: «how to excel formula amount in words». والمعادلات بتطلع معقدة.",
+   "who": "محاسبين وموظفين بيكتبوا شيكات وفواتير وعقود — كل أسبوع",
+   "money": "AdSense حوالين الأداة؛ كلمات محاسبة وفواتير",
+   "mvp": "الكود موجود عندنا جوه صانع الفواتير (total in words / tafqeet). نطلّعه في صفحة لوحده: تكتب الرقم وتختار العملة واللغة وتنسخ، وممكن تلزق عمود كامل من Excel. لو قاعدة «مافيش صفحات جديدة لحد 150 صفحة مفهرسة» لسه شغالة، تستنى دورها.",
+   "effort": "سهل",
+   "fmt": "Excel / حاسبات",
+   "evidence": [
+    "بحث: «excel formula to convert number to words»، «excel formula for converting number to words»",
+    "بحث: «how to excel formula amount in words»، وطلع كمان في أمريكا وUK",
+    "سؤال على Hacker News: «How do you deal with large, hard-to-read Excel formulas?»",
+    "ملاحظة: الدليل هنا بحث بس، مافيش شكاوى أو شغلانات مدفوعة — بس الشغل قليل لأن الكود جاهز"
+   ],
+   "links": [
+    {
+     "t": "بحث: number to words",
+     "u": "https://www.google.com/search?q=excel+formula+to+convert+number+to+words"
+    },
+    {
+     "t": "بحث: amount in words",
+     "u": "https://www.google.com/search?q=amount+in+words+converter"
+    },
+    {
+     "t": "صفحتنا: صانع الفواتير",
+     "u": "https://filemanagertoolkit.com/invoice-generator.html"
+    }
+   ]
+  },
+  {
+   "field": "كشف حساب بنك",
+   "title": "كشف حساب البنك PDF → Excel (محتاج موافقة)",
+   "problem": "الناس عايزة تحوّل كشف حساب البنك من PDF لجدول Excel سليم. التطبيقات بتحوّل صفحة أو اتنين بس وبتلخبط الأعمدة.",
+   "who": "محاسبين وأصحاب شغل صغير — كل شهر",
+   "money": "كلمات محاسبة غالبًا أغلى في AdSense؛ وممكن ميزة pro لملفات كتير",
+   "mvp": "لازم موافقة أشرف قبل البناء. النسخة الأولى: PDF نصي (مش ممسوح) → أعمدة تاريخ/وصف/مبلغ/رصيد، مع مراجعة إن الرصيد مظبوط. ممكن نبني على استيراد كشف الحساب الموجود في Money Planner.",
+   "effort": "متوسط",
+   "fmt": "PDF / Excel",
+   "evidence": [
+    "بحث: «pdf to excel bank statement converter free»، «… online free»",
+    "3 منتجات جديدة على Hacker News لنفس الفكرة، منهم «Bank statement PDF to Excel, checked against its own balances»",
+    "تقييم: «It only converts 1-2 pages with the free version» والأعمدة طلعت في مكان غلط",
+    "بحث: «pdf to excel converter free online without email»"
+   ],
+   "links": [
+    {
+     "t": "بحث: bank statement converter free",
+     "u": "https://www.google.com/search?q=pdf+to+excel+bank+statement+converter+free"
+    },
+    {
+     "t": "منافس على Hacker News",
+     "u": "https://news.ycombinator.com/item?id=48860322"
+    },
+    {
+     "t": "صفحتنا: Money Planner",
+     "u": "https://filemanagertoolkit.com/money-planner.html"
+    }
+   ]
+  }
+ ],
+ "fmt": [],
+ "watch": [
+  "أفكار الأسبوع اللي فات لسه قوية ولسه ماتعملتش: محوّل الوحدات (150 شكوى) وحاسبة الفرق بين تاريخين (55)",
+  "صفحة qr-code: «free no expiration» موجودة في العنوان خلاص؛ نضيف «no subscription» — لسه 136 شكوى على اشتراكات QR",
+  "«free template calendar 2027» ظهر في البحث — نشوف لو بيكبر مع بداية السنة"
+ ],
+ "next": "الحد الجاي الساعة 11 الصبح"
+}

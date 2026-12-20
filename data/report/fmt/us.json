@@ -1,59 +1,30 @@
 {
- "at": "2026-12-13T07:15:23.332Z",
- "from": "2026-12-06",
- "to": "2026-12-13",
- "based": "مبني على بحث جوجل أمريكا ومتجر App Store الأمريكي لـ 12 مجال + شغلانات وأسئلة عالمية، لمدة 8 أيام",
- "summary": "اللي مميز أمريكا: أغلب الشكاوى بتيجي منها (date calculator 77، unit converter 149، QR 137) والكلام كله عن «actually free» و«no subscription». نبدأ بحاسبة الفرق بين تاريخين وأيام العمل، لأنها مش موجودة عندنا ومطلوبة.",
+ "at": "2026-12-20T14:49:31.035Z",
+ "from": "2026-12-13",
+ "to": "2026-12-18",
+ "based": "مبني على بحث جوجل أمريكا ومتجر App Store الأمريكي لـ 12 مجال + شغلانات وأسئلة عالمية — 5 أيام بيانات (13 → 18 ديسمبر، يوم 15 ناقص)",
+ "summary": "اللي مميز أمريكا الأسبوع ده: ملصقات العناوين. بحث عن قالب «address labels avery 5160»، وشغلانة مدفوعة بـ 250–750 دولار لنفس الحاجة. بس أول خطوة الأسهل: نخلّي OCR يقبل صور، لأن 88 شكوى أمريكية بتتكلم عن الموضوع ده.",
  "ideas": [
   {
-   "field": "حساب التواريخ",
-   "title": "حاسبة الفرق بين تاريخين + أيام العمل",
-   "problem": "تطبيقات حساب التواريخ بقت إعلانات بس: «Had app 30 seconds 5 ads»، «all the app does is show full-page advertisements». والناس عايزة تعرف عدد الأيام بين تاريخين، أو تضيف أيام، أو تشيل الويك إند.",
-   "who": "موظفين HR ومحاسبين ومديري مشاريع (مُدد عقود، مهلة دفع، إجازات) — كل أسبوع",
-   "money": "AdSense حوالين الحاسبة، وصفحات طويلة زي «business days between dates» و«days from date to today»",
-   "mvp": "صفحة واحدة: الفرق بين تاريخين (أيام/أسابيع/شهور)، إضافة أو طرح أيام، وزرار «أيام عمل بس» مع اختيار الويك إند (سبت-أحد أو جمعة-سبت). ممكن تبقى وضع جوه صفحة hijri-converter لو قاعدة «مافيش صفحات جديدة لحد 150 صفحة مفهرسة» لسه شغالة.",
-   "effort": "سهل",
-   "fmt": "حاسبات",
-   "evidence": [
-    "77 تقييم سيء في متجر أمريكا (Date and Time Calculator 41، Time & Date 19، Date Calculator PRO 16)",
-    "«Want to quickly calculate … how many days between two dates? Well, look elsewhere»",
-    "«They DO remove the ads. BUT then you are repeatedly asked to “support” the app»",
-    "بحث أمريكا: «calculate dates without weekends in excel»، «due date calculator without lmp»"
-   ],
-   "links": [
-    {
-     "t": "بحث: days between two dates calculator",
-     "u": "https://www.google.com/search?q=days+between+two+dates+calculator"
-    },
-    {
-     "t": "بحث: business days calculator excluding weekends",
-     "u": "https://www.google.com/search?q=business+days+calculator+excluding+weekends"
-    },
-    {
-     "t": "بحث: date calculator online free",
-     "u": "https://www.google.com/search?q=date+calculator+online+free"
-    }
-   ]
-  },
-  {
    "field": "صورة → نص",
-   "title": "تحسين: OCR — «انسخ النص مجانًا، من غير حد، والصورة ما بتطلعش من جهازك»",
-   "problem": "التطبيقات بتعمل المسح ببلاش وبعدين تطلب فلوس عشان تنسخ النص: «it makes you pay before you can copy or edit the text». وفيه اللي بيرفض يرفع ورقه على النت.",
-   "who": "طلبة وموظفين بينقلوا ملاحظات وورق مطبوع — كل أسبوع",
-   "money": "AdSense حوالين الأداة؛ ومستقبلًا ميزة pro: تحويل كذا صورة مرة واحدة لملف Word",
-   "mvp": "في صفحة ocr: زرار «Copy» كبير وزرار «Download .docx»، رفع كذا صورة مرة واحدة (batch)، وسطر واضح: «Unlimited · no sign up · runs in your browser».",
+   "title": "تحسين: OCR يقبل صور (JPG/PNG)، مش PDF بس",
+   "problem": "الناس بتدور على «image to text»، وصفحة OCR عندنا بتقبل PDF بس. والتطبيقات بتصوّر ببلاش وبعدين تطلب فلوس عشان تنسخ النص.",
+   "who": "طلبة وموظفين بينقلوا ورق مطبوع — كل أسبوع",
+   "money": "AdSense حوالين الأداة؛ ومستقبلًا ممكن ميزة pro للكميات الكبيرة",
+   "mvp": "في نفس صفحة ocr: نقبل JPG/PNG وكذا صورة مرة واحدة، ونعرض النص مع زرار «Copy» و«Download Word». ونضيف «Image to Text» للعنوان. خط اليد: نقول بصراحة إنه ضعيف.",
    "effort": "سهل",
-   "fmt": "صور / OCR — تحسين أداة موجودة",
+   "fmt": "OCR — تحسين أداة موجودة",
    "evidence": [
-    "88 تقييم سيء في متجر أمريكا (Text Capture 50، AI Scanner 27، Fast Image To Text 7)",
-    "«only allowing 4 free scans per day unless you watch ads… that’s not really free!»",
-    "«Why need online?… I don’t want to expose my info to public!!!»",
-    "بحث: «image to text ai free unlimited»، «image to text batch converter»، «image to text handwriting converter»"
+    "88 تقييم سيء في متجر أمريكا (Text Capture 50، AI Scanner 27، Fast Image To Text 7، Scan & Convert 4)",
+    "«You cannot copy, edit, or do anything else with what you have scanned»",
+    "تقييم: ملف docx اللي بيطلع مابيفتحش في Word",
+    "بحث أمريكا: «image to text extractor free»، «image to text snipping tool»، «image to text free reddit»",
+    "الجديد: راجعنا صفحة ocr عندنا — بتقبل PDF بس"
    ],
    "links": [
     {
-     "t": "بحث: image to text free unlimited",
-     "u": "https://www.google.com/search?q=image+to+text+free+unlimited"
+     "t": "بحث: image to text free no limit",
+     "u": "https://www.google.com/search?q=image+to+text+no+limit+free"
     },
     {
      "t": "بحث: image to text batch converter",
@@ -66,58 +37,88 @@
    ]
   },
   {
-   "field": "QR",
-   "title": "تحسين: QR — «no subscription · never expires · transparent PNG/PDF»",
-   "problem": "الأمريكان بيدوروا على QR «actually free» و«no subscription»، والتطبيقات بتاخد $8.99 في الأسبوع أو بتقلب الكود المجاني لإعلانات بعد شوية.",
-   "who": "أصحاب محلات ومطاعم وفعاليات — كل ما يطبعوا منيو أو فلاير",
-   "money": "AdSense حوالين الأداة؛ زيارات من «qr code generator no sign up free»",
-   "mvp": "في صفحة qr-code: تنزيل PNG بخلفية شفافة وPDF وSVG، وسطر في العنوان: «Static QR — never expires, no subscription, no sign up».",
+   "field": "ملصقات عناوين",
+   "title": "ملصقات عناوين من Excel (مقاس Avery 5160)",
+   "problem": "عندك قايمة أسماء وعناوين في Excel وعايز تطبعها على ورق ملصقات جاهز. الطريقة المعروفة (mail merge) متعبة، لدرجة إن فيه اللي بيدفع لحد يعملها.",
+   "who": "مكاتب ومتاجر وجمعيات بتبعت بريد — كل شهر، وأكتر في المواسم",
+   "money": "AdSense حوالين الأداة، والجمهور أمريكي",
+   "mvp": "ترفع Excel أو CSV، تختار الأعمدة، وتنزل PDF جاهز للطباعة على مقاس 5160 (30 ملصق في الورقة)، مع زرار تجربة على ورقة عادية. مقاس واحد في الأول. لو قاعدة «مافيش صفحات جديدة لحد 150 صفحة مفهرسة» لسه شغالة، تستنى دورها.",
    "effort": "سهل",
-   "fmt": "أدوات — تحسين أداة موجودة",
+   "fmt": "Excel / PDF",
    "evidence": [
-    "137 تقييم سيء (QRHyper 79، MQRG 35، QR Pro 20)",
-    "«$8.99 a WEEK? to have a qrcode?»",
-    "الجديد عن الأسبوع اللي فات — بحث: «qr code generator transparent background free»، «qr code generator pdf free»، «qr code generator multiple links free»",
-    "بحث: «qr code generator that is actually free»، «qr code generator without subscription»"
+    "شغلانة مدفوعة: «Mail Merge for Address Labels … using Avery standard sheet labels» بـ 250–750 دولار، عليها 139 عرض",
+    "بحث أمريكا بس: «free template for address labels avery 5160»",
+    "بحث: «free template avery 5160» طلع في كل المناطق",
+    "ملاحظة: شغلانة واحدة لحد دلوقتي، فنعملها صغيرة ونقيس"
    ],
    "links": [
     {
-     "t": "بحث: qr code generator actually free",
-     "u": "https://www.google.com/search?q=qr+code+generator+actually+free"
+     "t": "الشغلانة على Freelancer",
+     "u": "https://www.freelancer.com/projects/automation/Mail-Merge-for-Address-Labels"
     },
     {
-     "t": "بحث: qr code generator transparent background free",
-     "u": "https://www.google.com/search?q=qr+code+generator+transparent+background+free"
+     "t": "بحث: address labels avery 5160",
+     "u": "https://www.google.com/search?q=free+template+for+address+labels+avery+5160"
     },
     {
-     "t": "صفحتنا: QR",
-     "u": "https://filemanagertoolkit.com/qr-code.html"
+     "t": "بحث: labels from excel",
+     "u": "https://www.google.com/search?q=print+address+labels+from+excel+free"
+    }
+   ]
+  },
+  {
+   "field": "حساب التواريخ",
+   "title": "حاسبة الفرق بين تاريخين + أيام العمل",
+   "problem": "نفس شكوى الأسبوع اللي فات: التطبيقات بقت إعلانات. «Not an App, a Billboard». ولسه مش موجودة عندنا.",
+   "who": "موظفين HR ومحاسبين ومديري مشاريع (عقود، مهلة دفع، إجازات) — كل أسبوع",
+   "money": "AdSense حوالين الحاسبة",
+   "mvp": "الفرق بالأيام والأسابيع والشهور، إضافة أو طرح أيام، وزرار «business days only». ممكن تبدأ كتبويب جوه hijri-converter من غير صفحة جديدة.",
+   "effort": "سهل",
+   "fmt": "حاسبات",
+   "evidence": [
+    "76 تقييم سيء في متجر أمريكا (كانوا 77 الأسبوع اللي فات — الشكوى ثابتة)، مقابل 11 بس في UK",
+    "«Following upgrade, all the app does is show full-page advertisements»",
+    "«They DO remove the adds. BUT then you are repeatedly asked to “support” the app»",
+    "بحث: «excel formula to count days from date to today automatically»، «date calculator by adding days»"
+   ],
+   "links": [
+    {
+     "t": "بحث: date calculator by adding days",
+     "u": "https://www.google.com/search?q=date+calculator+by+adding+days"
+    },
+    {
+     "t": "بحث: business days calculator",
+     "u": "https://www.google.com/search?q=business+days+calculator+excluding+weekends"
+    },
+    {
+     "t": "صفحتنا: hijri converter",
+     "u": "https://filemanagertoolkit.com/hijri-converter.html"
     }
    ]
   },
   {
    "field": "تحويل الوحدات",
-   "title": "تحسين: محوّل الوحدات — «كل الوحدات مجانًا، من غير إعلانات»",
-   "problem": "تطبيقات تحويل الوحدات قفلت نص الأقسام ورا اشتراك. واحد كتب: «half the categories are behind a paywall»، وتاني دفع 39.95 واتخصم منه 67.95.",
-   "who": "طبخ، رياضة، بناء، طلبة — حاجة بتتعمل كل يوم تقريبًا",
-   "money": "زيارات كتير من بحث «unit converter …» → إعلانات AdSense حوالين الأداة (مش جواها)",
-   "mvp": "نضيف لصفحة unit-converter: pace (min/mile ↔ min/km) للعدّائين، torque، وmm ↔ inches كسور (1/16). ونكتب في العنوان «All units free · no ads inside».",
+   "title": "تحسين: محوّل الوحدات — ضغط وعزم وسرعة جري",
+   "problem": "التطبيقات قفلت حتى التحويل من mm لـ inches: «in order to convert lengths, currency & one other, I had to buy the paid version».",
+   "who": "رياضة، ورش، طبخ، طلبة — كل يوم تقريبًا",
+   "money": "زيارات من «unit converter …» → AdSense حوالين الأداة",
+   "mvp": "نضيف لصفحة unit-converter: pace (min/mile ↔ min/km)، torque، pressure، ووحدات الطبخ. ونكتب في العنوان «All units free».",
    "effort": "سهل",
    "fmt": "حاسبات — تحسين أداة موجودة",
    "evidence": [
-    "149 تقييم سيء في متجر أمريكا (Pro Units 54، Best Unit 52، Convert all 43)",
-    "«This app lacks pace (minute per mile/km) conversions that runners use. Also, 90% of the app doesn’t work without upgrading»",
-    "«Forcing ads now… no ads for $4 a month, or $25 a year»",
-    "بحث أمريكا: «unit converter mm to inches»، «unit converter for torque»، «unit converter for windows»"
+    "162 تقييم سيء في متجر أمريكا (كانوا 149): دخل تطبيق رابع، Units - Pro بـ 12 شكوى",
+    "«It forced a donation to keep using the FREE app!»",
+    "«This app lacks pace (minute per mile/km) conversions that runners use»",
+    "بحث أمريكا: «unit converter cooking»، «unit converter for torque»، «unit converter mm to inches»"
    ],
    "links": [
     {
-     "t": "بحث: unit converter free no ads",
-     "u": "https://www.google.com/search?q=unit+converter+free+no+ads"
+     "t": "بحث: unit converter for torque",
+     "u": "https://www.google.com/search?q=unit+converter+for+torque"
     },
     {
-     "t": "بحث: pace converter min per mile to min per km",
-     "u": "https://www.google.com/search?q=pace+converter+min+per+mile+to+min+per+km"
+     "t": "بحث: unit converter cooking",
+     "u": "https://www.google.com/search?q=unit+converter+cooking"
     },
     {
      "t": "صفحتنا: unit converter",
@@ -128,9 +129,9 @@
  ],
  "fmt": [],
  "watch": [
-  "Calculate84: «pay to zoom out of my graph» + بحث «is there a free online graphing calculator» و«ti 84 calculator online» — لو زاد نفكر في آلة رسم بياني",
-  "merge pdf في أمريكا: «merge pdf subscription cancel»، «can i merge pdfs without adobe» — عنوان صفحة merge يقول «without Adobe»",
-  "pdf to excel: «pdf to excel converter free no sign up»، «without email» — لسه محتاج موافقة أشرف قبل أي بناء"
+  "قوالب أمريكية مطلوبة: «free template for bill of sale for vehicle»، «free template for lease agreement for rental property» — نشوف لو بتتكرر (عقود، فمحتاجة مراجعة قانونية)",
+  "merge في أمريكا: «merge pdf free no login»، «can i merge pdfs without adobe» — عنوان الصفحة يقول «No login, without Adobe»",
+  "QR في أمريكا: «qr code generator without subscription» و«actually free» — نضيف «No subscription» لعنوان qr-code"
  ],
  "next": "الحد الجاي الساعة 11 الصبح"
 }

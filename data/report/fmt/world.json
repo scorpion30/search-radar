@@ -1,89 +1,30 @@
 {
- "at": "2026-12-13T07:15:23.332Z",
- "from": "2026-12-06",
- "to": "2026-12-13",
- "based": "مبني على بحث جوجل (عالمي + أمريكا + UK + عربي) لـ 12 مجال إنجليزي و8 عربي، وشغلانات Freelancer/مستقل، وتقييمات 1–2 نجمة في App Store، لمدة 8 أيام",
- "summary": "الجديد الأسبوع ده: الشكوى مش من PDF بس — تطبيقات الحاجات الصغيرة (تحويل وحدات 149 شكوى، حساب تواريخ 77، صورة→نص 88) قفلت الأساسي ورا اشتراك أو غرّقته إعلانات. أسرع حاجة نعملها: نكمّل محوّل الوحدات ونكتب «All units free» في العنوان.",
+ "at": "2026-12-20T14:49:31.035Z",
+ "from": "2026-12-13",
+ "to": "2026-12-18",
+ "based": "مبني على بحث جوجل (عالمي + أمريكا + UK + عربي) لـ 12 مجال إنجليزي و8 عربي، وشغلانات Freelancer/مستقل، وتقييمات 1–2 نجمة في App Store — 5 أيام بيانات (13 → 18 ديسمبر، يوم 15 ناقص)",
+ "summary": "الجديد الأسبوع ده هو «بالجملة»: ضغط صور كتير مرة واحدة، وصور كتير لنص. وكمان لقينا إن صفحة OCR عندنا بتقبل PDF بس، يعني اللي بيدور على «image to text» مش هيعرف يستخدمها. نبدأ بيها: تعديل صغير على صفحة موجودة.",
  "ideas": [
   {
-   "field": "تحويل الوحدات",
-   "title": "تحسين: محوّل الوحدات — «كل الوحدات مجانًا، من غير إعلانات»",
-   "problem": "تطبيقات تحويل الوحدات قفلت نص الأقسام ورا اشتراك. واحد كتب: «half the categories are behind a paywall»، وتاني دفع 39.95 واتخصم منه 67.95.",
-   "who": "طبخ، رياضة، بناء، طلبة — حاجة بتتعمل كل يوم تقريبًا",
-   "money": "زيارات كتير من بحث «unit converter …» → إعلانات AdSense حوالين الأداة (مش جواها)",
-   "mvp": "نضيف لصفحة unit-converter الوحدات اللي الناس اشتكت إنها مقفولة: stones، cups → grams، pace للجري، bar/psi/kPa. والعنوان: «All units free · no ads inside · works offline».",
-   "effort": "سهل",
-   "fmt": "حاسبات — تحسين أداة موجودة",
-   "evidence": [
-    "149 تقييم سيء في أمريكا + 128 في UK على تطبيقات تحويل الوحدات",
-    "«From Hero to Zero… half the categories are behind a paywall»",
-    "«I paid the 39.95 … and got charged 67.95 and still can’t use the currency function»",
-    "بحث: «unit converter bar to psi»، «unit converter cooking»، «unit converter app for pc»"
-   ],
-   "links": [
-    {
-     "t": "بحث: unit converter free no ads",
-     "u": "https://www.google.com/search?q=unit+converter+free+no+ads"
-    },
-    {
-     "t": "بحث: pace converter min per mile to min per km",
-     "u": "https://www.google.com/search?q=pace+converter+min+per+mile+to+min+per+km"
-    },
-    {
-     "t": "صفحتنا: unit converter",
-     "u": "https://filemanagertoolkit.com/unit-converter.html"
-    }
-   ]
-  },
-  {
-   "field": "حساب التواريخ",
-   "title": "حاسبة الفرق بين تاريخين + أيام العمل",
-   "problem": "تطبيقات حساب التواريخ بقت إعلانات بس: «Had app 30 seconds 5 ads»، «all the app does is show full-page advertisements». والناس عايزة تعرف عدد الأيام بين تاريخين، أو تضيف أيام، أو تشيل الويك إند.",
-   "who": "موظفين HR ومحاسبين ومديري مشاريع (مُدد عقود، مهلة دفع، إجازات) — كل أسبوع",
-   "money": "AdSense حوالين الحاسبة، وصفحات طويلة زي «business days between dates» و«days from date to today»",
-   "mvp": "صفحة واحدة: الفرق بين تاريخين (أيام/أسابيع/شهور)، إضافة أو طرح أيام، وزرار «أيام عمل بس» مع اختيار الويك إند (سبت-أحد أو جمعة-سبت). ممكن تبقى وضع جوه صفحة hijri-converter لو قاعدة «مافيش صفحات جديدة لحد 150 صفحة مفهرسة» لسه شغالة.",
-   "effort": "سهل",
-   "fmt": "حاسبات",
-   "evidence": [
-    "77 تقييم سيء في متجر أمريكا + 9 في UK، أغلبها عن الإعلانات",
-    "«Upgrade just shows advertisement… Cannot dismiss them!»",
-    "بحث: «date calculator online free»، «how to calculate date difference in excel»، «excel date calculation not working»",
-    "عربي: «تحويل التاريخ الفرق بين تاريخين»، «تحويل التاريخ بالايام»، «حساب العمر»"
-   ],
-   "links": [
-    {
-     "t": "بحث: days between two dates calculator",
-     "u": "https://www.google.com/search?q=days+between+two+dates+calculator"
-    },
-    {
-     "t": "بحث: business days calculator excluding weekends",
-     "u": "https://www.google.com/search?q=business+days+calculator+excluding+weekends"
-    },
-    {
-     "t": "بحث: date calculator online free",
-     "u": "https://www.google.com/search?q=date+calculator+online+free"
-    }
-   ]
-  },
-  {
    "field": "صورة → نص",
-   "title": "تحسين: OCR — «انسخ النص مجانًا، من غير حد، والصورة ما بتطلعش من جهازك»",
-   "problem": "التطبيقات بتعمل المسح ببلاش وبعدين تطلب فلوس عشان تنسخ النص: «it makes you pay before you can copy or edit the text». وفيه اللي بيرفض يرفع ورقه على النت.",
-   "who": "طلبة وموظفين بينقلوا ملاحظات وورق مطبوع — كل أسبوع",
-   "money": "AdSense حوالين الأداة؛ ومستقبلًا ميزة pro: تحويل كذا صورة مرة واحدة لملف Word",
-   "mvp": "في صفحة ocr: زرار «Copy» كبير وزرار «Download .docx»، رفع كذا صورة مرة واحدة (batch)، وسطر واضح: «Unlimited · no sign up · runs in your browser».",
+   "title": "تحسين: OCR يقبل صور (JPG/PNG)، مش PDF بس",
+   "problem": "الناس بتدور على «image to text»، وصفحة OCR عندنا بتقبل PDF بس. والتطبيقات بتصوّر ببلاش وبعدين تطلب فلوس عشان تنسخ النص.",
+   "who": "طلبة وموظفين بينقلوا ورق مطبوع — كل أسبوع",
+   "money": "AdSense حوالين الأداة؛ ومستقبلًا ممكن ميزة pro للكميات الكبيرة",
+   "mvp": "في نفس صفحة ocr: نقبل JPG/PNG وكذا صورة مرة واحدة، ونعرض النص مع زرار «Copy» و«Download Word». ونضيف «Image to Text» للعنوان. خط اليد: نقول بصراحة إنه ضعيف.",
    "effort": "سهل",
-   "fmt": "صور / OCR — تحسين أداة موجودة",
+   "fmt": "OCR — تحسين أداة موجودة",
    "evidence": [
-    "88 تقييم سيء في متجر أمريكا (Text Capture 50، AI Scanner 27، Fast Image To Text 7)",
-    "«only allowing 4 free scans per day unless you watch ads… that’s not really free!»",
-    "«Why need online?… I don’t want to expose my info to public!!!»",
-    "بحث: «image to text ai free unlimited»، «image to text batch converter»، «image to text handwriting converter»"
+    "88 تقييم سيء في متجر أمريكا + 29 في UK على تطبيقات صورة → نص",
+    "«it makes you pay before you can copy or edit the text»",
+    "«Constant video ads interrupting your scanning»",
+    "بحث: «image to text no limit free»، «image to text bulk free»، «image to text without login»",
+    "الجديد: راجعنا صفحة ocr عندنا — بتقبل PDF بس"
    ],
    "links": [
     {
-     "t": "بحث: image to text free unlimited",
-     "u": "https://www.google.com/search?q=image+to+text+free+unlimited"
+     "t": "بحث: image to text free no limit",
+     "u": "https://www.google.com/search?q=image+to+text+no+limit+free"
     },
     {
      "t": "بحث: image to text batch converter",
@@ -97,70 +38,101 @@
   },
   {
    "field": "ضغط الصور",
-   "title": "ضغط صورة لحجم معيّن بالـ KB (100KB، 500KB…)",
-   "problem": "الناس محتاجة الصورة تبقى تحت حجم معيّن عشان موقع أو استمارة أو Reddit، والتطبيقات بتطلّع HEIC أو بتفشل: «could not meet Reddit 500kb».",
-   "who": "أي حد بيقدّم على وظيفة أو استمارة حكومية أو بيرفع صورة — كتير وبشكل متكرر",
-   "money": "بحث ضخم «compress image free» → AdSense حوالين الأداة",
-   "mvp": "صفحة compress-image: تختار الحجم المطلوب (50/100/200/500KB) والأداة تدوّر على أعلى جودة توصل له، JPG/PNG/WebP، كذا صورة مرة واحدة، كله في المتصفح.",
+   "title": "ضغط صور كتير مرة واحدة لحجم معيّن (100KB مثلًا)",
+   "problem": "ناس عندها عشرات أو مئات الصور ومحتاجة كل صورة تحت حجم معيّن. التطبيقات بتشتغل صورة صورة، أو بتطلّع أحجام مختلفة.",
+   "who": "أصحاب مواقع ومتاجر وموظفين بيرفعوا صور على استمارات — كل أسبوع",
+   "money": "زيارات من «compress image …» → إعلانات AdSense حوالين الأداة (مش جواها)",
+   "mvp": "صفحة compress-image: ترمي فولدر صور، تكتب الحجم المطلوب (50/100/200/500KB)، والأداة تظبط كل صورة لوحدها وتنزلهم ZIP. JPG يفضل JPG. كله في المتصفح. لو قاعدة «مافيش صفحات جديدة لحد 150 صفحة مفهرسة» لسه شغالة، تستنى دورها.",
    "effort": "سهل",
    "fmt": "صور",
    "evidence": [
-    "بحث: «compress image kb to mb online free»، «how to compress image size in kb»، «compress image for whatsapp dp»",
-    "تقييم: «Compress a jpeg and end up with an HEIC file… Uninstalled»",
-    "تقييم: «could not meet Reddit 500kb»",
-    "عربي: «ضغط الصور إلى 100 كيلو بايت مجانًا»، «ضغط الصور بدون فقدان الجودة»"
+    "الجديد: شغلانة مدفوعة «Batch Image Resizing Python Script» بـ 30–35 دولار، عليها 250 عرض",
+    "الجديد — تقييم UK: واحد اشترى التطبيق عشان 200 صورة لـ 100KB ولقى إنه لازم يعملهم واحدة واحدة",
+    "تقييم: «Compress a jpeg and end up with an HEIC file»",
+    "بحث: «compress image below 200kb»، «compress image no limit»، «compress image size without losing quality»",
+    "عربي: «ضغط الصور إلى 100 كيلو بايت مجانًا»"
    ],
    "links": [
     {
-     "t": "بحث: compress image to 100kb",
-     "u": "https://www.google.com/search?q=compress+image+to+100kb"
+     "t": "الشغلانة على Freelancer",
+     "u": "https://www.freelancer.com/projects/image-processing/Batch-Image-Resizing-Python-Script"
     },
     {
-     "t": "بحث: compress image size in kb online free",
-     "u": "https://www.google.com/search?q=compress+image+size+in+kb+online+free"
+     "t": "التطبيق اللي عليه الشكوى (UK)",
+     "u": "https://apps.apple.com/gb/app/compress-photos-mb-to-kb/id6756703738?uo=4"
     },
     {
-     "t": "Show HN: SwiftShrink",
-     "u": "https://www.google.com/search?q=SwiftShrink+compress+image+exact+KB"
+     "t": "منافس: SwiftShrink",
+     "u": "https://news.ycombinator.com/item?id=48760161"
     }
    ]
   },
   {
-   "field": "Word → PDF",
-   "title": "Word → PDF في المتصفح، من غير ما الشكل يتغير",
-   "problem": "تطبيقات «Word to PDF» بتقول free وبعدين تطلب اشتراك قبل أول تحويل: «Subscription says try it for 3 days THEN pay 9.99/weekly». والناس بتدور على «without changing anything» و«without watermark».",
-   "who": "طلبة وموظفين بيبعتوا CV وتقارير — كل أسبوع",
-   "money": "زيارات ضخمة من «convert word to pdf free» → AdSense حوالين الأداة",
-   "mvp": "صفحة word-to-pdf: ترفع .docx وتنزل PDF من جوه المتصفح (من غير رفع)، مع اختيار «أصغر من 200KB». النسخة الأولى للنصوص والجداول والصور البسيطة، ونقول بصراحة إن الملفات المعقدة ممكن تختلف.",
-   "effort": "صعب",
-   "fmt": "PDF",
+   "field": "أرقام → كلام",
+   "title": "المبلغ بالحروف (رقم → كلمات) عربي وإنجليزي",
+   "problem": "ناس بتدور إزاي تكتب المبلغ بالحروف في Excel: «how to excel formula amount in words». والمعادلات بتطلع معقدة.",
+   "who": "محاسبين وموظفين بيكتبوا شيكات وفواتير وعقود — كل أسبوع",
+   "money": "AdSense حوالين الأداة؛ كلمات محاسبة وفواتير",
+   "mvp": "الكود موجود عندنا جوه صانع الفواتير (total in words / tafqeet). نطلّعه في صفحة لوحده: تكتب الرقم وتختار العملة واللغة وتنسخ، وممكن تلزق عمود كامل من Excel. لو قاعدة «مافيش صفحات جديدة لحد 150 صفحة مفهرسة» لسه شغالة، تستنى دورها.",
+   "effort": "سهل",
+   "fmt": "Excel / حاسبات",
    "evidence": [
-    "63 تقييم سيء في أمريكا و70 في UK على تطبيقات Word → PDF",
-    "«I paid a small fee to convert a single document and now it’s trying to charge me $50»",
-    "بحث: «convert word to pdf free no sign up»، «without watermark for free»، «without changing anything»",
-    "بحث: «convert word to pdf below 200kb»، «convert word to pdf bulk»"
+    "بحث: «excel formula to convert number to words»، «excel formula for converting number to words»",
+    "بحث: «how to excel formula amount in words»، وطلع كمان في أمريكا وUK",
+    "سؤال على Hacker News: «How do you deal with large, hard-to-read Excel formulas?»",
+    "ملاحظة: الدليل هنا بحث بس، مافيش شكاوى أو شغلانات مدفوعة — بس الشغل قليل لأن الكود جاهز"
    ],
    "links": [
     {
-     "t": "بحث: convert word to pdf free no sign up",
-     "u": "https://www.google.com/search?q=convert+word+to+pdf+free+no+sign+up"
+     "t": "بحث: number to words",
+     "u": "https://www.google.com/search?q=excel+formula+to+convert+number+to+words"
     },
     {
-     "t": "بحث: convert word to pdf without changing anything",
-     "u": "https://www.google.com/search?q=convert+word+to+pdf+without+changing+anything"
+     "t": "بحث: amount in words",
+     "u": "https://www.google.com/search?q=amount+in+words+converter"
     },
     {
-     "t": "بحث: convert word to pdf below 200kb",
-     "u": "https://www.google.com/search?q=convert+word+to+pdf+below+200kb"
+     "t": "صفحتنا: صانع الفواتير",
+     "u": "https://filemanagertoolkit.com/invoice-generator.html"
+    }
+   ]
+  },
+  {
+   "field": "كشف حساب بنك",
+   "title": "كشف حساب البنك PDF → Excel (محتاج موافقة)",
+   "problem": "الناس عايزة تحوّل كشف حساب البنك من PDF لجدول Excel سليم. التطبيقات بتحوّل صفحة أو اتنين بس وبتلخبط الأعمدة.",
+   "who": "محاسبين وأصحاب شغل صغير — كل شهر",
+   "money": "كلمات محاسبة غالبًا أغلى في AdSense؛ وممكن ميزة pro لملفات كتير",
+   "mvp": "لازم موافقة أشرف قبل البناء. النسخة الأولى: PDF نصي (مش ممسوح) → أعمدة تاريخ/وصف/مبلغ/رصيد، مع مراجعة إن الرصيد مظبوط. ممكن نبني على استيراد كشف الحساب الموجود في Money Planner.",
+   "effort": "متوسط",
+   "fmt": "PDF / Excel",
+   "evidence": [
+    "بحث: «pdf to excel bank statement converter free»، «… online free»",
+    "3 منتجات جديدة على Hacker News لنفس الفكرة، منهم «Bank statement PDF to Excel, checked against its own balances»",
+    "تقييم: «It only converts 1-2 pages with the free version» والأعمدة طلعت في مكان غلط",
+    "بحث: «pdf to excel converter free online without email»"
+   ],
+   "links": [
+    {
+     "t": "بحث: bank statement converter free",
+     "u": "https://www.google.com/search?q=pdf+to+excel+bank+statement+converter+free"
+    },
+    {
+     "t": "منافس على Hacker News",
+     "u": "https://news.ycombinator.com/item?id=48860322"
+    },
+    {
+     "t": "صفحتنا: Money Planner",
+     "u": "https://filemanagertoolkit.com/money-planner.html"
     }
    ]
   }
  ],
  "fmt": [],
  "watch": [
-  "QR: 137 شكوى (QRHyper 79، MQRG 35) عن اشتراكات أسبوعية زي «$8.99 a WEEK» — صفحة qr-code عندنا لازم عنوانها يقول «never expires · no subscription»",
-  "iLovePDF نفسه: 19 شكوى أمريكا و22 UK إن «free» طلع مش free — نراقب لو «ilovepdf alternative» بدأ يطلع في البحث",
-  "Calculate84 بيطلب فلوس عشان «zoom out» في الرسم البياني، والناس بتدور على «free online graphing calculator» — فكرة لبعدين"
+  "أفكار الأسبوع اللي فات لسه قوية ولسه ماتعملتش: محوّل الوحدات (150 شكوى) وحاسبة الفرق بين تاريخين (55)",
+  "صفحة qr-code: «free no expiration» موجودة في العنوان خلاص؛ نضيف «no subscription» — لسه 136 شكوى على اشتراكات QR",
+  "«free template calendar 2027» ظهر في البحث — نشوف لو بيكبر مع بداية السنة"
  ],
  "next": "الحد الجاي الساعة 11 الصبح"
 }

@@ -1,0 +1,137 @@
+{
+ "at": "2026-12-20T14:49:31.035Z",
+ "from": "2026-12-13",
+ "to": "2026-12-18",
+ "based": "مبني على بحث جوجل أمريكا ومتجر App Store الأمريكي لـ 12 مجال + شغلانات وأسئلة عالمية — 5 أيام بيانات (13 → 18 ديسمبر، يوم 15 ناقص)",
+ "summary": "اللي مميز أمريكا الأسبوع ده: ملصقات العناوين. بحث عن قالب «address labels avery 5160»، وشغلانة مدفوعة بـ 250–750 دولار لنفس الحاجة. بس أول خطوة الأسهل: نخلّي OCR يقبل صور، لأن 88 شكوى أمريكية بتتكلم عن الموضوع ده.",
+ "ideas": [
+  {
+   "field": "صورة → نص",
+   "title": "تحسين: OCR يقبل صور (JPG/PNG)، مش PDF بس",
+   "problem": "الناس بتدور على «image to text»، وصفحة OCR عندنا بتقبل PDF بس. والتطبيقات بتصوّر ببلاش وبعدين تطلب فلوس عشان تنسخ النص.",
+   "who": "طلبة وموظفين بينقلوا ورق مطبوع — كل أسبوع",
+   "money": "AdSense حوالين الأداة؛ ومستقبلًا ممكن ميزة pro للكميات الكبيرة",
+   "mvp": "في نفس صفحة ocr: نقبل JPG/PNG وكذا صورة مرة واحدة، ونعرض النص مع زرار «Copy» و«Download Word». ونضيف «Image to Text» للعنوان. خط اليد: نقول بصراحة إنه ضعيف.",
+   "effort": "سهل",
+   "fmt": "OCR — تحسين أداة موجودة",
+   "evidence": [
+    "88 تقييم سيء في متجر أمريكا (Text Capture 50، AI Scanner 27، Fast Image To Text 7، Scan & Convert 4)",
+    "«You cannot copy, edit, or do anything else with what you have scanned»",
+    "تقييم: ملف docx اللي بيطلع مابيفتحش في Word",
+    "بحث أمريكا: «image to text extractor free»، «image to text snipping tool»، «image to text free reddit»",
+    "الجديد: راجعنا صفحة ocr عندنا — بتقبل PDF بس"
+   ],
+   "links": [
+    {
+     "t": "بحث: image to text free no limit",
+     "u": "https://www.google.com/search?q=image+to+text+no+limit+free"
+    },
+    {
+     "t": "بحث: image to text batch converter",
+     "u": "https://www.google.com/search?q=image+to+text+batch+converter"
+    },
+    {
+     "t": "صفحتنا: OCR",
+     "u": "https://filemanagertoolkit.com/ocr.html"
+    }
+   ]
+  },
+  {
+   "field": "ملصقات عناوين",
+   "title": "ملصقات عناوين من Excel (مقاس Avery 5160)",
+   "problem": "عندك قايمة أسماء وعناوين في Excel وعايز تطبعها على ورق ملصقات جاهز. الطريقة المعروفة (mail merge) متعبة، لدرجة إن فيه اللي بيدفع لحد يعملها.",
+   "who": "مكاتب ومتاجر وجمعيات بتبعت بريد — كل شهر، وأكتر في المواسم",
+   "money": "AdSense حوالين الأداة، والجمهور أمريكي",
+   "mvp": "ترفع Excel أو CSV، تختار الأعمدة، وتنزل PDF جاهز للطباعة على مقاس 5160 (30 ملصق في الورقة)، مع زرار تجربة على ورقة عادية. مقاس واحد في الأول. لو قاعدة «مافيش صفحات جديدة لحد 150 صفحة مفهرسة» لسه شغالة، تستنى دورها.",
+   "effort": "سهل",
+   "fmt": "Excel / PDF",
+   "evidence": [
+    "شغلانة مدفوعة: «Mail Merge for Address Labels … using Avery standard sheet labels» بـ 250–750 دولار، عليها 139 عرض",
+    "بحث أمريكا بس: «free template for address labels avery 5160»",
+    "بحث: «free template avery 5160» طلع في كل المناطق",
+    "ملاحظة: شغلانة واحدة لحد دلوقتي، فنعملها صغيرة ونقيس"
+   ],
+   "links": [
+    {
+     "t": "الشغلانة على Freelancer",
+     "u": "https://www.freelancer.com/projects/automation/Mail-Merge-for-Address-Labels"
+    },
+    {
+     "t": "بحث: address labels avery 5160",
+     "u": "https://www.google.com/search?q=free+template+for+address+labels+avery+5160"
+    },
+    {
+     "t": "بحث: labels from excel",
+     "u": "https://www.google.com/search?q=print+address+labels+from+excel+free"
+    }
+   ]
+  },
+  {
+   "field": "حساب التواريخ",
+   "title": "حاسبة الفرق بين تاريخين + أيام العمل",
+   "problem": "نفس شكوى الأسبوع اللي فات: التطبيقات بقت إعلانات. «Not an App, a Billboard». ولسه مش موجودة عندنا.",
+   "who": "موظفين HR ومحاسبين ومديري مشاريع (عقود، مهلة دفع، إجازات) — كل أسبوع",
+   "money": "AdSense حوالين الحاسبة",
+   "mvp": "الفرق بالأيام والأسابيع والشهور، إضافة أو طرح أيام، وزرار «business days only». ممكن تبدأ كتبويب جوه hijri-converter من غير صفحة جديدة.",
+   "effort": "سهل",
+   "fmt": "حاسبات",
+   "evidence": [
+    "76 تقييم سيء في متجر أمريكا (كانوا 77 الأسبوع اللي فات — الشكوى ثابتة)، مقابل 11 بس في UK",
+    "«Following upgrade, all the app does is show full-page advertisements»",
+    "«They DO remove the adds. BUT then you are repeatedly asked to “support” the app»",
+    "بحث: «excel formula to count days from date to today automatically»، «date calculator by adding days»"
+   ],
+   "links": [
+    {
+     "t": "بحث: date calculator by adding days",
+     "u": "https://www.google.com/search?q=date+calculator+by+adding+days"
+    },
+    {
+     "t": "بحث: business days calculator",
+     "u": "https://www.google.com/search?q=business+days+calculator+excluding+weekends"
+    },
+    {
+     "t": "صفحتنا: hijri converter",
+     "u": "https://filemanagertoolkit.com/hijri-converter.html"
+    }
+   ]
+  },
+  {
+   "field": "تحويل الوحدات",
+   "title": "تحسين: محوّل الوحدات — ضغط وعزم وسرعة جري",
+   "problem": "التطبيقات قفلت حتى التحويل من mm لـ inches: «in order to convert lengths, currency & one other, I had to buy the paid version».",
+   "who": "رياضة، ورش، طبخ، طلبة — كل يوم تقريبًا",
+   "money": "زيارات من «unit converter …» → AdSense حوالين الأداة",
+   "mvp": "نضيف لصفحة unit-converter: pace (min/mile ↔ min/km)، torque، pressure، ووحدات الطبخ. ونكتب في العنوان «All units free».",
+   "effort": "سهل",
+   "fmt": "حاسبات — تحسين أداة موجودة",
+   "evidence": [
+    "162 تقييم سيء في متجر أمريكا (كانوا 149): دخل تطبيق رابع، Units - Pro بـ 12 شكوى",
+    "«It forced a donation to keep using the FREE app!»",
+    "«This app lacks pace (minute per mile/km) conversions that runners use»",
+    "بحث أمريكا: «unit converter cooking»، «unit converter for torque»، «unit converter mm to inches»"
+   ],
+   "links": [
+    {
+     "t": "بحث: unit converter for torque",
+     "u": "https://www.google.com/search?q=unit+converter+for+torque"
+    },
+    {
+     "t": "بحث: unit converter cooking",
+     "u": "https://www.google.com/search?q=unit+converter+cooking"
+    },
+    {
+     "t": "صفحتنا: unit converter",
+     "u": "https://filemanagertoolkit.com/unit-converter.html"
+    }
+   ]
+  }
+ ],
+ "fmt": [],
+ "watch": [
+  "قوالب أمريكية مطلوبة: «free template for bill of sale for vehicle»، «free template for lease agreement for rental property» — نشوف لو بتتكرر (عقود، فمحتاجة مراجعة قانونية)",
+  "merge في أمريكا: «merge pdf free no login»، «can i merge pdfs without adobe» — عنوان الصفحة يقول «No login, without Adobe»",
+  "QR في أمريكا: «qr code generator without subscription» و«actually free» — نضيف «No subscription» لعنوان qr-code"
+ ],
+ "next": "الحد الجاي الساعة 11 الصبح"
+}
