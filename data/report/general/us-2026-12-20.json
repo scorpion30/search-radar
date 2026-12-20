@@ -1,0 +1,126 @@
+{
+ "at": "2026-12-20T14:43:02.010Z",
+ "from": "2026-12-13",
+ "to": "2026-12-20",
+ "based": "مبني على بحث جوجل أمريكا + App Store أمريكا + شغلانات وأسئلة من كل العالم — 7 أيام بيانات (13 → 20 ديسمبر، ويوم 20 لسه مش كامل)، 28 مجال",
+ "summary": "اللي بيميز أمريكا: سواقين التوصيل (255 شكوى)، وأصحاب الشقق (160 مقابل 11 في بريطانيا)، ومخزون البائعين الصغيرين (138 مقابل 24). والجديد: Grubhub شال تكبير الخريطة من شاشة العرض، فالسواق بقى يقرر وهو مش شايف. ابدأ بحاسبة الطلب للسواق: أسهل حاجة تتبني وبتتستخدم كل يوم.",
+ "ideas": [
+  {
+   "field": "سواقين التوصيل",
+   "title": "«أقبل ولا أرفض؟» — حاسبة سريعة لسواق التوصيل",
+   "problem": "السواق بييجي له العرض ومعاه ثواني يقرر. Grubhub شال تكبير الخريطة فمش عارف هو رايح فين، والأجر في Shipt وVeho ساعات مش جايب البنزين وتعب العربية.",
+   "who": "سواقين شغالين على تطبيق أو أكتر — كل يوم، كذا مرة",
+   "money": "مجاني بإعلانات + نسخة 3–5$ في الشهر (تقرير أسبوعي وملف أميال للضرايب)",
+   "mvp": "صفحة موبايل بزراير كبيرة: الفلوس + الأميال → أخضر أو أحمر حسب أقل مكسب إنت محدده. وآخر اليوم: صافي المكسب في الساعة لكل تطبيق.",
+   "effort": "سهل",
+   "fmt": "حاسبة مكسب التوصيل بعد البنزين والمسافة",
+   "evidence": [
+    "255 تقييم سيئ: Grubhub for Drivers 69، Shipt 56، Gopuff 55، Amazon Flex 44، Veho 31",
+    "جديد — Grubhub: بعد ما شالوا الخريطة، سواق بيرفض أي طلب أبعد من حوالي ميل ونص لأنه مش عارف رايح فين",
+    "Veho: «70 stops for 4 hours, that should be illegal»، وواحد تاني بيقول الأجر أقل من الحد الأدنى",
+    "بحث: «delivery driver apps to make money»، «delivery driver tracker»، «delivery driver gig apps»",
+    "نقطة ضعف: الشكاوى على الأجر نفسه، ومفيش دليل إن السواق هيدفع في حاسبة — جرّبها مجانية الأول"
+   ],
+   "links": [
+    {
+     "t": "بحث: delivery driver tracker",
+     "u": "https://www.google.com/search?q=delivery+driver+tracker"
+    },
+    {
+     "t": "بحث: best delivery driver apps to make money",
+     "u": "https://www.google.com/search?q=best+delivery+driver+apps+to+make+money"
+    }
+   ]
+  },
+  {
+   "field": "بيع أونلاين",
+   "title": "مخزون بسيط للي بيبيع على eBay — من غير اشتراك بيزيد",
+   "problem": "البائع الصغير بيدخل بضاعته كلها في التطبيق، وبعد سنين يلاقي السعر اتغير، أو تحديث يخلي التطبيق يقفل على طول.",
+   "who": "بائعين eBay وكروت وحاجات مستعملة ومحلات صغيرة — كل يوم",
+   "money": "سعر مرة واحدة (حوالي 29–49$) وملفك يفضل معاك",
+   "mvp": "صفحة: صوّر الصنف + سعر الشرا + مكانه → لما يتباع اكتب سعر البيع والعمولة → المكسب. وبحث بالكود، وتصدير Excel في أي وقت.",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "138 تقييم سيئ: Sortly 63، BoxKit 41، Zoho 25، BoxHero 6، Stockroom 3 — وفي بريطانيا 24 بس",
+    "جديد — BoxKit: التطبيق بيقفل أول ما يفتح بعد التحديث، وبيقفل لما تصوّر الصنف",
+    "Sortly: «Bait and switch» بعد 3 سنين اشتراك. وSortly كمان: 450$ في السنة للباقة المتقدمة «That’s nuts»",
+    "بحث ظهر في أمريكا بس: «inventory management for resellers»، «for ebay sellers»، «for trading cards»، «inventory management excel with barcode scanner»"
+   ],
+   "links": [
+    {
+     "t": "بحث: inventory management for resellers",
+     "u": "https://www.google.com/search?q=inventory+management+for+resellers"
+    },
+    {
+     "t": "بحث: inventory management for ebay sellers",
+     "u": "https://www.google.com/search?q=inventory+management+for+ebay+sellers"
+    }
+   ]
+  },
+  {
+   "field": "إيجار",
+   "title": "دفتر إيجار بسيط لصاحب شقة أو اتنين",
+   "problem": "المالك الصغير عايز يعرف مين دفع ومين اتأخر، بس البرامج بتوقف حسابه من غير سبب، وبتطلب ورق الملكية، وبتزن عليه يشتري خدمات.",
+   "who": "مالك عنده 1–10 وحدات — كل شهر",
+   "money": "قالب مدفوع مرة واحدة (حوالي 19–29$) أو 5$ في الشهر",
+   "mvp": "قالب Google Sheet: وحدات، مستأجرين، دفعات، متأخرات + زرار يطلّع إيصال وجواب تأخير وجواب زيادة إيجار. من غير ما نمسك فلوس.",
+   "effort": "سهل",
+   "fmt": "",
+   "evidence": [
+    "160 تقييم سيئ: RentRedi 69، TurboTenant 47، Zillow Rental Manager 44 — وفي بريطانيا 11 بس",
+    "جديد — Zillow: اختبار «إنت روبوت؟» بيطلع مع كل ضغطة تقريبا. وواحد تاني فلوسه محجوزة أكتر من 60 يوم",
+    "RentRedi: مش بيسمح بتحصيل الإيجار غير لما ترفع ورق ملكية العقار",
+    "بحث: «landlord rent payment tracker excel template»، «landlord rent ledger template»، «landlord rent increase letter template» (ظهر في أمريكا بس)",
+    "شغلانة: «Manage Office Property Finances» (متابعة إيجارات) 15–25$ في الساعة و36 عرض"
+   ],
+   "links": [
+    {
+     "t": "بحث: landlord rent payment tracker excel template",
+     "u": "https://www.google.com/search?q=landlord+rent+payment+tracker+excel+template"
+    },
+    {
+     "t": "بحث: landlord rent ledger template",
+     "u": "https://www.google.com/search?q=landlord+rent+ledger+template"
+    }
+   ]
+  },
+  {
+   "field": "حضور ومرتبات",
+   "title": "ساعة حضور بالموبايل + حساب الساعات للمحل الصغير",
+   "problem": "الموظف بيسجل حضوره والتطبيق مش بيحفظه، وتصليح البصمة الغلط بياخد كذا محاولة. وصاحب المحل بيسأل أنهي برنامج يتابع بيه ساعات الموظفين.",
+   "who": "محلات وشركات صغيرة 2–20 موظف — حضور كل يوم، ومرتبات كل أسبوعين أو شهر",
+   "money": "سعر ثابت للمحل (حوالي 15–20$ في الشهر)",
+   "mvp": "صفحة موبايل: الموظف يمسح QR في المحل → دخول وخروج. والمدير يصلّح أي ساعة غلط بضغطة. وآخر الشهر جدول Excel بالساعات والأوفر تايم.",
+   "effort": "متوسط",
+   "fmt": "حاسبة ساعات العمل والأوفر تايم (timesheet)",
+   "evidence": [
+    "280 تقييم سيئ: Paychex Flex 84، QuickBooks Workforce 61، ADP 56، Paycom 42، Paylocity 37",
+    "Paycom: «takes 5 times to correct a stupid punch» — والكلام من حد بيدير موظفين",
+    "Paylocity: لازم يراجع الحضور 3 مرات لأن التطبيق مش بيسجله",
+    "بحث أمريكا: «payroll hours calculator app»، «payroll software for small business free»، «best payroll service for one employee»",
+    "سؤال: «Which software to track employee hours for a small business?»"
+   ],
+   "links": [
+    {
+     "t": "بحث: payroll hours calculator free",
+     "u": "https://www.google.com/search?q=payroll+hours+calculator+free"
+    },
+    {
+     "t": "بحث: best payroll service for one employee",
+     "u": "https://www.google.com/search?q=best+payroll+service+for+one+employee"
+    }
+   ]
+  }
+ ],
+ "fmt": [
+  "حاسبة مكسب سواق التوصيل (بعد ما نوصل 150 صفحة متفهرسة)",
+  "حاسبة ساعات العمل والأوفر تايم (timesheet)"
+ ],
+ "watch": [
+  "خطط الأكل: مستخدمين كتبوا إن Mealime قفل، وeMeals وEat This Much مش عاجبينهم — لو زاد، يدخل تقرير أمريكا",
+  "سماسرة العقارات: ShowingTime عليه 30 شكوى ظهرت في أمريكا بس، أغلبها إنه بيطلّعهم وبيسجلوا دخول من جديد",
+  "ClassDojo: 18 شكوى من أهالي مضطرين يستخدموه والمدرسة هي اللي اختارته — الغضب كبير بس العدد لسه صغير"
+ ],
+ "next": "السبت الجاي الساعة 11 الصبح"
+}

@@ -1,25 +1,110 @@
 {
- "at": "2026-12-12T09:54:46.638Z",
- "from": "2026-12-06",
- "to": "2026-12-12",
- "based": "مبني على بحث جوجل (العالم وأمريكا وبريطانيا) + شكاوى App Store + أسئلة المنتديات + شغلانات Freelancer + الجزء العربي — 7 أيام (6 → 12 ديسمبر)، 28 مجال إنجليزي و16 عربي، بعد تنضيف الضوضاء",
- "summary": "أوضح حاجة: أصحاب الشغل الصغير بيدفعوا ومش راضيين — برامج الحضور والمرتبات (388 شكوى)، وبرامج المخزون اللي سعرها بيتضاعف فجأة، وتطبيقات الحجز. والجديد الأسبوع ده: سواقين التوصيل (281 شكوى) بيقولوا الأجر مش جايب تمن البنزين. ابدأ بساعة الحضور: أقوى دليل، وظهرت أسئلة صريحة عن «تتبع ساعات الموظفين».",
+ "at": "2026-12-20T14:43:02.010Z",
+ "from": "2026-12-13",
+ "to": "2026-12-20",
+ "based": "مبني على بحث جوجل (العالم وأمريكا وبريطانيا) + شكاوى App Store + أسئلة المنتديات + شغلانات Freelancer + الجزء العربي — 7 أيام بيانات (13 → 20 ديسمبر، ويوم 20 لسه مش كامل)، 28 مجال إنجليزي و16 عربي",
+ "summary": "أقوى دليل على الدفع الأسبوع ده في الفواتير: 214 شكوى من السعر والخصم بعد الإلغاء، وناس بتدفع لفريلانسر يعملها نظام فواتير أو حتى قالب Excel. والجديد: خطط الأكل، بعد ما مستخدمين كتبوا إن تطبيق Mealime قفل وبيدوروا على بديل. ابدأ بمتابعة الفواتير، لأن صانع الفواتير عندك جاهز.",
  "ideas": [
+  {
+   "field": "فواتير",
+   "title": "فواتير + «مين لسه ما دفعش» — بسعر ثابت",
+   "problem": "صاحب الشغل الصغير بيلاقي التطبيق المجاني بقى بفلوس، أو السعر زاد، أو بيتخصم منه بعد ما لغى. وهو عايز يعمل الفاتورة ويعرف مين دفع ومين اتأخر.",
+   "who": "فريلانسر، صنايعي، شركة صغيرة — كل يوم أو كل أسبوع",
+   "money": "الفاتورة مجانية + متابعة الدفع والتذكير بسعر ثابت (حوالي 3–5$ في الشهر أو 29$ مرة واحدة)",
+   "mvp": "على صانع الفواتير الموجود: احفظ الفواتير والعملاء، وحط لكل فاتورة «اتدفعت / متأخرة»، وزرار رسالة تذكير جاهزة، وتصدير Excel. من غير ما نمسك فلوس العميل.",
+   "effort": "سهل",
+   "fmt": "تكملة لصانع الفواتير الموجود في الموقع",
+   "evidence": [
+    "214 تقييم سيئ: Invoice Simple 75، Invoice Maker & Estimate 61، Invoice2go 44، Invoice & Estimate Maker 19، Invoice Fly 12، Invoice Maker ▸ Estimate 3",
+    "Invoice Maker ▸ Estimate: واحد مسح التطبيق من زمان ولسه بيتخصم منه 8$ كل أسبوع. وInvoice Maker & Estimate: «No more FREE!»",
+    "شغلانة: «Build Invoice Creation and Tracking» (فواتير + متابعة الدفع والمتأخر) 15–25 دولار أسترالي في الساعة و245 عرض",
+    "شغلانة: «Custom Excel Invoice Template» — قالب فاتورة من صفحة واحدة بـ 250–750$ و168 عرض",
+    "بحث: «invoice tracker template excel»، «invoice generator free»، «invoice quote template». الفكرة ظهرت أول الشهر، والجديد هو الشغلانات دي"
+   ],
+   "links": [
+    {
+     "t": "بحث: invoice tracker template excel",
+     "u": "https://www.google.com/search?q=invoice+tracker+template+excel"
+    },
+    {
+     "t": "بحث: invoice app for small business free",
+     "u": "https://www.google.com/search?q=invoice+app+for+small+business+free"
+    }
+   ]
+  },
+  {
+   "field": "صالونات ومواعيد",
+   "title": "حجز الصالون على واتساب + تذكير",
+   "problem": "صاحب الصالون بيشتكي إن العميل مش عارف يحجز، أو الحجز مش بيظهر، أو الإشعار مش بيوصل. ورسالة التذكير نفسها مش واضحة فالعملاء بيلغوا بالغلط.",
+   "who": "صالونات، حلاقين، مساج، مدربين — حجز كل يوم",
+   "money": "اشتراك ثابت 5–10$ في الشهر من غير عمولة",
+   "mvp": "رابط حجز واحد: الخدمة → المعاد الفاضي → تأكيد. رسالة واتساب جاهزة صاحب المحل يبعتها بضغطة، ولوحة بمواعيد النهارده. من غير ذكاء اصطناعي في الأول.",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "جديد: شغلانة «Build AI WhatsApp Salon Booking SaaS» — 303 عرض (بس الميزانية صغيرة: 30–250 يورو)",
+    "شغلانة «Build Revenue-Share Booking Platform» 1,500–3,000 جنيه إسترليني و411 عرض",
+    "132 تقييم سيئ: Acuity 65، Setmore 35، Square Appointments 31، bbook 1",
+    "Acuity: صاحب الشغل مش شايف مين حجز ومين لغى رغم إن الإشعارات شغالة. Setmore: رابط الحجز واقع والدعم بيقول «بكرة»",
+    "بحث: «booking app for beauty salon»، «best booking app for beauty salon»، «appointment booking app for salon»"
+   ],
+   "links": [
+    {
+     "t": "بحث: best booking app for beauty salon",
+     "u": "https://www.google.com/search?q=best+booking+app+for+beauty+salon"
+    },
+    {
+     "t": "بحث: appointment booking app free",
+     "u": "https://www.google.com/search?q=appointment+booking+app+free"
+    }
+   ]
+  },
+  {
+   "field": "أكل ودايت",
+   "title": "خطة أكل للأسبوع + قايمة مشتريات — من غير اشتراك",
+   "problem": "الناس عايزة تعرف هتطبخ إيه الأسبوع ده وتشتري إيه. التطبيقات بتطلب اشتراك من أول دقيقة، أو بتقترح وصفات غريبة، أو مش بتحترم إنك نباتي.",
+   "who": "أي بيت بيطبخ أو حد بيخس — كل أسبوع",
+   "money": "مجاني بإعلانات + باقات خطط جاهزة تتشتري مرة واحدة (حوالي 5–10$)",
+   "mvp": "صفحة: اختار عدد الأفراد ونوع الأكل والحاجات اللي مش بتاكلها → خطة 7 أيام على صفحة واحدة + قايمة مشتريات متجمعة، وتقدر تضيف وصفاتك. تتحمّل PDF وExcel. ابدأ بحوالي 100 وصفة سهلة.",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "90 تقييم سيئ: Eat This Much 34، MealPrepPro 27، eMeals 18، Meal ID 11. وفي بريطانيا 162",
+    "eMeals: «We tried this app after Mealime shut down» ولسه ما لقوش بديل",
+    "eMeals: واحد اتخصم منه 3 سنين من غير ما يستخدمه ومن غير تذكير بالتجديد. وMealPrepPro: «You need a subscription to even use it»",
+    "Meal ID: عايز يشوف أكل الأسبوع كله مرة واحدة، والتطبيق بيوريه يوم بيوم",
+    "بحث: «healthy meal plan for the week»، «cheap healthy meal plan»، «diet meal plan template»، وسؤال: «Ask HN: Meal Planning App?»"
+   ],
+   "links": [
+    {
+     "t": "بحث: healthy meal plan for the week",
+     "u": "https://www.google.com/search?q=healthy+meal+plan+for+the+week"
+    },
+    {
+     "t": "بحث: cheap healthy meal plan",
+     "u": "https://www.google.com/search?q=cheap+healthy+meal+plan"
+    },
+    {
+     "t": "بحث: mealime alternative",
+     "u": "https://www.google.com/search?q=mealime+alternative"
+    }
+   ]
+  },
   {
    "field": "حضور ومرتبات",
    "title": "ساعة حضور بالموبايل + حساب الساعات للمحل الصغير",
-   "problem": "الموظف مش عارف يسجّل حضوره: التطبيق «بيقف كام يوم ورا بعض» وبيطلب كود تحقق «كل مرة، كذا مرة في اليوم». وصاحب المحل بيسأل: «أنهي برنامج أتابع بيه ساعات الموظفين في شغل صغير؟»",
+   "problem": "الموظف بيسجل حضوره والتطبيق مش بيحفظه، وتصليح البصمة الغلط بياخد كذا محاولة. وصاحب المحل بيسأل أنهي برنامج يتابع بيه ساعات الموظفين.",
    "who": "محلات وشركات صغيرة 2–20 موظف — حضور كل يوم، ومرتبات كل أسبوعين أو شهر",
-   "money": "اشتراك شهري صغير (حوالي 2–3$ للموظف) أو سعر ثابت للمحل",
-   "mvp": "صفحة موبايل: الموظف يمسح QR في المحل → يتسجل دخوله وخروجه. وآخر الشهر جدول Excel بالساعات والأوفر تايم. من غير كود تحقق كل مرة.",
+   "money": "سعر ثابت للمحل (حوالي 15–20$ في الشهر)",
+   "mvp": "صفحة موبايل: الموظف يمسح QR في المحل → دخول وخروج. والمدير يصلّح أي ساعة غلط بضغطة. وآخر الشهر جدول Excel بالساعات والأوفر تايم.",
    "effort": "متوسط",
    "fmt": "حاسبة ساعات العمل والأوفر تايم (timesheet)",
    "evidence": [
-    "388 تقييم سيئ: Auris Payroll+ 91، Paychex Flex 87، ADP 66، QuickBooks Workforce 63، Paycom 42، Paylocity 39",
-    "Paychex: «Every time I sign in it has me do the text code verification. Every time. Multiple times a day»",
-    "جديد: Paylocity «as of 12/4/2026. I can no longer approve my timesheet»، وPaycom: «Even when I clock out, it does not often capture it»",
-    "أسئلة: «Which software to track employee hours for a small business?»، «Is there a payroll management software that integrates with employee schedules?»",
-    "بحث: «payroll hours calculator free»، «payroll hours calculator app»، «best payroll service for one employee»"
+    "327 تقييم سيئ: ADP 92، Paychex Flex 89، QuickBooks Workforce 65، Paycom 41، Paylocity 40 — أكبر رقم شكاوى في التقرير",
+    "ADP: بقاله 15 شهر ودايما فيه مشكلة في تسجيل الدخول والخروج",
+    "Paylocity: بيسجل حضوره والتطبيق «doesn’t seem to register my punches»",
+    "أسئلة: «Which software to track employee hours for a small business?»، «Are there any effective time management competitors to TSheets?»",
+    "كانت رقم 1 الأسبوع اللي فات. نزلت لأن الشكاوى من موظفين في شركات كبيرة، ومفيش شغلانات بتطلب ساعة حضور لمحل صغير"
    ],
    "links": [
     {
@@ -31,97 +116,16 @@
      "u": "https://www.google.com/search?q=best+payroll+service+for+one+employee"
     }
    ]
-  },
-  {
-   "field": "سواقين التوصيل",
-   "title": "حاسبة «الطلب ده يستاهل؟» ودفتر مكسب لسواق التوصيل",
-   "problem": "سواقين Gopuff وAmazon Flex وVeho بيقولوا إن الأجر مش بيغطي البنزين والمسافة: «مشاوير كتير على قد اللي بيدفعوه». ومحدش فيهم عارف صافي مكسبه في الساعة.",
-   "who": "سواقين التوصيل اللي شغالين على تطبيق أو أكتر — كل يوم",
-   "money": "مجاني بإعلانات + نسخة 3–5$ في الشهر (تقرير أسبوعي وملف مصاريف للضرايب)",
-   "mvp": "صفحة PWA: اكتب قيمة الطلب والمسافة وسعر البنزين → المكسب الصافي والمكسب في الساعة. وسجّل كل يوم وشوف أنهي تطبيق بيكسّبك أكتر.",
-   "effort": "سهل",
-   "fmt": "حاسبة مكسب التوصيل بعد البنزين والمسافة",
-   "evidence": [
-    "281 تقييم سيئ في أمريكا: Grubhub for Drivers 68، Amazon Flex 64، Gopuff Driver 58، Shipt 54، Veho 37",
-    "Gopuff: مشوار 31 ميل والبنزين 3.99$ للجالون، و«I Never saw a delivery over $1.75»",
-    "Veho: «85 stops for 140»، وAmazon Flex: «Too many miles for what they pay»",
-    "وفي بريطانيا كمان 201 شكوى (InPost 66، Zego 61، Beelivery 46) — Beelivery: الفلوس اتأخرت «nearly a month»",
-    "بحث: «delivery driver tracker»، «delivery driver apps to make money»، «map app for delivery drivers»"
-   ],
-   "links": [
-    {
-     "t": "بحث: delivery driver tracker",
-     "u": "https://www.google.com/search?q=delivery+driver+tracker"
-    },
-    {
-     "t": "بحث: best delivery driver apps to make money",
-     "u": "https://www.google.com/search?q=best+delivery+driver+apps+to+make+money"
-    }
-   ]
-  },
-  {
-   "field": "مخزون المحلات",
-   "title": "مخزون بسيط بالباركود من كاميرا الموبايل — بسعر ثابت",
-   "problem": "أصحاب المحلات الصغيرة بيتفاجئوا بالسعر: Sortly «زوّد 900% في سنتين»، وBoxHero «30$ في الشهر من غير ما يقولوا». وعايزين يمسحوا باركود ويزوّدوا أو ينقصوا الكمية في ساعتها.",
-   "who": "محلات صغيرة، بائعين eBay، جمعيات، ورش — جرد كل يوم أو كل أسبوع",
-   "money": "سعر مرة واحدة (حوالي 49$) أو اشتراك ثابت صغير مكتوب من الأول",
-   "mvp": "صفحة: أصناف وكميات + مسح باركود بالكاميرا (+ و −) + تنبيه لما الصنف يقرب يخلص + تصدير Excel",
-   "effort": "متوسط",
-   "fmt": "",
-   "evidence": [
-    "97 تقييم سيئ: Sortly 63، Zoho Inventory 25، BoxHero 6، Stockroom 3",
-    "Sortly: «$450 for a yearly advanced plan? That’s nuts»، وعميل كان بيدفع 1,180$ في السنة والسعر «more than doubled»",
-    "بريطانيا: «900% price increase in two years!» — من حوالي 600$ لقرب 6,000$",
-    "Zoho: «I need to be able to scan a barcode in real time and either add or subtract from my current stock»",
-    "بحث: «inventory management excel template free download»، «inventory management excel with barcode scanner»، «inventory management for ebay sellers»"
-   ],
-   "links": [
-    {
-     "t": "بحث: inventory management excel with barcode scanner",
-     "u": "https://www.google.com/search?q=inventory+management+excel+with+barcode+scanner"
-    },
-    {
-     "t": "بحث: inventory management for resellers",
-     "u": "https://www.google.com/search?q=inventory+management+for+resellers"
-    }
-   ]
-  },
-  {
-   "field": "حجز مواعيد",
-   "title": "صفحة حجز مواعيد + تذكير واتساب بسعر ثابت",
-   "problem": "أصحاب الخدمات بيشتكوا: Booksy «سرق فلوس من شغلي»، Setmore قفل الخصايص ورا «premium»، وAcuity «دفعت أكتر من 300$ في السنة ومحدش بيرد».",
-   "who": "صالونات، مدربين، عيادات صغيرة، مصورين — حجز كل يوم",
-   "money": "اشتراك شهري ثابت 5–10$ من غير عمولة على الحجز",
-   "mvp": "رابط حجز للمحل: الخدمات والمواعيد الفاضية → العميل يحجز → تذكير واتساب أو SMS قبلها بيوم + لوحة بسيطة لصاحب المحل + إيصال PDF",
-   "effort": "متوسط",
-   "fmt": "",
-   "evidence": [
-    "143 تقييم سيئ: Acuity 61، Setmore 37، Square Appointments 30، Booksy Biz 15",
-    "Acuity: «I Paid their annual subscription more than $300… haven’t received any calls back»",
-    "Setmore: «Locked behind premium»، وBooksy: «Booksy has stolen money from my business»",
-    "شغلانات: «Service Booking Website With Stripe» 250–750 يورو و502 عرض، «Appointment Booking Website Development» و239 عرض",
-    "بحث: «appointment booking app free»، «appointment booking sheet template»، «best appointment booking software for small business»"
-   ],
-   "links": [
-    {
-     "t": "بحث: appointment booking app free",
-     "u": "https://www.google.com/search?q=appointment+booking+app+free"
-    },
-    {
-     "t": "بحث: best appointment booking software for small business",
-     "u": "https://www.google.com/search?q=best+appointment+booking+software+for+small+business"
-    }
-   ]
   }
  ],
  "fmt": [
-  "حاسبة ساعات العمل والأوفر تايم (timesheet) — من بحث «payroll hours calculator free» (بعد ما نوصل 150 صفحة متفهرسة)",
-  "حاسبة مكسب سواق التوصيل بعد البنزين والمسافة"
+  "متابعة الفواتير «اتدفعت / متأخرة» جوه صانع الفواتير الموجود — تحسين لصفحة شغالة، مش صفحة جديدة",
+  "حاسبة ساعات العمل والأوفر تايم (timesheet) — بعد ما نوصل 150 صفحة متفهرسة"
  ],
  "watch": [
-  "أدوات الأهل للأطفال: 291 شكوى (Bark 85، Amazon Kids 84، Boop Kids 77) — بس الرقابة على الآيفون صعبة على فريق صغير",
-  "تطبيقات اللغات: بحث «language learning apps without ai» و«better than duolingo» و«lifetime subscription» — نشوف هل بيزيد",
-  "فحص العربية بالـ VIN: Plate Lookup عليه 43 شكوى «charging $25 a month to look up VIN numbers is robbery» — محتاج نعرف مصدر بيانات رخيص"
+  "تصميم المنيو: «Modern Minimalist Cafe Menu» و108 عرض، و«Premium Bilingual Juice Menu Redesign» لمحل في الإمارات و139 عرض — نشوف هل بيتكرر",
+  "الفاتورة الإلكترونية في الإمارات: شغلانة «Build UAE Peppol E-Invoicing Platform» بـ 5,000–10,000$ و180 عرض — كبيرة علينا، بس علامة إن السوق بيتحرك",
+  "مخطط الرحلات: 143 شكوى (Rhyme 74) وبحث كتير عن قوالب Google Sheets — بس الاستخدام مش أسبوعي"
  ],
  "next": "السبت الجاي الساعة 11 الصبح"
 }

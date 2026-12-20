@@ -1,0 +1,131 @@
+{
+ "at": "2026-12-20T14:43:02.010Z",
+ "from": "2026-12-13",
+ "to": "2026-12-20",
+ "based": "مبني على بحث جوجل (العالم وأمريكا وبريطانيا) + شكاوى App Store + أسئلة المنتديات + شغلانات Freelancer + الجزء العربي — 7 أيام بيانات (13 → 20 ديسمبر، ويوم 20 لسه مش كامل)، 28 مجال إنجليزي و16 عربي",
+ "summary": "أقوى دليل على الدفع الأسبوع ده في الفواتير: 214 شكوى من السعر والخصم بعد الإلغاء، وناس بتدفع لفريلانسر يعملها نظام فواتير أو حتى قالب Excel. والجديد: خطط الأكل، بعد ما مستخدمين كتبوا إن تطبيق Mealime قفل وبيدوروا على بديل. ابدأ بمتابعة الفواتير، لأن صانع الفواتير عندك جاهز.",
+ "ideas": [
+  {
+   "field": "فواتير",
+   "title": "فواتير + «مين لسه ما دفعش» — بسعر ثابت",
+   "problem": "صاحب الشغل الصغير بيلاقي التطبيق المجاني بقى بفلوس، أو السعر زاد، أو بيتخصم منه بعد ما لغى. وهو عايز يعمل الفاتورة ويعرف مين دفع ومين اتأخر.",
+   "who": "فريلانسر، صنايعي، شركة صغيرة — كل يوم أو كل أسبوع",
+   "money": "الفاتورة مجانية + متابعة الدفع والتذكير بسعر ثابت (حوالي 3–5$ في الشهر أو 29$ مرة واحدة)",
+   "mvp": "على صانع الفواتير الموجود: احفظ الفواتير والعملاء، وحط لكل فاتورة «اتدفعت / متأخرة»، وزرار رسالة تذكير جاهزة، وتصدير Excel. من غير ما نمسك فلوس العميل.",
+   "effort": "سهل",
+   "fmt": "تكملة لصانع الفواتير الموجود في الموقع",
+   "evidence": [
+    "214 تقييم سيئ: Invoice Simple 75، Invoice Maker & Estimate 61، Invoice2go 44، Invoice & Estimate Maker 19، Invoice Fly 12، Invoice Maker ▸ Estimate 3",
+    "Invoice Maker ▸ Estimate: واحد مسح التطبيق من زمان ولسه بيتخصم منه 8$ كل أسبوع. وInvoice Maker & Estimate: «No more FREE!»",
+    "شغلانة: «Build Invoice Creation and Tracking» (فواتير + متابعة الدفع والمتأخر) 15–25 دولار أسترالي في الساعة و245 عرض",
+    "شغلانة: «Custom Excel Invoice Template» — قالب فاتورة من صفحة واحدة بـ 250–750$ و168 عرض",
+    "بحث: «invoice tracker template excel»، «invoice generator free»، «invoice quote template». الفكرة ظهرت أول الشهر، والجديد هو الشغلانات دي"
+   ],
+   "links": [
+    {
+     "t": "بحث: invoice tracker template excel",
+     "u": "https://www.google.com/search?q=invoice+tracker+template+excel"
+    },
+    {
+     "t": "بحث: invoice app for small business free",
+     "u": "https://www.google.com/search?q=invoice+app+for+small+business+free"
+    }
+   ]
+  },
+  {
+   "field": "صالونات ومواعيد",
+   "title": "حجز الصالون على واتساب + تذكير",
+   "problem": "صاحب الصالون بيشتكي إن العميل مش عارف يحجز، أو الحجز مش بيظهر، أو الإشعار مش بيوصل. ورسالة التذكير نفسها مش واضحة فالعملاء بيلغوا بالغلط.",
+   "who": "صالونات، حلاقين، مساج، مدربين — حجز كل يوم",
+   "money": "اشتراك ثابت 5–10$ في الشهر من غير عمولة",
+   "mvp": "رابط حجز واحد: الخدمة → المعاد الفاضي → تأكيد. رسالة واتساب جاهزة صاحب المحل يبعتها بضغطة، ولوحة بمواعيد النهارده. من غير ذكاء اصطناعي في الأول.",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "جديد: شغلانة «Build AI WhatsApp Salon Booking SaaS» — 303 عرض (بس الميزانية صغيرة: 30–250 يورو)",
+    "شغلانة «Build Revenue-Share Booking Platform» 1,500–3,000 جنيه إسترليني و411 عرض",
+    "132 تقييم سيئ: Acuity 65، Setmore 35، Square Appointments 31، bbook 1",
+    "Acuity: صاحب الشغل مش شايف مين حجز ومين لغى رغم إن الإشعارات شغالة. Setmore: رابط الحجز واقع والدعم بيقول «بكرة»",
+    "بحث: «booking app for beauty salon»، «best booking app for beauty salon»، «appointment booking app for salon»"
+   ],
+   "links": [
+    {
+     "t": "بحث: best booking app for beauty salon",
+     "u": "https://www.google.com/search?q=best+booking+app+for+beauty+salon"
+    },
+    {
+     "t": "بحث: appointment booking app free",
+     "u": "https://www.google.com/search?q=appointment+booking+app+free"
+    }
+   ]
+  },
+  {
+   "field": "أكل ودايت",
+   "title": "خطة أكل للأسبوع + قايمة مشتريات — من غير اشتراك",
+   "problem": "الناس عايزة تعرف هتطبخ إيه الأسبوع ده وتشتري إيه. التطبيقات بتطلب اشتراك من أول دقيقة، أو بتقترح وصفات غريبة، أو مش بتحترم إنك نباتي.",
+   "who": "أي بيت بيطبخ أو حد بيخس — كل أسبوع",
+   "money": "مجاني بإعلانات + باقات خطط جاهزة تتشتري مرة واحدة (حوالي 5–10$)",
+   "mvp": "صفحة: اختار عدد الأفراد ونوع الأكل والحاجات اللي مش بتاكلها → خطة 7 أيام على صفحة واحدة + قايمة مشتريات متجمعة، وتقدر تضيف وصفاتك. تتحمّل PDF وExcel. ابدأ بحوالي 100 وصفة سهلة.",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "90 تقييم سيئ: Eat This Much 34، MealPrepPro 27، eMeals 18، Meal ID 11. وفي بريطانيا 162",
+    "eMeals: «We tried this app after Mealime shut down» ولسه ما لقوش بديل",
+    "eMeals: واحد اتخصم منه 3 سنين من غير ما يستخدمه ومن غير تذكير بالتجديد. وMealPrepPro: «You need a subscription to even use it»",
+    "Meal ID: عايز يشوف أكل الأسبوع كله مرة واحدة، والتطبيق بيوريه يوم بيوم",
+    "بحث: «healthy meal plan for the week»، «cheap healthy meal plan»، «diet meal plan template»، وسؤال: «Ask HN: Meal Planning App?»"
+   ],
+   "links": [
+    {
+     "t": "بحث: healthy meal plan for the week",
+     "u": "https://www.google.com/search?q=healthy+meal+plan+for+the+week"
+    },
+    {
+     "t": "بحث: cheap healthy meal plan",
+     "u": "https://www.google.com/search?q=cheap+healthy+meal+plan"
+    },
+    {
+     "t": "بحث: mealime alternative",
+     "u": "https://www.google.com/search?q=mealime+alternative"
+    }
+   ]
+  },
+  {
+   "field": "حضور ومرتبات",
+   "title": "ساعة حضور بالموبايل + حساب الساعات للمحل الصغير",
+   "problem": "الموظف بيسجل حضوره والتطبيق مش بيحفظه، وتصليح البصمة الغلط بياخد كذا محاولة. وصاحب المحل بيسأل أنهي برنامج يتابع بيه ساعات الموظفين.",
+   "who": "محلات وشركات صغيرة 2–20 موظف — حضور كل يوم، ومرتبات كل أسبوعين أو شهر",
+   "money": "سعر ثابت للمحل (حوالي 15–20$ في الشهر)",
+   "mvp": "صفحة موبايل: الموظف يمسح QR في المحل → دخول وخروج. والمدير يصلّح أي ساعة غلط بضغطة. وآخر الشهر جدول Excel بالساعات والأوفر تايم.",
+   "effort": "متوسط",
+   "fmt": "حاسبة ساعات العمل والأوفر تايم (timesheet)",
+   "evidence": [
+    "327 تقييم سيئ: ADP 92، Paychex Flex 89، QuickBooks Workforce 65، Paycom 41، Paylocity 40 — أكبر رقم شكاوى في التقرير",
+    "ADP: بقاله 15 شهر ودايما فيه مشكلة في تسجيل الدخول والخروج",
+    "Paylocity: بيسجل حضوره والتطبيق «doesn’t seem to register my punches»",
+    "أسئلة: «Which software to track employee hours for a small business?»، «Are there any effective time management competitors to TSheets?»",
+    "كانت رقم 1 الأسبوع اللي فات. نزلت لأن الشكاوى من موظفين في شركات كبيرة، ومفيش شغلانات بتطلب ساعة حضور لمحل صغير"
+   ],
+   "links": [
+    {
+     "t": "بحث: payroll hours calculator free",
+     "u": "https://www.google.com/search?q=payroll+hours+calculator+free"
+    },
+    {
+     "t": "بحث: best payroll service for one employee",
+     "u": "https://www.google.com/search?q=best+payroll+service+for+one+employee"
+    }
+   ]
+  }
+ ],
+ "fmt": [
+  "متابعة الفواتير «اتدفعت / متأخرة» جوه صانع الفواتير الموجود — تحسين لصفحة شغالة، مش صفحة جديدة",
+  "حاسبة ساعات العمل والأوفر تايم (timesheet) — بعد ما نوصل 150 صفحة متفهرسة"
+ ],
+ "watch": [
+  "تصميم المنيو: «Modern Minimalist Cafe Menu» و108 عرض، و«Premium Bilingual Juice Menu Redesign» لمحل في الإمارات و139 عرض — نشوف هل بيتكرر",
+  "الفاتورة الإلكترونية في الإمارات: شغلانة «Build UAE Peppol E-Invoicing Platform» بـ 5,000–10,000$ و180 عرض — كبيرة علينا، بس علامة إن السوق بيتحرك",
+  "مخطط الرحلات: 143 شكوى (Rhyme 74) وبحث كتير عن قوالب Google Sheets — بس الاستخدام مش أسبوعي"
+ ],
+ "next": "السبت الجاي الساعة 11 الصبح"
+}
