@@ -1,131 +1,112 @@
 {
- "at": "2026-12-20T14:43:02.010Z",
- "from": "2026-12-13",
- "to": "2026-12-20",
- "based": "مبني على بحث جوجل بريطانيا + App Store بريطانيا + شغلانات وأسئلة من كل العالم — 7 أيام بيانات (13 → 20 ديسمبر، ويوم 20 لسه مش كامل)، 28 مجال",
- "summary": "بريطانيا مشكلتها «الخصم المفاجئ»: فواتير (168 شكوى مقابل 121 في أمريكا)، وحسابات (164 مقابل 33)، وتطبيقات أكل (162 مقابل 90). الفريلانسر بيعمل كام فاتورة في السنة ومش عايز يدفع كل شهر. ابدأ بفواتير «ادفع على قد استخدامك».",
+ "at": "2026-12-26T15:23:51.542Z",
+ "from": "2026-12-20",
+ "to": "2026-12-25",
+ "based": "مبني على بحث جوجل بريطانيا + شكاوى App Store البريطاني + شغلانات وأسئلة من العالم كله — 6 أيام بيانات (20 → 25 ديسمبر)",
+ "summary": "بريطانيا لسه مشكلتها الأولى الحسابات: 164 شكوى مقابل 82 في أمريكا، والجديد إن تصوير الإيصالات نفسه مش شغال، وفيه ناس بتدفع 250–750 جنيه لحد ينضّف حساباتها. والرياضة كمان أعلى من أمريكا (133 مقابل 106). ابدأ بأداة «إيصالات ← جدول»، مش برنامج حسابات كامل.",
  "ideas": [
   {
-   "field": "فواتير",
-   "title": "فواتير للفريلانسر: ادفع على قد استخدامك",
-   "problem": "الفريلانسر البريطاني بيعمل فواتير قليلة في السنة، والتطبيق بقى باشتراك شهري بيزيد، وساعات بيخصم بعد الإلغاء.",
-   "who": "فريلانسرز وsole traders — كام فاتورة كل شهر",
-   "money": "أول 3 فواتير في الشهر مجانا، وبعدها رصيد (حوالي 5 جنيه لـ 20 فاتورة) مش اشتراك",
-   "mvp": "صفحة: قالب فاتورة بريطاني (VAT اختياري) + عرض سعر يتحول فاتورة + قايمة «اتدفعت / لسه» + PDF. وملفاتك تفضل عندك.",
-   "effort": "سهل",
-   "fmt": "قالب «invoice template uk» جوه صانع الفواتير الموجود",
+   "field": "حسابات",
+   "title": "إيصالات وفواتير ← جدول مصاريف جاهز",
+   "problem": "الصنايعي أو الفريلانسر بيصوّر الإيصال والبرنامج يفضل يحمّل ومايقراش، فيكتب كل مصروف بإيده.",
+   "who": "sole trader ومحاسبين صغيرين — كل أسبوع",
+   "money": "أول 10 إيصالات مجانا، وبعدها حوالي 5 جنيه لكل 100 إيصال. رصيد مش اشتراك",
+   "mvp": "ارفع صور أو PDF، يطلع التاريخ والمحل والمبلغ والـ VAT في جدول، المستخدم يراجع وينزّل CSV يدخل في Xero أو QuickBooks.",
+   "effort": "متوسط",
+   "fmt": "أداة: إيصال ← Excel",
    "evidence": [
-    "168 تقييم سيئ: Invoice Simple 72، Invoice Maker & Estimate 46، Invoice 2go 37، Invoice Maker ▸ Estimate 9، Zoho 4 — وفي أمريكا 121",
-    "Invoice Maker & Estimate: فريلانسر بيستخدمه قليل وشايف إن السعر مش مستاهل، وعايز سعر حسب عدد الفواتير والباقي يترحّل للشهر اللي بعده (زي HP Smart)",
-    "Invoice 2go: مشترك من حوالي 5 سنين والاشتراك «almost doubled in the past 6 months»",
-    "Invoice Simple: لغى الاشتراك وبرضه اتخصم منه 13.49 جنيه يوم 2 نوفمبر 2026",
-    "بحث: «invoice template uk»، «invoice generator free uk»، «how to invoice as a sole trader»"
+    "164 تقييم سيئ: Sage 77، QuickBooks 67، FreeAgent 19 — وفي أمريكا 82",
+    "جديد — FreeAgent: صور الإيصالات وPDF من Screwfix وCurry’s بتفضل تلف، فبيكتب كل مصروف بإيده «which takes ages»",
+    "شغلانة: «Clean Up Xero Accounting Records» — تنضيف حسابات سنتين بـ 250–750 جنيه و79 عرض",
+    "شغلانة: «Bookkeeping and Transaction Reconciliation» 5–10 جنيه و103 عرض",
+    "بحث: «best accounting software for sole trader». الفكرة كانت رقم 2 كبرنامج حسابات، ودلوقتي صغّرناها لأداة واحدة"
    ],
    "links": [
     {
-     "t": "بحث: invoice template uk",
-     "u": "https://www.google.com/search?q=invoice+template+uk"
+     "t": "شغلانة: Clean Up Xero",
+     "u": "https://www.freelancer.com/projects/financial-consulting/Clean-Xero-Accounting-Records"
     },
     {
-     "t": "بحث: how to invoice as a sole trader",
-     "u": "https://www.google.com/search?q=how+to+invoice+as+a+sole+trader"
-    }
-   ]
-  },
-  {
-   "field": "حسابات",
-   "title": "حسابات الـ sole trader: صوّر الإيصال وخلاص",
-   "problem": "صاحب الشغل الواحد بيدفع لبرنامج محاسبة كبير عليه، وبعد كل تحديث يلاقيه أصعب أو مش بيفتح أصلا. وربط الإيصال بحركة البنك متعب.",
-   "who": "sole traders وفريلانسرز — مصاريف كل أسبوع، وضريبة كل سنة",
-   "money": "اشتراك ثابت 3–5 جنيه في الشهر وإلغاء بزرار واحد",
-   "mvp": "صفحة: صوّر الإيصال → المبلغ والتاريخ → اختار البند. ودخل ومصروفات وملخص آخر السنة Excel للمحاسب.",
-   "effort": "متوسط",
-   "fmt": "إيصال → Excel (الـ OCR موجود في الموقع)",
-   "evidence": [
-    "164 تقييم سيئ: Sage 77، QuickBooks 67، FreeAgent 20 — وفي أمريكا 33 بس",
-    "QuickBooks: عميل من حوالي 9 سنين بيقول ابعدوا عن التطبيق الجديد لأنهم فرضوا عليه التحديث",
-    "QuickBooks: «difficult to match receipts to bank transactions»، وحاسبة الأميال تقريبا مش شغالة",
-    "FreeAgent: بطّل يشتغل على iOS 14 فمبقاش يعرف يرفع إيصالات",
-    "بحث ظهر في بريطانيا: «best accounting software for sole trader»، «best accounting software for small business uk». الأرقام زي الأسبوع اللي فات تقريبا"
-   ],
-   "links": [
+     "t": "بحث: receipt to excel uk sole trader",
+     "u": "https://www.google.com/search?q=receipt%20to%20excel%20uk%20sole%20trader"
+    },
     {
      "t": "بحث: best accounting software for sole trader",
-     "u": "https://www.google.com/search?q=best+accounting+software+for+sole+trader"
-    },
-    {
-     "t": "بحث: sole trader expenses spreadsheet uk",
-     "u": "https://www.google.com/search?q=sole+trader+expenses+spreadsheet+uk"
+     "u": "https://www.google.com/search?q=best%20accounting%20software%20for%20sole%20trader"
     }
    ]
   },
   {
-   "field": "أكل ودايت",
-   "title": "خطة أكل للأسبوع + قايمة مشتريات — من غير اشتراك",
-   "problem": "الناس بتضغط «تجربة مجانية» وتلاقي الفلوس اتخصمت في ساعتها. وبعد ما يدفعوا يلاقوا وصفات قليلة أو قايمة كلام عام.",
-   "who": "أي بيت بيطبخ أو حد بيخس — كل أسبوع",
-   "money": "مجاني بإعلانات + باقة خطط بسعر مرة واحدة (حوالي 5 جنيه)، ومن غير ما نطلب كارت في الأول",
-   "mvp": "صفحة: اختار عدد الأفراد ونوع الأكل والحاجات اللي مش بتاكلها → خطة 7 أيام على صفحة واحدة + قايمة مشتريات متجمعة، وتقدر تضيف وصفاتك. تتحمّل PDF وExcel. ابدأ بحوالي 100 وصفة سهلة.",
+   "field": "رياضة",
+   "title": "تمارين البيت والجيم — تجربة من غير كارت",
+   "problem": "الواحدة بتدوس «تجربة مجانية» تلاقي نفسها اشتركت سنة ومش عارفة تلغي.",
+   "who": "ناس بتتمرن في البيت أو الجيم — 3 لـ 5 مرات في الأسبوع",
+   "money": "مجاني + نسخة كاملة بسعر مرة واحدة (حوالي 8–10 جنيه)، ومن غير كارت في الأول",
+   "mvp": "20 تمرين برسومات بسيطة، تختار الوقت اللي عندك، ودفتر تكتب فيه الأوزان والعدّات، وحفظ في ملف. من غير أسئلة عن الوزن.",
+   "effort": "سهل",
+   "fmt": "",
+   "evidence": [
+    "133 تقييم سيئ: Be Fit 51، Workout for Women 38، 30 Day Fitness 23، Gym Workout App 15، Home Workout 6 — وفي أمريكا 106",
+    "Be Fit: حاول يقفل الشاشة عشان مايدفعش، فاتخصم منه 25 جنيه",
+    "Workout for Women: دخلت على أسبوع مجاني وطلعت مشتركة سنة ومش عارفة تلغي",
+    "30 Day Fitness: «Sick of every app needing monthly payments»",
+    "الفكرة ظهرت أول الشهر. نقطة ضعف: السوق زحمة، والناس دي عايزة مجاني"
+   ],
+   "links": [
+    {
+     "t": "بحث: home workout app no subscription uk",
+     "u": "https://www.google.com/search?q=home%20workout%20app%20no%20subscription%20uk"
+    },
+    {
+     "t": "بحث: gym workout log app",
+     "u": "https://www.google.com/search?q=gym%20workout%20log%20app"
+    },
+    {
+     "t": "بحث: best fitness workout app free",
+     "u": "https://www.google.com/search?q=best%20fitness%20workout%20app%20free"
+    }
+   ]
+  },
+  {
+   "field": "مخزون",
+   "title": "مخزون بسيط للمحل والجمعية الخيرية — سعر ثابت",
+   "problem": "محل أو جمعية صغيرة عايزة تعد حاجتها، والبرنامج بيبدأ رخيص وبعد سنتين السعر يبقى أضعاف.",
+   "who": "محل صغير، ورشة، جمعية خيرية — كل يوم",
+   "money": "سعر مرة واحدة (حوالي 30–40 جنيه)، ومكتوب قدام الزبون إن السعر مش هيزيد",
+   "mvp": "أصناف وصور وباركود من كاميرا الموبايل، زوّد ونقّص، واستيراد وتصدير Excel. أول نسخة لجهاز واحد.",
    "effort": "متوسط",
    "fmt": "",
    "evidence": [
-    "162 تقييم سيئ: Eatr 85، Keto Diet Recipes 62، MealPrepPro 12، Diet Plan 3 — وفي أمريكا 90",
-    "Eatr: «got charged £50 without any confirmation»",
-    "Keto Diet Recipes: ضغط على التجربة المجانية واتخصم 15.99 في ساعتها",
-    "MealPrepPro: لغى الاشتراك ولسه بيتخصم كل سنة، والوصفات غير الفراخ قليلة جدا (حوالي 5)",
-    "بحث: «weight loss meal plan uk free»، «cheap healthy meal plan»، «healthy meal plan for the week»"
+    "Sortly: بدأ بحوالي 600$ وبعد سنتين طلبوا قرب 6,000$، وبيعمل بديل مع عملاء تانيين زهقوا",
+    "Sortly: جمعية حياة برية صغيرة بتقول «ruthless business»",
+    "BoxHero: «£40 a month for tracking 1000 items? Too expensive»",
+    "بحث: «free inventory management excel template»، «stock management online free»",
+    "نقطة ضعف: العدد في بريطانيا صغير (28 شكوى مقابل 97 في أمريكا)، بس الكلام عن السعر واضح جدا"
    ],
    "links": [
     {
-     "t": "بحث: healthy meal plan for the week",
-     "u": "https://www.google.com/search?q=healthy+meal+plan+for+the+week"
+     "t": "بحث: free inventory management excel template",
+     "u": "https://www.google.com/search?q=free%20inventory%20management%20excel%20template"
     },
     {
-     "t": "بحث: cheap healthy meal plan",
-     "u": "https://www.google.com/search?q=cheap+healthy+meal+plan"
+     "t": "بحث: stock management online free",
+     "u": "https://www.google.com/search?q=stock%20management%20online%20free"
     },
     {
-     "t": "بحث: mealime alternative",
-     "u": "https://www.google.com/search?q=mealime+alternative"
-    }
-   ]
-  },
-  {
-   "field": "سواقين التوصيل",
-   "title": "دفتر مكسب الكوريير: الأميال والبنزين وصافي الساعة",
-   "problem": "الكوريير بيشتغل اليوم كله وبعد البنزين والعربية مش بيتبقى حاجة تقريبا، ومحدش بيوريه الرقم ده قبل ما يقبل.",
-   "who": "كوريير بيشتغل لحسابه — كل يوم",
-   "money": "مجاني بإعلانات + 3 جنيه في الشهر لملف الأميال بتاع الضرايب",
-   "mvp": "صفحة موبايل: البلوك أو المشوار، الفلوس، الأميال، البنزين → صافي المكسب في الساعة + ملخص أسبوعي Excel",
-   "effort": "سهل",
-   "fmt": "حاسبة مكسب التوصيل بعد البنزين والمسافة",
-   "evidence": [
-    "210 تقييم سيئ: Amazon Flex 70، InPost 66، Beelivery 46، Gopuff 28",
-    "جديد — Amazon Flex: المسافة ساعات كبيرة لدرجة إن «the earnings barely cover the costs»",
-    "InPost / Yodel: سواق بيقول هتدخل في ديون عشان تدفع البنزين والعربية",
-    "Beelivery: الزبون أخد الطلب وقفل الباب، والسواق هو اللي خسر الفلوس",
-    "نقطة ضعف: مفيش دليل لسه إن السواق هيدفع — جرّبها مجانية الأول"
-   ],
-   "links": [
-    {
-     "t": "بحث: delivery driver tracker",
-     "u": "https://www.google.com/search?q=delivery+driver+tracker"
-    },
-    {
-     "t": "بحث: courier mileage tracker uk",
-     "u": "https://www.google.com/search?q=courier+mileage+tracker+uk"
+     "t": "بحث: Sortly alternative uk",
+     "u": "https://www.google.com/search?q=Sortly%20alternative%20uk"
     }
    ]
   }
  ],
  "fmt": [
-  "قالب فاتورة بريطاني (invoice template uk) جوه صانع الفواتير الموجود",
-  "إيصال → Excel: صوّر الإيصال يطلع المبلغ والتاريخ (بعد ما نوصل 150 صفحة متفهرسة)"
+  "إيصال أو فاتورة ← Excel (بعد ما نوصل 150 صفحة متفهرسة)",
+  "قالب مخزون Excel مجاني — بحث: «free inventory management excel template»"
  ],
  "watch": [
-  "قسايم المرتب: ePayslips Mobile عليه 68 شكوى وXero Me 59 — الموظف مش عارف يفتح القسيمة أو بتوصله بعد القبض",
-  "تطبيقات الرياضة: 132 شكوى (Be Fit 51) — نفس رقم الأسبوع اللي فات تقريبا، فما كررناهاش",
-  "الأطفال: Boop Kids عليه 89 شكوى من السعر (10 جنيه في الشهر) — بس دي لعبة محتاجة فريق كبير"
+  "Big Cartel (متجر للفنانين والصنايعية): 68 شكوى في بريطانيا بس، وعميل قديم بيقول إنه أغلى من Shopify وفيه أعطال",
+  "صانع الفواتير: 165 شكوى، بس أمريكا بقت 195، فمبقتش مشكلة بريطانيا لوحدها. لسه فيه طلب على سعر حسب الاستخدام",
+  "قسايم المرتب: ePayslips 68 وXero Me 59 — نفس أرقام الأسبوع اللي فات تقريبا"
  ],
  "next": "السبت الجاي الساعة 11 الصبح"
 }

@@ -1,0 +1,112 @@
+{
+ "at": "2026-12-26T15:23:51.542Z",
+ "from": "2026-12-20",
+ "to": "2026-12-25",
+ "based": "مبني على بحث جوجل بريطانيا + شكاوى App Store البريطاني + شغلانات وأسئلة من العالم كله — 6 أيام بيانات (20 → 25 ديسمبر)",
+ "summary": "بريطانيا لسه مشكلتها الأولى الحسابات: 164 شكوى مقابل 82 في أمريكا، والجديد إن تصوير الإيصالات نفسه مش شغال، وفيه ناس بتدفع 250–750 جنيه لحد ينضّف حساباتها. والرياضة كمان أعلى من أمريكا (133 مقابل 106). ابدأ بأداة «إيصالات ← جدول»، مش برنامج حسابات كامل.",
+ "ideas": [
+  {
+   "field": "حسابات",
+   "title": "إيصالات وفواتير ← جدول مصاريف جاهز",
+   "problem": "الصنايعي أو الفريلانسر بيصوّر الإيصال والبرنامج يفضل يحمّل ومايقراش، فيكتب كل مصروف بإيده.",
+   "who": "sole trader ومحاسبين صغيرين — كل أسبوع",
+   "money": "أول 10 إيصالات مجانا، وبعدها حوالي 5 جنيه لكل 100 إيصال. رصيد مش اشتراك",
+   "mvp": "ارفع صور أو PDF، يطلع التاريخ والمحل والمبلغ والـ VAT في جدول، المستخدم يراجع وينزّل CSV يدخل في Xero أو QuickBooks.",
+   "effort": "متوسط",
+   "fmt": "أداة: إيصال ← Excel",
+   "evidence": [
+    "164 تقييم سيئ: Sage 77، QuickBooks 67، FreeAgent 19 — وفي أمريكا 82",
+    "جديد — FreeAgent: صور الإيصالات وPDF من Screwfix وCurry’s بتفضل تلف، فبيكتب كل مصروف بإيده «which takes ages»",
+    "شغلانة: «Clean Up Xero Accounting Records» — تنضيف حسابات سنتين بـ 250–750 جنيه و79 عرض",
+    "شغلانة: «Bookkeeping and Transaction Reconciliation» 5–10 جنيه و103 عرض",
+    "بحث: «best accounting software for sole trader». الفكرة كانت رقم 2 كبرنامج حسابات، ودلوقتي صغّرناها لأداة واحدة"
+   ],
+   "links": [
+    {
+     "t": "شغلانة: Clean Up Xero",
+     "u": "https://www.freelancer.com/projects/financial-consulting/Clean-Xero-Accounting-Records"
+    },
+    {
+     "t": "بحث: receipt to excel uk sole trader",
+     "u": "https://www.google.com/search?q=receipt%20to%20excel%20uk%20sole%20trader"
+    },
+    {
+     "t": "بحث: best accounting software for sole trader",
+     "u": "https://www.google.com/search?q=best%20accounting%20software%20for%20sole%20trader"
+    }
+   ]
+  },
+  {
+   "field": "رياضة",
+   "title": "تمارين البيت والجيم — تجربة من غير كارت",
+   "problem": "الواحدة بتدوس «تجربة مجانية» تلاقي نفسها اشتركت سنة ومش عارفة تلغي.",
+   "who": "ناس بتتمرن في البيت أو الجيم — 3 لـ 5 مرات في الأسبوع",
+   "money": "مجاني + نسخة كاملة بسعر مرة واحدة (حوالي 8–10 جنيه)، ومن غير كارت في الأول",
+   "mvp": "20 تمرين برسومات بسيطة، تختار الوقت اللي عندك، ودفتر تكتب فيه الأوزان والعدّات، وحفظ في ملف. من غير أسئلة عن الوزن.",
+   "effort": "سهل",
+   "fmt": "",
+   "evidence": [
+    "133 تقييم سيئ: Be Fit 51، Workout for Women 38، 30 Day Fitness 23، Gym Workout App 15، Home Workout 6 — وفي أمريكا 106",
+    "Be Fit: حاول يقفل الشاشة عشان مايدفعش، فاتخصم منه 25 جنيه",
+    "Workout for Women: دخلت على أسبوع مجاني وطلعت مشتركة سنة ومش عارفة تلغي",
+    "30 Day Fitness: «Sick of every app needing monthly payments»",
+    "الفكرة ظهرت أول الشهر. نقطة ضعف: السوق زحمة، والناس دي عايزة مجاني"
+   ],
+   "links": [
+    {
+     "t": "بحث: home workout app no subscription uk",
+     "u": "https://www.google.com/search?q=home%20workout%20app%20no%20subscription%20uk"
+    },
+    {
+     "t": "بحث: gym workout log app",
+     "u": "https://www.google.com/search?q=gym%20workout%20log%20app"
+    },
+    {
+     "t": "بحث: best fitness workout app free",
+     "u": "https://www.google.com/search?q=best%20fitness%20workout%20app%20free"
+    }
+   ]
+  },
+  {
+   "field": "مخزون",
+   "title": "مخزون بسيط للمحل والجمعية الخيرية — سعر ثابت",
+   "problem": "محل أو جمعية صغيرة عايزة تعد حاجتها، والبرنامج بيبدأ رخيص وبعد سنتين السعر يبقى أضعاف.",
+   "who": "محل صغير، ورشة، جمعية خيرية — كل يوم",
+   "money": "سعر مرة واحدة (حوالي 30–40 جنيه)، ومكتوب قدام الزبون إن السعر مش هيزيد",
+   "mvp": "أصناف وصور وباركود من كاميرا الموبايل، زوّد ونقّص، واستيراد وتصدير Excel. أول نسخة لجهاز واحد.",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "Sortly: بدأ بحوالي 600$ وبعد سنتين طلبوا قرب 6,000$، وبيعمل بديل مع عملاء تانيين زهقوا",
+    "Sortly: جمعية حياة برية صغيرة بتقول «ruthless business»",
+    "BoxHero: «£40 a month for tracking 1000 items? Too expensive»",
+    "بحث: «free inventory management excel template»، «stock management online free»",
+    "نقطة ضعف: العدد في بريطانيا صغير (28 شكوى مقابل 97 في أمريكا)، بس الكلام عن السعر واضح جدا"
+   ],
+   "links": [
+    {
+     "t": "بحث: free inventory management excel template",
+     "u": "https://www.google.com/search?q=free%20inventory%20management%20excel%20template"
+    },
+    {
+     "t": "بحث: stock management online free",
+     "u": "https://www.google.com/search?q=stock%20management%20online%20free"
+    },
+    {
+     "t": "بحث: Sortly alternative uk",
+     "u": "https://www.google.com/search?q=Sortly%20alternative%20uk"
+    }
+   ]
+  }
+ ],
+ "fmt": [
+  "إيصال أو فاتورة ← Excel (بعد ما نوصل 150 صفحة متفهرسة)",
+  "قالب مخزون Excel مجاني — بحث: «free inventory management excel template»"
+ ],
+ "watch": [
+  "Big Cartel (متجر للفنانين والصنايعية): 68 شكوى في بريطانيا بس، وعميل قديم بيقول إنه أغلى من Shopify وفيه أعطال",
+  "صانع الفواتير: 165 شكوى، بس أمريكا بقت 195، فمبقتش مشكلة بريطانيا لوحدها. لسه فيه طلب على سعر حسب الاستخدام",
+  "قسايم المرتب: ePayslips 68 وXero Me 59 — نفس أرقام الأسبوع اللي فات تقريبا"
+ ],
+ "next": "السبت الجاي الساعة 11 الصبح"
+}
