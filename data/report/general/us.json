@@ -1,143 +1,104 @@
 {
- "at": "2026-12-26T15:23:51.541Z",
- "from": "2026-12-20",
- "to": "2026-12-25",
- "based": "مبني على بحث جوجل أمريكا + شكاوى App Store الأمريكي + شغلانات وأسئلة من العالم كله — 6 أيام بيانات (20 → 25 ديسمبر)",
- "summary": "اللي بيميز أمريكا الأسبوع ده: برامج كبيرة غيّرت السعر أو شالت النسخة القديمة، والناس عايزة تسيبها. Sortly من 1,180$ لحوالي 2,800$ في السنة، وYelp نقل المطاعم لبرنامج بيقع، وجدول الطلبة اتغير. ابدأ بالمخزون البسيط: أوضح ناس بتدفع فعلا وزعلانة من السعر.",
+ "at": "2027-01-02T14:31:21.716Z",
+ "from": "2026-12-26",
+ "to": "2027-01-02",
+ "based": "مبني على بحث جوجل أمريكا + شكاوى App Store الأمريكي + شغلانات وأسئلة من العالم كله — 8 أيام بيانات (26 ديسمبر → 2 يناير، وآخر يوم لسه ماكملش)",
+ "summary": "اللي بيميز أمريكا الأسبوع ده: برامج مواقع البناء عليها 160 شكوى مقابل 7 بس في بريطانيا، وأهمها إنها بتقف في الموقع من غير نت. وفيه شركة جناين وتلج بتدفع لحد 1,500$ في برنامج على قدها. ابدأ بقايمة ملاحظات الموقع اللي بتشتغل من غير نت، لأنها صغيرة وأنت فاهمها.",
  "ideas": [
   {
-   "field": "مخزون",
-   "title": "مخزون بسيط بالباركود — تدفع مرة واحدة وملفك معاك",
-   "problem": "محل صغير أو بياع أونلاين بيكتب كل أصنافه في برنامج، وبعد كام سنة السعر يزيد الضعف ومايعرفش يمشي بسهولة.",
-   "who": "محل صغير، بياع على eBay، مخزن صغير — كل يوم",
-   "money": "سعر مرة واحدة (حوالي 29–49$)، ونسخة لأكتر من موظف حوالي 5–10$ في الشهر",
-   "mvp": "صفحة تشتغل على الموبايل: صوّر الباركود، زوّد أو نقّص الكمية، تنبيه لما الصنف يقرب يخلص، واستيراد وتصدير Excel. ابدأ بزرار «انقل أصنافك من ملف CSV».",
+   "field": "مواقع البناء",
+   "title": "قايمة ملاحظات الموقع بالصور — تشتغل من غير نت",
+   "problem": "مهندس الموقع بيفتح التطبيق فمايحمّلش، أو يقع ويمسح اللي كتبه. والمقاول الصغير شايفه غالي عليه.",
+   "who": "مقاولين صغيرين ومشرفين مواقع — كل يوم",
+   "money": "مشروع واحد مجانا، وبعده حوالي 10–15$ في الشهر أو سعر مرة واحدة",
+   "mvp": "صفحة تتفتح من الموبايل من غير نت: صورة + مكان + ملاحظة + مين المسؤول + خلصت ولا لأ. وفي الآخر تقرير PDF أو Excel.",
    "effort": "متوسط",
-   "fmt": "",
+   "fmt": "نسخة موبايل من قالب الـ punch list الموجود",
    "evidence": [
-    "97 تقييم سيئ: Sortly 63، Zoho 25، BoxHero 6، Stockroom 3 — وفي بريطانيا 28",
-    "جديد — Sortly: عميل من 5–6 سنين بيدفع 1,180$ في السنة، وجاله إن السعر هيبقى حوالي 2,800$",
-    "BoxHero: «Once you get set up, you get hit with a $30/month charge»",
-    "Zoho: عايز يمسح الباركود ويزوّد أو ينقّص على طول، والبرنامج مش بيعملها",
-    "بحث ظهر في أمريكا بس: «inventory management for resellers»، «for ebay sellers»، «excel with barcode scanner». كانت رقم 2 وطلعت رقم 1 بسبب زيادة السعر"
+    "160 تقييم سيئ في أمريكا: Autodesk Forma 76، Procore 56، Construct 27، SKYSITE 1 — وفي بريطانيا 7 بس",
+    "Construct: المحتوى مش بيحمّل في الموقع غير لما يرجع المكتب على الواي فاي",
+    "Procore: «Punch list feature is unusable on ios now»",
+    "Autodesk Forma: «way overpriced for a small subcontractor»",
+    "نقطة ضعف: الشركة الكبيرة هي اللي بتفرض البرنامج على المقاول، فالهدف هو الصغيرين اللي محدش فارض عليهم حاجة"
    ],
    "links": [
     {
-     "t": "بحث: inventory management for ebay sellers",
-     "u": "https://www.google.com/search?q=inventory%20management%20for%20ebay%20sellers"
+     "t": "شكاوى Construct",
+     "u": "https://apps.apple.com/us/app/construct-project-management/id1501705714"
     },
     {
-     "t": "بحث: inventory management excel with barcode scanner",
-     "u": "https://www.google.com/search?q=inventory%20management%20excel%20with%20barcode%20scanner"
+     "t": "شكاوى Procore",
+     "u": "https://apps.apple.com/us/app/procore/id374930542"
     },
     {
-     "t": "بحث: Sortly price increase alternative",
-     "u": "https://www.google.com/search?q=Sortly%20price%20increase%20alternative"
+     "t": "شكاوى Autodesk Forma",
+     "u": "https://apps.apple.com/us/app/autodesk-forma/id498795789"
+    }
+   ]
+  },
+  {
+   "field": "شركات خدمات",
+   "title": "برنامج لشركة جناين وتلج: عرض سعر ← زيارة ← فاتورة",
+   "problem": "شركة صغيرة بتروح للزباين كل يوم، وبرامج الفواتير بتزوّد السعر أو بتقفل الحساب، فبتطلب برنامج مخصوص.",
+   "who": "شركات جناين وتلج وغسيل عربيات — كل يوم في الموسم",
+   "money": "اشتراك ثابت حوالي 15–25$ في الشهر، مكتوب إنه مش هيزيد",
+   "mvp": "زباين + جدول زيارات + عرض سعر يتحول لفاتورة. مهنة واحدة بس في الأول.",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "شغلانة «Build Custom Field Service Operating System» لشركة جناين وشيل تلج — 750–1,500$ و517 عرض",
+    "213 تقييم سيئ على برامج الفواتير في أمريكا مقابل 167 في بريطانيا",
+    "Invoice Simple: عميل من 2016 دفع في الباقة المفتوحة، وبيقول الشركة مابتحترمهاش في نص المدة",
+    "Invoice2go: اتقفل حسابه بعد سنين، ومعاه الفواتير وقايمة الزباين",
+    "بحث في أمريكا: «best invoice app for small business free»"
+   ],
+   "links": [
+    {
+     "t": "شغلانة: Field Service System",
+     "u": "https://www.freelancer.com/projects/web-development/Build-Custom-Field-Service-Operating"
+    },
+    {
+     "t": "بحث: best invoice app for small business free",
+     "u": "https://www.google.com/search?q=best%20invoice%20app%20for%20small%20business%20free"
     }
    ]
   },
   {
    "field": "إيجار",
-   "title": "دفتر إيجار لصاحب شقة أو اتنين — من غير ما نلمس الفلوس",
-   "problem": "صاحب الشقة عايز يعرف مين دفع ومين اتأخر ويطلع إيصال. البرنامج بيجبره يغيّر طريقة التحصيل ويكتب بيانات الضرايب بتاعته.",
-   "who": "اللي عنده شقة لحد 5 شقق — كل شهر",
-   "money": "قالب مدفوع مرة واحدة (حوالي 19–29$) أو 5$ في الشهر",
-   "mvp": "جدول شقق ومستأجرين، علامة «دفع / متأخر»، إيصال PDF، وجواب زيادة إيجار جاهز. من غير تحصيل فلوس ومن غير بيانات ضرايب.",
+   "title": "ورق صاحب الشقة: إيصال + كشف حساب + جواب زيادة",
+   "problem": "صاحب شقة أو اتنين عايز ورقة جاهزة، والتطبيقات الكبيرة بتقع أو بتطلب بيانات كتير.",
+   "who": "أصحاب شقق صغيرين — الإيصال كل شهر، والجواب مرة في السنة",
+   "money": "نموذج واحد مجانا، والمجموعة كلها حوالي 15–19$ مرة واحدة",
+   "mvp": "صفحة تكتب فيها الاسم والمبلغ والشهر، تطلع إيصال PDF وكشف حساب Excel. من غير عقد إيجار، لأن القانون بيختلف من ولاية للتانية.",
    "effort": "سهل",
-   "fmt": "قالب متابعة إيجار Excel",
+   "fmt": "إيصال إيجار PDF مجاني",
    "evidence": [
-    "161 تقييم سيئ: RentRedi 69، TurboTenant 48، Zillow Rental Manager 44 — وفي بريطانيا ولا واحد",
-    "جديد — RentRedi: مستخدم من سنين بيجبروه يكتب SSN وEIN لكل عقار، والبرنامج بيرفض الرقم",
-    "جديد — TurboTenant: حسابه اتقفل من غير إنذار. وواحد تاني جه يلغي فاتخصم من الكارت",
-    "بحث: «landlord rent payment tracker excel template»، «landlord rent ledger template»، «landlord rent receipt template»",
-    "شغلانة: «Manage Office Property Finances» (متابعة إيجارات) 15–25$ في الساعة و49 عرض (كانت 36)"
+    "162 تقييم سيئ: RentRedi 69، TurboTenant 48، Zillow Rental Manager 45 — وفي بريطانيا 11",
+    "جديد: TurboTenant بعد التحديث «can’t even be opened without immediately crashing»",
+    "بحث ظهر في أمريكا بس: «landlord rent increase letter template»، «landlord rental agreement template»",
+    "بحث: «landlord rent receipt template»، «landlord rent ledger template»",
+    "الأسبوع اللي فات كانت دفتر إيجار كامل، وصغّرناها لورق جاهز. نقطة ضعف: قوالب مجانية كتير"
    ],
    "links": [
     {
-     "t": "بحث: landlord rent payment tracker excel template",
-     "u": "https://www.google.com/search?q=landlord%20rent%20payment%20tracker%20excel%20template"
+     "t": "بحث: landlord rent receipt template",
+     "u": "https://www.google.com/search?q=landlord%20rent%20receipt%20template"
     },
     {
-     "t": "بحث: landlord rent ledger template",
-     "u": "https://www.google.com/search?q=landlord%20rent%20ledger%20template"
-    },
-    {
-     "t": "بحث: RentRedi alternative",
-     "u": "https://www.google.com/search?q=RentRedi%20alternative"
-    }
-   ]
-  },
-  {
-   "field": "مطاعم",
-   "title": "قايمة انتظار للمطعم — اسم ورقم ورسالة «ترابيزتك جاهزة»",
-   "problem": "المطعم في وقت الزحمة محتاج يكتب اسم الزبون ويقوله هيستنى قد إيه. Yelp نقلهم لبرنامج جديد بيقع في عز الشغل.",
-   "who": "مطعم صغير عليه زحمة — كل يوم",
-   "money": "اشتراك ثابت حوالي 15–25$ في الشهر",
-   "mvp": "شاشة iPad واحدة: ضيف اسم وعدد ووقت انتظار، والزبون يفتح QR يشوف دوره، وزرار «جاهزة». من غير حجوزات ومن غير خريطة ترابيزات في الأول.",
-   "effort": "متوسط",
-   "fmt": "",
-   "evidence": [
-    "48 تقييم سيئ على Yelp Guest Manager في أمريكا — وفي بريطانيا ولا واحد",
-    "«We deal with crashes during our busiest times»",
-    "مطعم تاني: Yelp نقله من البرنامج القديم غصب عنه، ومبقاش يعرف يدخل حجوزات، فراح لنظام تاني",
-    "سؤال: «Ask HN: Building qApp: a minimal queue management platform»",
-    "نقطة ضعف: برنامج واحد بس في البيانات، ومش باين تاريخ الشكاوى — كلّم 5 مطاعم قبل ما تبني"
-   ],
-   "links": [
-    {
-     "t": "بحث: restaurant waitlist app small restaurant",
-     "u": "https://www.google.com/search?q=restaurant%20waitlist%20app%20small%20restaurant"
-    },
-    {
-     "t": "بحث: Yelp Guest Manager alternative",
-     "u": "https://www.google.com/search?q=Yelp%20Guest%20Manager%20alternative"
-    },
-    {
-     "t": "بحث: restaurant management software",
-     "u": "https://www.google.com/search?q=restaurant%20management%20software"
-    }
-   ]
-  },
-  {
-   "field": "طلبة",
-   "title": "جدول مذاكرة بسيط زي القديم",
-   "problem": "الطالب عايز يكتب المواد والواجبات والامتحانات في دقيقة. التطبيق المشهور اتغير وبقى معقد، والنسخة القديمة على الكمبيوتر بتتشال.",
-   "who": "طلبة جامعة وثانوي — كل يوم في الدراسة",
-   "money": "مجاني بإعلانات + قوالب أو نسخة كاملة بسعر مرة واحدة (حوالي 5–10$). الطلبة بيدفعوا قليل",
-   "mvp": "صفحة واحدة: مواد بألوان، واجبات بتاريخ، وعرض الأسبوع. من غير تسجيل ومن غير ذكاء اصطناعي، وتصدير للتقويم.",
-   "effort": "سهل",
-   "fmt": "جدول مذاكرة مجاني",
-   "evidence": [
-    "My Study Life عليه 68 تقييم سيئ في أمريكا مقابل 15 في بريطانيا",
-    "«The old version was absolutely perfect» — مستخدم من 2022",
-    "واحد تاني: بيجبرك تعمل «مادة» قبل ما تضيف الحصة، وده مش واضح",
-    "بحث: «student study planner app»، «student study schedule template»، «best student study planner»",
-    "نقطة ضعف: مفيش دليل قوي إن الطلبة هيدفعوا — دي فكرة زيارات أكتر منها فلوس"
-   ],
-   "links": [
-    {
-     "t": "بحث: My Study Life alternative",
-     "u": "https://www.google.com/search?q=My%20Study%20Life%20alternative"
-    },
-    {
-     "t": "بحث: student study schedule template",
-     "u": "https://www.google.com/search?q=student%20study%20schedule%20template"
-    },
-    {
-     "t": "بحث: student study planner app",
-     "u": "https://www.google.com/search?q=student%20study%20planner%20app"
+     "t": "بحث: landlord rent increase letter template",
+     "u": "https://www.google.com/search?q=landlord%20rent%20increase%20letter%20template"
     }
    ]
   }
  ],
  "fmt": [
-  "قالب متابعة إيجار (Excel + إيصال) — بعد ما نوصل 150 صفحة متفهرسة",
-  "جدول مذاكرة للطلبة يتطبع أو يتملي أونلاين"
+  "إيصال إيجار PDF + كشف حساب Excel (بعد ما نوصل 150 صفحة متفهرسة)",
+  "قالب متابعة مشروع بناء — بحث ظهر في أمريكا بس: «construction project tracking spreadsheet»"
  ],
  "watch": [
-  "سواقين التوصيل: لسه 255 شكوى وGrubhub لسه قافل تكبير الخريطة. كانت رقم 1 ونزلت لأن مفيش دليل إن السواق هيدفع",
-  "«iPhone Duo»: ناس كتير زعلانة إن LinkedIn وInvoice Simple وSquare وPaychex مش مظبوطين على الموبايل الجديد — أي حاجة نبنيها نجرّبها عليه",
-  "ClassDojo: 16 شكوى من أهالي مجبرين عليه، وتقويم الأحداث بـ 9.99$ في الشهر"
+  "المخزون: كانت رقم 1 الأسبوع اللي فات. الأرقام ثابتة (Sortly 64، Zoho 25) ومفيش كلام جديد",
+  "سواقين التوصيل: 293 شكوى، ولسه Grubhub قافل تكبير الخريطة. بس لسه مفيش دليل إن السواق هيدفع",
+  "ميزانية البيت: 227 شكوى في أمريكا مقابل 67 في بريطانيا، وRocket Money لوحده 101"
  ],
  "next": "السبت الجاي الساعة 11 الصبح"
 }

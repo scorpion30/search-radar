@@ -1,0 +1,143 @@
+{
+ "at": "2027-01-02T14:31:21.712Z",
+ "from": "2026-12-26",
+ "to": "2027-01-02",
+ "based": "مبني على بحث جوجل (العالم وأمريكا وبريطانيا) + شكاوى App Store + أسئلة المنتديات + شغلانات Freelancer + الجزء العربي — 8 أيام بيانات (26 ديسمبر → 2 يناير، وآخر يوم لسه ماكملش)، 28 مجال إنجليزي و16 عربي",
+ "summary": "لسه أقوى حاجة: ناس بتدفع لحد ينقل الفواتير من PDF لـ Excel، والأسبوع ده ظهرت شغلانات جديدة لنفس الطلب. والجديد: شركات خدمات صغيرة (جناين، تلج، غسيل عربيات) بتطلب برنامج على قدها. ابدأ بأداة «فاتورة PDF ← Excel»، وكلّم 3 شركات خدمات قبل ما تبني الفكرة التانية.",
+ "ideas": [
+  {
+   "field": "محاسبة",
+   "title": "فواتير PDF ← جدول Excel جاهز للحسابات",
+   "problem": "المحاسب أو صاحب الشغل عنده فواتير PDF كتير، ولازم ينقل الرقم والتاريخ والمبلغ بإيده لـ Excel.",
+   "who": "محاسبين ومكاتب صغيرة — كل أسبوع أو كل شهر",
+   "money": "أول 10 فواتير مجانا، وبعدها حوالي 9$ لكل 100 فاتورة",
+   "mvp": "ارفع كذا فاتورة مرة واحدة، يطلع جدول فيه المورد والرقم والتاريخ والضريبة والإجمالي. المستخدم يراجع وينزّل Excel. ابدأ بالـ PDF اللي فيه نص، والصور بعدين.",
+   "effort": "متوسط",
+   "fmt": "أداة: فاتورة PDF ← Excel",
+   "evidence": [
+    "شغلانة «Accurate Invoice Data Entry» بـ 250–750$: بقى عليها 110 عرض (كانت 75 الأسبوع اللي فات)",
+    "جديد: شغلانة تانية بنفس الاسم — 12,500–37,500 روبية و57 عرض",
+    "جديد: «Power Automate Invoice Processing» — عايز AI يقرا الفواتير والإيصالات، 15–25$ و104 عرض",
+    "سؤال: «Which software to use for PDF scanning that can extract information and send to an invoice program?»",
+    "كانت رقم 1 الأسبوع اللي فات كمان. فضلت لأن الدليل زاد"
+   ],
+   "links": [
+    {
+     "t": "شغلانة: Accurate Invoice Data Entry",
+     "u": "https://www.freelancer.com/projects/accounting/Accurate-Invoice-Data-Entry"
+    },
+    {
+     "t": "شغلانة: Power Automate Invoice Processing",
+     "u": "https://www.freelancer.com/projects/ai-integration/Power-Automate-Invoice-Processing"
+    },
+    {
+     "t": "بحث: pdf invoice to excel",
+     "u": "https://www.google.com/search?q=pdf%20invoice%20to%20excel"
+    }
+   ]
+  },
+  {
+   "field": "شركات خدمات",
+   "title": "برنامج صغير لشركة خدمات: عرض سعر ← زيارة ← فاتورة",
+   "problem": "صاحب شركة جناين أو غسيل عربيات بيتابع الزباين والمواعيد والفواتير في كذا مكان، وعايز كل ده في شاشة واحدة.",
+   "who": "شركات خدمات صغيرة بتروح للزبون — كل يوم",
+   "money": "اشتراك ثابت حوالي 15–25$ في الشهر للشركة كلها",
+   "mvp": "مهنة واحدة بس: قايمة زباين، جدول زيارات الأسبوع، وعرض سعر يتحول لفاتورة بضغطة. يشتغل من الموبايل.",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "شغلانة «Build Custom Field Service Operating System» لشركة جناين وشيل تلج — 750–1,500$ و517 عرض",
+    "شغلانة «Car Detailing CRM Development» — زباين وعربيات وحجوزات، 12,500–37,500 روبية و203 عرض",
+    "شغلانة «Home Services Booking Platform» — حجز خدمات البيت زي النضافة، 153 عرض",
+    "بحث: «home repair estimate template»، «home repair quote template»، «home repair invoice template»",
+    "نقطة ضعف: عدد العروض معناه مبرمجين كتير، مش زباين كتير. الزباين هنا 3 بس — كلّم 3 شركات الأول"
+   ],
+   "links": [
+    {
+     "t": "شغلانة: Field Service System",
+     "u": "https://www.freelancer.com/projects/web-development/Build-Custom-Field-Service-Operating"
+    },
+    {
+     "t": "شغلانة: Car Detailing CRM",
+     "u": "https://www.freelancer.com/projects/web-development/Car-Detailing-CRM-Development"
+    },
+    {
+     "t": "بحث: home repair estimate template",
+     "u": "https://www.google.com/search?q=home%20repair%20estimate%20template"
+    }
+   ]
+  },
+  {
+   "field": "توصيل ومطاعم",
+   "title": "منيو وطلب مباشر على واتساب — من غير عمولة",
+   "problem": "الزبون بيدفع سعر أعلى من المطعم + توصيل + رسوم خدمة، وخدمة العملاء مش بترد.",
+   "who": "مطاعم ومحلات صغيرة عندها زباين ثابتين — كل يوم",
+   "money": "تجهيز مرة واحدة حوالي 50$ + حوالي 13$ في الشهر",
+   "mvp": "صفحة منيو بـ QR، الزبون يختار ويبعت الطلب واتساب، والمطعم يأكد. من غير دفع أونلاين في الأول.",
+   "effort": "سهل",
+   "fmt": "",
+   "evidence": [
+    "275 تقييم سيئ في السعودية: مرسول 87، كيتا 85، Mr Mandoob 60، ToYou 43",
+    "كيتا: «يزيدون سعر الاطباق + سعر توصيل + رسوم خدمة مرتفعه»",
+    "ToYou: «عروض وهميه واسعار اعلى من المحلات»",
+    "شغلانة على مستقل: «تصميم منيو الكتروني لمطعم»",
+    "بحث: «تطبيق توصيل طلبات يقبل كاش»"
+   ],
+   "links": [
+    {
+     "t": "شغلانة: تصميم منيو الكتروني",
+     "u": "https://mostaql.com/project/1297541-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D9%86%D9%8A%D9%88-%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D9%84%D9%85%D8%B7%D8%B9%D9%85"
+    },
+    {
+     "t": "شكاوى كيتا",
+     "u": "https://apps.apple.com/sa/app/keeta-food-delivery/id1662451643"
+    },
+    {
+     "t": "بحث: تطبيق توصيل طلبات يقبل كاش",
+     "u": "https://www.google.com/search?q=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D9%8A%D9%82%D8%A8%D9%84%20%D9%83%D8%A7%D8%B4"
+    }
+   ]
+  },
+  {
+   "field": "حيوانات أليفة",
+   "title": "صفحة حجز لصالون الكلاب أو جليسة القطط",
+   "problem": "اللي بيشتغل لوحده في العناية بالحيوانات عايز زباينه يحجزوا معاه على طول، من غير موقع غالي أو تطبيق ياخد نسبة.",
+   "who": "صالونات كلاب صغيرة وجليسات حيوانات — حجوزات كل يوم",
+   "money": "اشتراك ثابت حوالي 8–12$ في الشهر من غير نسبة",
+   "mvp": "صفحة باسم الشخص: الخدمات والأسعار والمواعيد الفاضية، وكارت لكل حيوان (اسم، حساسية، ملاحظات)، ورسالة تذكير.",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "شغلانة «Dog Grooming Website Development» — 250–750$ و300 عرض",
+    "شغلانة «Dog Grooming Booking Website» — الزباين يحجزوا أونلاين، 750–1,250 روبية و183 عرض",
+    "46 تقييم سيئ على Rover في بريطانيا بعد ما دمج تطبيق Cat in a Flat",
+    "برامج الحجز العامة عليها 152 تقييم سيئ. Booksy: «surprise fees, and a price hike»",
+    "نقطة ضعف: أصحاب الشغلانات عايزين موقع، مش أكيد يرضوا باشتراك"
+   ],
+   "links": [
+    {
+     "t": "شغلانة: Dog Grooming Website",
+     "u": "https://www.freelancer.com/projects/web-development/Dog-Grooming-Website-Development"
+    },
+    {
+     "t": "شغلانة: Dog Grooming Booking",
+     "u": "https://www.freelancer.com/projects/booking-system-development/Dog-Grooming-Booking-Website"
+    },
+    {
+     "t": "شكاوى Rover",
+     "u": "https://apps.apple.com/gb/app/rover-pet-sitters/id547320928"
+    }
+   ]
+  }
+ ],
+ "fmt": [
+  "فاتورة PDF ← Excel: لسه مش موجودة على الموقع (بعد ما نوصل 150 صفحة متفهرسة)",
+  "قالب عرض سعر للصيانة — بحث: «home repair estimate template»، ويودّي على صانع الفواتير الموجود"
+ ],
+ "watch": [
+  "المخزون: Sortly لسه 64 شكوى بنفس الكلام عن السعر. كانت رقم 2 الأسبوع اللي فات ومفيش جديد، فما كررناهاش",
+  "ميزانية البيت: Rocket Money طلع من 84 لـ 101 شكوى، وEveryDollar 51 بعد تحديث بيقفل الشهر بالعافية — مخطط الفلوس عندك ممكن يترد بيه عليهم",
+  "رقابة الأهالي على الموبايل: 397 شكوى، أكبر رقم في البيانات. بس صعبة على فريق صغير"
+ ],
+ "next": "السبت الجاي الساعة 11 الصبح"
+}

@@ -1,112 +1,104 @@
 {
- "at": "2026-12-26T15:23:51.542Z",
- "from": "2026-12-20",
- "to": "2026-12-25",
- "based": "مبني على بحث جوجل بريطانيا + شكاوى App Store البريطاني + شغلانات وأسئلة من العالم كله — 6 أيام بيانات (20 → 25 ديسمبر)",
- "summary": "بريطانيا لسه مشكلتها الأولى الحسابات: 164 شكوى مقابل 82 في أمريكا، والجديد إن تصوير الإيصالات نفسه مش شغال، وفيه ناس بتدفع 250–750 جنيه لحد ينضّف حساباتها. والرياضة كمان أعلى من أمريكا (133 مقابل 106). ابدأ بأداة «إيصالات ← جدول»، مش برنامج حسابات كامل.",
+ "at": "2027-01-02T14:31:21.717Z",
+ "from": "2026-12-26",
+ "to": "2027-01-02",
+ "based": "مبني على بحث جوجل بريطانيا + شكاوى App Store البريطاني + شغلانات وأسئلة من العالم كله — 8 أيام بيانات (26 ديسمبر → 2 يناير، وآخر يوم لسه ماكملش)",
+ "summary": "اللي بيميز بريطانيا الأسبوع ده: تطبيق Cat in a Flat اندمج في Rover، وجليسات القطط زعلانين من النسبة الأعلى وعايزين القديم. والحسابات لسه أكبر وجع: 165 شكوى مقابل 80 في أمريكا. ابدأ بصفحة حجز بسيطة لجليسة القطط، وكلّم 5 جليسات الأول.",
  "ideas": [
+  {
+   "field": "حيوانات أليفة",
+   "title": "صفحة حجز لجليسة القطط — من غير نسبة",
+   "problem": "جليسة القطط كان عندها تطبيق بسيط، واتنقلت غصب عنها لتطبيق معمول للكلاب، بياخد نسبة أعلى والحجز فيه أصعب.",
+   "who": "جليسات قطط عندهم زباين ثابتين — حجوزات كل أسبوع، وأكتر في الإجازات",
+   "money": "اشتراك ثابت حوالي 5–8 جنيه في الشهر، من غير نسبة على الحجز",
+   "mvp": "صفحة باسم الجليسة: تقويم الأيام الفاضية، سعر للزيارة وسعر لزيارتين، طلب حجز، وتذكير. الدفع بينها وبين الزبون.",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "46 تقييم سيئ على Rover في بيانات بريطانيا",
+    "«Takes a larger cut than cat in a flat did, for a worse service»",
+    "جليسة: كانت بتجيلها زباين جديدة على التطبيق القديم، ودلوقتي وقفت وفاضل الزباين القدام",
+    "عايزين سعر 7.50 جنيه، أو 10 للزيارة و15 لزيارتين — وده كان موجود في القديم",
+    "نقطة ضعف: الصفحة بتخدم الزباين الموجودين، مش بتجيب جداد. فكرة قريبة ظهرت أول ديسمبر، والجديد هو الدمج"
+   ],
+   "links": [
+    {
+     "t": "شكاوى Rover في بريطانيا",
+     "u": "https://apps.apple.com/gb/app/rover-pet-sitters/id547320928"
+    },
+    {
+     "t": "بحث: cat in a flat alternative",
+     "u": "https://www.google.com/search?q=cat%20in%20a%20flat%20alternative"
+    }
+   ]
+  },
   {
    "field": "حسابات",
    "title": "إيصالات وفواتير ← جدول مصاريف جاهز",
-   "problem": "الصنايعي أو الفريلانسر بيصوّر الإيصال والبرنامج يفضل يحمّل ومايقراش، فيكتب كل مصروف بإيده.",
-   "who": "sole trader ومحاسبين صغيرين — كل أسبوع",
-   "money": "أول 10 إيصالات مجانا، وبعدها حوالي 5 جنيه لكل 100 إيصال. رصيد مش اشتراك",
-   "mvp": "ارفع صور أو PDF، يطلع التاريخ والمحل والمبلغ والـ VAT في جدول، المستخدم يراجع وينزّل CSV يدخل في Xero أو QuickBooks.",
+   "problem": "صاحب الشغل الصغير اتنقل لبرنامج أصعب، ومش لاقي مصاريفه، ورفع الفواتير بيطلع خطأ.",
+   "who": "أصحاب شغل لوحدهم (sole traders) — كل أسبوع، وأكتر وقت الضرايب",
+   "money": "أول 10 مجانا، وبعدها حوالي 5 جنيه لكل 100 إيصال. رصيد مش اشتراك",
+   "mvp": "ارفع صور أو PDF، يطلع جدول بالتاريخ والمحل والمبلغ والضريبة، تراجعه وتنزّله Excel.",
    "effort": "متوسط",
    "fmt": "أداة: إيصال ← Excel",
    "evidence": [
-    "164 تقييم سيئ: Sage 77، QuickBooks 67، FreeAgent 19 — وفي أمريكا 82",
-    "جديد — FreeAgent: صور الإيصالات وPDF من Screwfix وCurry’s بتفضل تلف، فبيكتب كل مصروف بإيده «which takes ages»",
-    "شغلانة: «Clean Up Xero Accounting Records» — تنضيف حسابات سنتين بـ 250–750 جنيه و79 عرض",
-    "شغلانة: «Bookkeeping and Transaction Reconciliation» 5–10 جنيه و103 عرض",
-    "بحث: «best accounting software for sole trader». الفكرة كانت رقم 2 كبرنامج حسابات، ودلوقتي صغّرناها لأداة واحدة"
+    "165 تقييم سيئ: Sage 77، QuickBooks 68، FreeAgent 19، وواحد تاني — وفي أمريكا 80",
+    "Sage: «Oops unknown error» ومش عارف يرفع الفواتير",
+    "QuickBooks: «I like the old self employed app, this new one is awful»",
+    "شغلانة «Accurate Invoice Data Entry» طلعت من 75 لـ 110 عرض (250–750$)",
+    "كانت رقم 1 الأسبوع اللي فات. المشكلة زي ما هي، والجديد شغلانات أكتر"
    ],
    "links": [
     {
-     "t": "شغلانة: Clean Up Xero",
-     "u": "https://www.freelancer.com/projects/financial-consulting/Clean-Xero-Accounting-Records"
+     "t": "شغلانة: Accurate Invoice Data Entry",
+     "u": "https://www.freelancer.com/projects/accounting/Accurate-Invoice-Data-Entry"
     },
     {
-     "t": "بحث: receipt to excel uk sole trader",
-     "u": "https://www.google.com/search?q=receipt%20to%20excel%20uk%20sole%20trader"
+     "t": "شكاوى QuickBooks في بريطانيا",
+     "u": "https://apps.apple.com/gb/app/quickbooks-small-business/id584606479"
     },
     {
-     "t": "بحث: best accounting software for sole trader",
-     "u": "https://www.google.com/search?q=best%20accounting%20software%20for%20sole%20trader"
+     "t": "شكاوى Sage",
+     "u": "https://apps.apple.com/gb/app/sage-accounting/id1341612411"
     }
    ]
   },
   {
-   "field": "رياضة",
-   "title": "تمارين البيت والجيم — تجربة من غير كارت",
-   "problem": "الواحدة بتدوس «تجربة مجانية» تلاقي نفسها اشتركت سنة ومش عارفة تلغي.",
-   "who": "ناس بتتمرن في البيت أو الجيم — 3 لـ 5 مرات في الأسبوع",
-   "money": "مجاني + نسخة كاملة بسعر مرة واحدة (حوالي 8–10 جنيه)، ومن غير كارت في الأول",
-   "mvp": "20 تمرين برسومات بسيطة، تختار الوقت اللي عندك، ودفتر تكتب فيه الأوزان والعدّات، وحفظ في ملف. من غير أسئلة عن الوزن.",
-   "effort": "سهل",
-   "fmt": "",
-   "evidence": [
-    "133 تقييم سيئ: Be Fit 51، Workout for Women 38، 30 Day Fitness 23، Gym Workout App 15، Home Workout 6 — وفي أمريكا 106",
-    "Be Fit: حاول يقفل الشاشة عشان مايدفعش، فاتخصم منه 25 جنيه",
-    "Workout for Women: دخلت على أسبوع مجاني وطلعت مشتركة سنة ومش عارفة تلغي",
-    "30 Day Fitness: «Sick of every app needing monthly payments»",
-    "الفكرة ظهرت أول الشهر. نقطة ضعف: السوق زحمة، والناس دي عايزة مجاني"
-   ],
-   "links": [
-    {
-     "t": "بحث: home workout app no subscription uk",
-     "u": "https://www.google.com/search?q=home%20workout%20app%20no%20subscription%20uk"
-    },
-    {
-     "t": "بحث: gym workout log app",
-     "u": "https://www.google.com/search?q=gym%20workout%20log%20app"
-    },
-    {
-     "t": "بحث: best fitness workout app free",
-     "u": "https://www.google.com/search?q=best%20fitness%20workout%20app%20free"
-    }
-   ]
-  },
-  {
-   "field": "مخزون",
-   "title": "مخزون بسيط للمحل والجمعية الخيرية — سعر ثابت",
-   "problem": "محل أو جمعية صغيرة عايزة تعد حاجتها، والبرنامج بيبدأ رخيص وبعد سنتين السعر يبقى أضعاف.",
-   "who": "محل صغير، ورشة، جمعية خيرية — كل يوم",
-   "money": "سعر مرة واحدة (حوالي 30–40 جنيه)، ومكتوب قدام الزبون إن السعر مش هيزيد",
-   "mvp": "أصناف وصور وباركود من كاميرا الموبايل، زوّد ونقّص، واستيراد وتصدير Excel. أول نسخة لجهاز واحد.",
+   "field": "أكل ودايت",
+   "title": "خطة أكل للأسبوع + قايمة مشتريات — تدفع مرة واحدة",
+   "problem": "الناس دخلت على تجربة مجانية واتخصم منها حوالي 50 جنيه، والأكل المقترح أمريكي ومش موجود في السوبرماركت.",
+   "who": "عائلات وناس بتعمل دايت — كل أسبوع",
+   "money": "أسبوع مجاني من غير كارت، والنسخة الكاملة حوالي 8–10 جنيه مرة واحدة",
+   "mvp": "اختار عدد الأفراد والحاجات الممنوعة، يطلع أسبوع أكل عادي وقايمة مشتريات تتطبع.",
    "effort": "متوسط",
-   "fmt": "",
+   "fmt": "جدول أكل أسبوعي يتطبع",
    "evidence": [
-    "Sortly: بدأ بحوالي 600$ وبعد سنتين طلبوا قرب 6,000$، وبيعمل بديل مع عملاء تانيين زهقوا",
-    "Sortly: جمعية حياة برية صغيرة بتقول «ruthless business»",
-    "BoxHero: «£40 a month for tracking 1000 items? Too expensive»",
-    "بحث: «free inventory management excel template»، «stock management online free»",
-    "نقطة ضعف: العدد في بريطانيا صغير (28 شكوى مقابل 97 في أمريكا)، بس الكلام عن السعر واضح جدا"
+    "130 تقييم سيئ في بريطانيا: Eatr 86، MealPrepPro 21، Mob 20، Diet Plan 3 — وفي أمريكا 114",
+    "Eatr: اشتركت لوحدها في مدرب AI واتخصم 50 جنيه، ورفضوا يرجّعوها",
+    "Mob: «they make it impossible to cancel»",
+    "بحث: «weight loss meal plan uk free»، «diet meal plan template»",
+    "نقطة ضعف: الناس بتدوّر على مجاني. ظهرت من أسبوعين، ورجعت لأن شكاوى بريطانيا بقت أعلى من أمريكا"
    ],
    "links": [
     {
-     "t": "بحث: free inventory management excel template",
-     "u": "https://www.google.com/search?q=free%20inventory%20management%20excel%20template"
+     "t": "شكاوى Eatr",
+     "u": "https://apps.apple.com/gb/app/eatr-ai-healthy-diet-meal-plan/id6479693198"
     },
     {
-     "t": "بحث: stock management online free",
-     "u": "https://www.google.com/search?q=stock%20management%20online%20free"
-    },
-    {
-     "t": "بحث: Sortly alternative uk",
-     "u": "https://www.google.com/search?q=Sortly%20alternative%20uk"
+     "t": "بحث: weight loss meal plan uk free",
+     "u": "https://www.google.com/search?q=weight%20loss%20meal%20plan%20uk%20free"
     }
    ]
   }
  ],
  "fmt": [
-  "إيصال أو فاتورة ← Excel (بعد ما نوصل 150 صفحة متفهرسة)",
-  "قالب مخزون Excel مجاني — بحث: «free inventory management excel template»"
+  "صفحة «invoice template uk» تودّي على صانع الفواتير الموجود: 167 شكوى، وواحد سعره طلع من 50 لـ 200 جنيه في نص العقد",
+  "إيصال أو فاتورة ← Excel (بعد ما نوصل 150 صفحة متفهرسة)"
  ],
  "watch": [
-  "Big Cartel (متجر للفنانين والصنايعية): 68 شكوى في بريطانيا بس، وعميل قديم بيقول إنه أغلى من Shopify وفيه أعطال",
-  "صانع الفواتير: 165 شكوى، بس أمريكا بقت 195، فمبقتش مشكلة بريطانيا لوحدها. لسه فيه طلب على سعر حسب الاستخدام",
-  "قسايم المرتب: ePayslips 68 وXero Me 59 — نفس أرقام الأسبوع اللي فات تقريبا"
+  "الرياضة: 165 شكوى في بريطانيا (كانت 133)، وFitbod طلع من 54.99 لـ 99.99 جنيه. السوق زحمة فخرجت من الأفكار",
+  "أصحاب الشقق: Landlord Studio عليه 11 شكوى، منهم واحد كل سجلاته اختفت وقت الضرايب. العدد صغير",
+  "جداول الموظفين: شغلانة «Planday API Integration for Power BI» بـ 20–250 جنيه و230 عرض — نشوف هل بتتكرر"
  ],
  "next": "السبت الجاي الساعة 11 الصبح"
 }

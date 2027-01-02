@@ -1,0 +1,104 @@
+{
+ "at": "2027-01-02T14:31:21.716Z",
+ "from": "2026-12-26",
+ "to": "2027-01-02",
+ "based": "مبني على بحث جوجل أمريكا + شكاوى App Store الأمريكي + شغلانات وأسئلة من العالم كله — 8 أيام بيانات (26 ديسمبر → 2 يناير، وآخر يوم لسه ماكملش)",
+ "summary": "اللي بيميز أمريكا الأسبوع ده: برامج مواقع البناء عليها 160 شكوى مقابل 7 بس في بريطانيا، وأهمها إنها بتقف في الموقع من غير نت. وفيه شركة جناين وتلج بتدفع لحد 1,500$ في برنامج على قدها. ابدأ بقايمة ملاحظات الموقع اللي بتشتغل من غير نت، لأنها صغيرة وأنت فاهمها.",
+ "ideas": [
+  {
+   "field": "مواقع البناء",
+   "title": "قايمة ملاحظات الموقع بالصور — تشتغل من غير نت",
+   "problem": "مهندس الموقع بيفتح التطبيق فمايحمّلش، أو يقع ويمسح اللي كتبه. والمقاول الصغير شايفه غالي عليه.",
+   "who": "مقاولين صغيرين ومشرفين مواقع — كل يوم",
+   "money": "مشروع واحد مجانا، وبعده حوالي 10–15$ في الشهر أو سعر مرة واحدة",
+   "mvp": "صفحة تتفتح من الموبايل من غير نت: صورة + مكان + ملاحظة + مين المسؤول + خلصت ولا لأ. وفي الآخر تقرير PDF أو Excel.",
+   "effort": "متوسط",
+   "fmt": "نسخة موبايل من قالب الـ punch list الموجود",
+   "evidence": [
+    "160 تقييم سيئ في أمريكا: Autodesk Forma 76، Procore 56، Construct 27، SKYSITE 1 — وفي بريطانيا 7 بس",
+    "Construct: المحتوى مش بيحمّل في الموقع غير لما يرجع المكتب على الواي فاي",
+    "Procore: «Punch list feature is unusable on ios now»",
+    "Autodesk Forma: «way overpriced for a small subcontractor»",
+    "نقطة ضعف: الشركة الكبيرة هي اللي بتفرض البرنامج على المقاول، فالهدف هو الصغيرين اللي محدش فارض عليهم حاجة"
+   ],
+   "links": [
+    {
+     "t": "شكاوى Construct",
+     "u": "https://apps.apple.com/us/app/construct-project-management/id1501705714"
+    },
+    {
+     "t": "شكاوى Procore",
+     "u": "https://apps.apple.com/us/app/procore/id374930542"
+    },
+    {
+     "t": "شكاوى Autodesk Forma",
+     "u": "https://apps.apple.com/us/app/autodesk-forma/id498795789"
+    }
+   ]
+  },
+  {
+   "field": "شركات خدمات",
+   "title": "برنامج لشركة جناين وتلج: عرض سعر ← زيارة ← فاتورة",
+   "problem": "شركة صغيرة بتروح للزباين كل يوم، وبرامج الفواتير بتزوّد السعر أو بتقفل الحساب، فبتطلب برنامج مخصوص.",
+   "who": "شركات جناين وتلج وغسيل عربيات — كل يوم في الموسم",
+   "money": "اشتراك ثابت حوالي 15–25$ في الشهر، مكتوب إنه مش هيزيد",
+   "mvp": "زباين + جدول زيارات + عرض سعر يتحول لفاتورة. مهنة واحدة بس في الأول.",
+   "effort": "متوسط",
+   "fmt": "",
+   "evidence": [
+    "شغلانة «Build Custom Field Service Operating System» لشركة جناين وشيل تلج — 750–1,500$ و517 عرض",
+    "213 تقييم سيئ على برامج الفواتير في أمريكا مقابل 167 في بريطانيا",
+    "Invoice Simple: عميل من 2016 دفع في الباقة المفتوحة، وبيقول الشركة مابتحترمهاش في نص المدة",
+    "Invoice2go: اتقفل حسابه بعد سنين، ومعاه الفواتير وقايمة الزباين",
+    "بحث في أمريكا: «best invoice app for small business free»"
+   ],
+   "links": [
+    {
+     "t": "شغلانة: Field Service System",
+     "u": "https://www.freelancer.com/projects/web-development/Build-Custom-Field-Service-Operating"
+    },
+    {
+     "t": "بحث: best invoice app for small business free",
+     "u": "https://www.google.com/search?q=best%20invoice%20app%20for%20small%20business%20free"
+    }
+   ]
+  },
+  {
+   "field": "إيجار",
+   "title": "ورق صاحب الشقة: إيصال + كشف حساب + جواب زيادة",
+   "problem": "صاحب شقة أو اتنين عايز ورقة جاهزة، والتطبيقات الكبيرة بتقع أو بتطلب بيانات كتير.",
+   "who": "أصحاب شقق صغيرين — الإيصال كل شهر، والجواب مرة في السنة",
+   "money": "نموذج واحد مجانا، والمجموعة كلها حوالي 15–19$ مرة واحدة",
+   "mvp": "صفحة تكتب فيها الاسم والمبلغ والشهر، تطلع إيصال PDF وكشف حساب Excel. من غير عقد إيجار، لأن القانون بيختلف من ولاية للتانية.",
+   "effort": "سهل",
+   "fmt": "إيصال إيجار PDF مجاني",
+   "evidence": [
+    "162 تقييم سيئ: RentRedi 69، TurboTenant 48، Zillow Rental Manager 45 — وفي بريطانيا 11",
+    "جديد: TurboTenant بعد التحديث «can’t even be opened without immediately crashing»",
+    "بحث ظهر في أمريكا بس: «landlord rent increase letter template»، «landlord rental agreement template»",
+    "بحث: «landlord rent receipt template»، «landlord rent ledger template»",
+    "الأسبوع اللي فات كانت دفتر إيجار كامل، وصغّرناها لورق جاهز. نقطة ضعف: قوالب مجانية كتير"
+   ],
+   "links": [
+    {
+     "t": "بحث: landlord rent receipt template",
+     "u": "https://www.google.com/search?q=landlord%20rent%20receipt%20template"
+    },
+    {
+     "t": "بحث: landlord rent increase letter template",
+     "u": "https://www.google.com/search?q=landlord%20rent%20increase%20letter%20template"
+    }
+   ]
+  }
+ ],
+ "fmt": [
+  "إيصال إيجار PDF + كشف حساب Excel (بعد ما نوصل 150 صفحة متفهرسة)",
+  "قالب متابعة مشروع بناء — بحث ظهر في أمريكا بس: «construction project tracking spreadsheet»"
+ ],
+ "watch": [
+  "المخزون: كانت رقم 1 الأسبوع اللي فات. الأرقام ثابتة (Sortly 64، Zoho 25) ومفيش كلام جديد",
+  "سواقين التوصيل: 293 شكوى، ولسه Grubhub قافل تكبير الخريطة. بس لسه مفيش دليل إن السواق هيدفع",
+  "ميزانية البيت: 227 شكوى في أمريكا مقابل 67 في بريطانيا، وRocket Money لوحده 101"
+ ],
+ "next": "السبت الجاي الساعة 11 الصبح"
+}
